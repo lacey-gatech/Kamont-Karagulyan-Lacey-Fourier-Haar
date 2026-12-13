@@ -1,0 +1,505 @@
+import FourierHaarMultipliers.Frozen.PointwiseLemma
+import FourierHaarMultipliers.Frozen.MaximalFunction
+import FourierHaarMultipliers.Frozen.TransitionKernel
+import FourierHaarMultipliers.KernelFamily
+import FourierHaarMultipliers.DyadicIntervalAPI
+import FourierHaarMultipliers.KernelEstimates
+import FourierHaarMultipliers.MaximalFunctionAPI
+import FourierHaarMultipliers.ApproxIdentity
+import Mathlib.MeasureTheory.Constructions.Pi
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.Data.List.FinRange
+import Mathlib.MeasureTheory.Integral.Average
+import Mathlib.Tactic
+
+namespace FourierHaarMultipliers
+
+open scoped ENNReal
+
+/-- The kernel operators `𝒰_n` of display (y26), tex:277-280:
+`𝒰_n f(x) = ∫ K_n(x,y) f(y) dy`. -/
+noncomputable def kernelOperator (K : ℤ → ℝ → ℝ → ℂ) (n : ℤ) (f : ℝ → ℂ) (x : ℝ) : ℂ :=
+  ∫ y, K n x y * f y
+
+/-- The Haar averaging operators `H_n` of display (r15), tex:285-289: the mean
+value of `f` over the dyadic interval `I_n(x)`, whose length is `2^{-n}`. -/
+noncomputable def haarAverage (n : ℤ) (f : ℝ → ℂ) (x : ℝ) : ℂ :=
+  (2 : ℝ) ^ n • ∫ t in dyadicInterval n x, f t
+
+/-- The Haar difference operators `ΔH_n = H_n - H_{n-1}` of display (r15),
+tex:285-289. -/
+noncomputable def haarDifference (n : ℤ) (f : ℝ → ℂ) (x : ℝ) : ℂ :=
+  haarAverage n f x - haarAverage (n - 1) f x
+
+/-- The transition operators `T_{h,n} = ΔH_n ∘ 𝒰_{n+h}` of display (Thn),
+tex:291-293. -/
+noncomputable def transitionOperator (K : ℤ → ℝ → ℝ → ℂ) (h n : ℤ) (f : ℝ → ℂ) (x : ℝ) : ℂ :=
+  haarDifference n (kernelOperator K (n + h) f) x
+
+/-- The one-dimensional operator `M_q` of (r24) acting in the variable `x_j` of
+a function on `ℝ^d`, with values in `ℝ≥0∞` so that it can be iterated
+(tex:381-387). -/
+noncomputable def coordMaximalFunction {d : ℕ} (q : ℝ) (j : Fin d)
+    (φ : (Fin d → ℝ) → ℝ≥0∞) (x : Fin d → ℝ) : ℝ≥0∞ :=
+  ⨆ (a : ℝ) (b : ℝ) (_ : a < x j) (_ : x j < b),
+    ((ENNReal.ofReal (b - a))⁻¹ *
+      ∫⁻ t in Set.Ioo a b, φ (Function.update x j t) ^ q) ^ (1 / q)
+
+/-- The strong maximal operator `M_q^S` (tex:385-387): the one-dimensional
+operators `M_q` iterated in each coordinate, coordinate `0` outermost. -/
+noncomputable def strongMaximalFunction {d : ℕ} (q : ℝ) (g : (Fin d → ℝ) → ℂ) :
+    (Fin d → ℝ) → ℝ≥0∞ :=
+  (List.finRange d).foldr (coordMaximalFunction q) (fun t => ‖g t‖ₑ)
+
+/-- The product kernel `K_{𝐡,𝐧}(𝐱,𝐭) = ∏_j K_{h_j,n_j}(x_j,t_j)` of display
+(prodker), tex:483-486. -/
+noncomputable def tensorTransitionKernel {d : ℕ} (K : ℤ → ℝ → ℝ → ℂ) (h n : Fin d → ℤ)
+    (x t : Fin d → ℝ) : ℂ :=
+  ∏ j, transitionKernel K (h j) (n j) (x j) (t j)
+
+
+open MeasureTheory
+
+def Lem23 : Prop :=
+    ∀ {μ δ q : ℝ}, 0 < μ → 0 < δ → 1 < q → 2 * (q - 1) ≤ δ * q →
+    ∃ C : ℝ≥0∞, C ≠ 0 ∧ C ≠ ⊤ ∧
+      ∀ (K : ℤ → ℝ → ℝ → ℂ), IsAdaptedKernelFamily μ δ K →
+        ∀ (g : ℝ → ℂ), AEMeasurable g →
+          ∀ (n h : ℤ) (x : ℝ),
+            (∫⁻ t, ‖transitionKernel K h n x t‖ₑ * ‖g t‖ₑ) ≤
+              C * (2 : ℝ≥0∞) ^ (-(min (δ / 2) (min 1 ((q - 1) / q))) * |(h : ℝ)|) *
+                maximalFunction q g x 
+
+def Item8 : Prop :=
+    ∀ {μ δ q : ℝ}, 0 < μ → 0 < δ → 1 < q → 2 * (q - 1) ≤ δ * q →
+    ∃ C : ℝ≥0∞, C ≠ 0 ∧ C ≠ ⊤ ∧
+      ∀ (K : ℤ → ℝ → ℝ → ℂ), IsAdaptedKernelFamily μ δ K →
+        ∀ (g : ℝ → ℂ), AEMeasurable g →
+          ∀ (n h : ℤ) (x : ℝ),
+            ‖transitionOperator K h n g x‖ₑ ≤
+              C * (2 : ℝ≥0∞) ^ (-(min (δ / 2) (min 1 ((q - 1) / q))) * |(h : ℝ)|) *
+                maximalFunction q g x 
+
+def Item9 : Prop :=
+    ∀ (d : ℕ) {μ δ q : ℝ}, 0 < μ → 0 < δ → 1 < q → 2 * (q - 1) ≤ δ * q →
+    ∃ C : ℝ≥0∞, C ≠ 0 ∧ C ≠ ⊤ ∧
+      ∀ (K : ℤ → ℝ → ℝ → ℂ), IsAdaptedKernelFamily μ δ K →
+        ∀ (g : (Fin d → ℝ) → ℂ), AEMeasurable g →
+          ∀ (n h : Fin d → ℤ) (x : Fin d → ℝ),
+            (∫⁻ t, ‖tensorTransitionKernel K h n x t‖ₑ * ‖g t‖ₑ) ≤
+              C * (2 : ℝ≥0∞) ^
+                  (-(min (δ / 2) (min 1 ((q - 1) / q))) * ∑ j, |((h j : ℤ) : ℝ)|) *
+                strongMaximalFunction q g x 
+
+/-- one-dimensional `M_q` of an `ℝ≥0∞`-valued function -/
+noncomputable def M1 (q : ℝ) (φ : ℝ → ℝ≥0∞) (x : ℝ) : ℝ≥0∞ :=
+  ⨆ (a : ℝ) (b : ℝ) (_ : a < x) (_ : x < b),
+    ((ENNReal.ofReal (b - a))⁻¹ * ∫⁻ t in Set.Ioo a b, φ t ^ q) ^ (1 / q)
+
+theorem M1_congr {q : ℝ} {φ ψ : ℝ → ℝ≥0∞} (h : φ =ᵐ[volume] ψ) (x : ℝ) : M1 q φ x = M1 q ψ x := by
+  unfold M1
+  refine iSup_congr fun a => iSup_congr fun b => iSup_congr fun _ => iSup_congr fun _ => ?_
+  have : ∫⁻ t in Set.Ioo a b, φ t ^ q = ∫⁻ t in Set.Ioo a b, ψ t ^ q :=
+    lintegral_congr_ae (ae_restrict_of_ae (h.mono fun t ht => by simp only [ht]))
+  rw [this]
+
+/-- if `M_q φ (x)` is finite then `φ` is finite a.e. -/
+theorem ae_lt_top_of_M1 {q : ℝ} (hq : 0 < q) {φ : ℝ → ℝ≥0∞} (hφ : AEMeasurable φ) {x : ℝ}
+    (h : M1 q φ x ≠ ⊤) : ∀ᵐ t, φ t < ⊤ := by
+  have key : ∀ N : ℕ, ∀ᵐ t ∂(volume.restrict (Set.Ioo (x - (N + 1)) (x + (N + 1)))), φ t < ⊤ := by
+    intro N
+    have hN : (0 : ℝ) < N + 1 := by positivity
+    have h1 : ((ENNReal.ofReal ((x + (N + 1)) - (x - (N + 1))))⁻¹ *
+        ∫⁻ t in Set.Ioo (x - (N + 1)) (x + (N + 1)), φ t ^ q) ^ (1 / q) ≤ M1 q φ x :=
+      le_iSup_of_le _ <| le_iSup_of_le _ <| le_iSup_of_le (by linarith) <|
+        le_iSup_of_le (by linarith) le_rfl
+    have h2 : ∫⁻ t in Set.Ioo (x - (N + 1)) (x + (N + 1)), φ t ^ q ≠ ⊤ := by
+      intro htop
+      rw [htop, ENNReal.mul_top (ENNReal.inv_ne_zero.mpr ENNReal.ofReal_ne_top),
+        ENNReal.top_rpow_of_pos (by positivity)] at h1
+      exact h (top_le_iff.mp h1)
+    filter_upwards [ae_lt_top' (hφ.restrict.pow_const q) h2] with t ht
+    by_contra hc
+    rw [not_lt, top_le_iff] at hc
+    rw [hc, ENNReal.top_rpow_of_pos hq] at ht
+    exact lt_irrefl _ ht
+  have hU : (⋃ N : ℕ, Set.Ioo (x - ((N : ℝ) + 1)) (x + ((N : ℝ) + 1))) = Set.univ := by
+    refine Set.eq_univ_of_forall fun t => ?_
+    obtain ⟨N, hN⟩ := exists_nat_gt |t - x|
+    have := abs_lt.mp hN
+    exact Set.mem_iUnion.mpr ⟨N, by constructor <;> linarith [this.1, this.2]⟩
+  have := (ae_restrict_iUnion_iff (μ := volume)
+    (fun N : ℕ => Set.Ioo (x - ((N : ℝ) + 1)) (x + ((N : ℝ) + 1))) (fun t => φ t < ⊤)).mpr key
+  rwa [hU, Measure.restrict_univ] at this
+
+/-- the `ℝ≥0∞`-valued form of Lemma 2.3 follows from the `ℂ`-valued one -/
+theorem lem23_ennreal {k : ℝ → ℂ} {q x : ℝ} {B : ℝ≥0∞} (hB : B ≠ 0) (hq : 0 < q)
+    (H : ∀ g : ℝ → ℂ, AEMeasurable g → ∫⁻ t, ‖k t‖ₑ * ‖g t‖ₑ ≤ B * maximalFunction q g x)
+    (φ : ℝ → ℝ≥0∞) (hφ : AEMeasurable φ) : ∫⁻ t, ‖k t‖ₑ * φ t ≤ B * M1 q φ x := by
+  by_cases htop : M1 q φ x = ⊤
+  · rw [htop, ENNReal.mul_top hB]; exact le_top
+  have hfin := ae_lt_top_of_M1 hq hφ htop
+  set g : ℝ → ℂ := fun t => ((φ t).toReal : ℂ) with hg
+  have hgφ : (fun t => ‖g t‖ₑ) =ᵐ[volume] φ := by
+    filter_upwards [hfin] with t ht
+    simp only [hg]
+    rw [← ofReal_norm, Complex.norm_real, Real.norm_of_nonneg ENNReal.toReal_nonneg,
+      ENNReal.ofReal_toReal ht.ne]
+  have h1 := H g (Complex.measurable_ofReal.comp_aemeasurable hφ.ennreal_toReal)
+  have h2 : maximalFunction q g x = M1 q φ x := M1_congr hgφ x
+  rw [h2] at h1
+  refine le_trans (le_of_eq ?_) h1
+  exact lintegral_congr_ae (hgφ.mono fun t ht => by simp only at ht ⊢; rw [ht])
+
+/-- iterated maximal function of an `ℝ≥0∞`-valued function -/
+noncomputable def SM {d : ℕ} (q : ℝ) (φ : (Fin d → ℝ) → ℝ≥0∞) : (Fin d → ℝ) → ℝ≥0∞ :=
+  (List.finRange d).foldr (coordMaximalFunction q) φ
+
+theorem foldr_slice {d : ℕ} (q : ℝ) (φ : (Fin (d + 1) → ℝ) → ℝ≥0∞) (s : ℝ) (l : List (Fin d)) :
+    ∀ x : Fin d → ℝ, (l.map Fin.succ).foldr (coordMaximalFunction q) φ (Fin.cons s x) =
+      l.foldr (coordMaximalFunction q) (fun t => φ (Fin.cons s t)) x := by
+  induction l with
+  | nil => intro x; rfl
+  | cons j l ih =>
+    intro x
+    simp only [List.map_cons, List.foldr_cons]
+    rw [coordMaximalFunction, coordMaximalFunction]
+    simp only [Fin.cons_succ, ← Fin.cons_update, ih]
+
+theorem SM_succ {d : ℕ} (q : ℝ) (φ : (Fin (d + 1) → ℝ) → ℝ≥0∞) (x : Fin (d + 1) → ℝ) :
+    SM q φ x = M1 q (fun s => SM q (fun t => φ (Fin.cons s t)) (Fin.tail x)) (x 0) := by
+  rw [SM, List.finRange_succ, List.foldr_cons, coordMaximalFunction, M1]
+  have : ∀ s : ℝ, Function.update x 0 s = Fin.cons s (Fin.tail x) := fun s => by
+    conv_lhs => rw [← Fin.cons_self_tail x]
+    exact Fin.update_cons_zero _ _ _
+  simp only [this, foldr_slice]
+  rfl
+
+/-- splitting off coordinate `0` -/
+theorem split0 (d : ℕ) : MeasurePreserving
+    (fun p : ℝ × (Fin d → ℝ) => (Fin.cons p.1 p.2 : Fin (d + 1) → ℝ)) volume volume := by
+  have h := (volume_preserving_piFinSuccAbove (fun _ : Fin (d + 1) => ℝ) 0).symm _
+  convert h using 1
+  funext p
+  simp [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv]
+
+theorem SM_congr {q : ℝ} : ∀ {d : ℕ} {φ ψ : (Fin d → ℝ) → ℝ≥0∞}, φ =ᵐ[volume] ψ →
+    ∀ x, SM q φ x = SM q ψ x := by
+  intro d
+  induction d with
+  | zero =>
+    intro φ ψ h x
+    have : φ = ψ := by
+      have h' : ∀ᵐ t ∂(volume : Measure (Fin 0 → ℝ)), φ t = ψ t := h
+      rw [volume_pi, Measure.pi_of_empty _ x] at h'
+      funext t
+      rw [Subsingleton.elim t x]
+      simpa using h'
+    rw [this]
+  | succ d ih =>
+    intro φ ψ h x
+    rw [SM_succ, SM_succ]
+    refine M1_congr ?_ _
+    have h1 : ∀ᵐ p ∂((volume : Measure ℝ).prod (volume : Measure (Fin d → ℝ))),
+        φ (Fin.cons p.1 p.2) = ψ (Fin.cons p.1 p.2) :=
+      (split0 d).quasiMeasurePreserving.ae h
+    filter_upwards [Measure.ae_ae_of_ae_prod h1] with s hs
+    exact ih hs _
+
+/-- the supremum over real endpoints may be restricted to rational endpoints -/
+theorem iSup_rat (q : ℝ) (hq : 0 < q) (φ : ℝ → ℝ≥0∞) (x : ℝ) :
+    M1 q φ x = ⨆ (a : ℚ) (b : ℚ), if (a : ℝ) < x ∧ x < (b : ℝ) then
+      ((ENNReal.ofReal ((b : ℝ) - a))⁻¹ * ∫⁻ t in Set.Ioo (a : ℝ) b, φ t ^ q) ^ (1 / q) else 0 := by
+  apply le_antisymm
+  · refine iSup_le fun a => iSup_le fun b => iSup_le fun ha => iSup_le fun hb => ?_
+    obtain ⟨R, hR⟩ : ∃ R, R = ⨆ (a : ℚ) (b : ℚ), if (a : ℝ) < x ∧ x < (b : ℝ) then
+      ((ENNReal.ofReal ((b : ℝ) - a))⁻¹ * ∫⁻ t in Set.Ioo (a : ℝ) b, φ t ^ q) ^ (1 / q) else 0 :=
+      ⟨_, rfl⟩
+    rw [← hR, one_div, ENNReal.rpow_inv_le_iff hq]
+    obtain ⟨u, hu, hua, hul⟩ := Real.exists_seq_rat_strictAnti_tendsto a
+    obtain ⟨v, hv, hvb, hvl⟩ := Real.exists_seq_rat_strictMono_tendsto b
+    have hU : (⋃ n, Set.Ioo (u n : ℝ) (v n)) = Set.Ioo a b := by
+      ext t
+      simp only [Set.mem_iUnion, Set.mem_Ioo]
+      constructor
+      · rintro ⟨n, h1, h2⟩; exact ⟨(hua n).trans h1, h2.trans (hvb n)⟩
+      · rintro ⟨h1, h2⟩
+        obtain ⟨n, hn⟩ := ((hul.eventually_lt_const h1).and (hvl.eventually_const_lt h2)).exists
+        exact ⟨n, hn⟩
+    have hdir : Monotone fun n => Set.Ioo (u n : ℝ) (v n) := fun m n hmn =>
+      Set.Ioo_subset_Ioo (by exact_mod_cast hu.antitone hmn) (by exact_mod_cast hv.monotone hmn)
+    rw [← hU, setLIntegral_iUnion_of_directed _ (directed_of_isDirected_le hdir),
+      ENNReal.mul_iSup]
+    refine iSup_le fun n => ?_
+    obtain ⟨m, hm⟩ := ((hul.eventually_lt_const ha).and (hvl.eventually_const_lt hb)).exists
+    set N := max n m
+    have h1 : (u N : ℝ) < x := lt_of_le_of_lt (by exact_mod_cast hu.antitone (le_max_right n m)) hm.1
+    have h2 : x < (v N : ℝ) := lt_of_lt_of_le hm.2 (by exact_mod_cast hv.monotone (le_max_right n m))
+    have h3 : ((ENNReal.ofReal ((v N : ℝ) - u N))⁻¹ *
+        ∫⁻ t in Set.Ioo (u N : ℝ) (v N), φ t ^ q) ^ (1 / q) ≤ R := by
+      rw [hR]
+      refine le_iSup_of_le (u N) (le_iSup_of_le (v N) ?_)
+      rw [ite_eq_left ⟨h1, h2⟩]
+    rw [one_div, ENNReal.rpow_inv_le_iff hq] at h3
+    refine le_trans ?_ h3
+    gcongr
+    · exact (hvb N).le
+    · exact (hua N).le
+    · exact hu.antitone (le_max_left n m)
+    · exact hv.monotone (le_max_left n m)
+  · refine iSup_le fun a => iSup_le fun b => ?_
+    split_ifs with h
+    · exact le_iSup_of_le (a : ℝ) <| le_iSup_of_le (b : ℝ) <| le_iSup_of_le h.1 <|
+        le_iSup_of_le h.2 le_rfl
+    · exact bot_le
+
+/-- joint measurability of the coordinate maximal function -/
+theorem measurable_coord {α : Type*} [MeasurableSpace α] {d : ℕ} {q : ℝ} (hq : 0 < q) (j : Fin d)
+    {Φ : α × (Fin d → ℝ) → ℝ≥0∞} (hΦ : Measurable Φ) :
+    Measurable fun p : α × (Fin d → ℝ) => coordMaximalFunction q j (fun t => Φ (p.1, t)) p.2 := by
+  have : (fun p : α × (Fin d → ℝ) => coordMaximalFunction q j (fun t => Φ (p.1, t)) p.2) =
+      fun p => M1 q (fun s => Φ (p.1, Function.update p.2 j s)) (p.2 j) := rfl
+  rw [this]
+  simp only [iSup_rat q hq]
+  refine Measurable.iSup fun a => Measurable.iSup fun b => Measurable.ite ?_ ?_ measurable_const
+  · have hj : Measurable fun p : α × (Fin d → ℝ) => p.2 j :=
+      (measurable_pi_apply (X := fun _ : Fin d => ℝ) j).comp measurable_snd
+    show MeasurableSet ({p : α × (Fin d → ℝ) | (a : ℝ) < p.2 j} ∩ {p | p.2 j < (b : ℝ)})
+    exact (measurableSet_lt measurable_const hj).inter (measurableSet_lt hj measurable_const)
+  · refine Measurable.pow_const (Measurable.const_mul ?_ _) _
+    refine Measurable.lintegral_prod_right'
+      (f := fun z : (α × (Fin d → ℝ)) × ℝ => Φ (z.1.1, Function.update z.1.2 j z.2) ^ q) ?_
+    refine (hΦ.comp ?_).pow_const q
+    refine (measurable_fst.comp measurable_fst).prodMk (measurable_pi_iff.mpr fun i => ?_)
+    by_cases hij : i = j
+    · subst hij; simpa using measurable_snd
+    · simp only [Function.update_of_ne hij]
+      exact (measurable_pi_apply (X := fun _ : Fin d => ℝ) i).comp
+        (measurable_snd.comp measurable_fst)
+
+theorem measurable_SM {α : Type*} [MeasurableSpace α] {d : ℕ} {q : ℝ} (hq : 0 < q)
+    {Φ : α × (Fin d → ℝ) → ℝ≥0∞} (hΦ : Measurable Φ) :
+    Measurable fun p : α × (Fin d → ℝ) => SM q (fun t => Φ (p.1, t)) p.2 := by
+  unfold SM
+  induction (List.finRange d) with
+  | nil => exact hΦ
+  | cons j l ih =>
+    simp only [List.foldr_cons]
+    exact measurable_coord hq j
+      (Φ := fun p : α × (Fin d → ℝ) =>
+        l.foldr (coordMaximalFunction q) (fun t => Φ (p.1, t)) p.2) ih
+
+theorem item9_core {q : ℝ} (hq : 0 < q) (B : ℝ≥0∞) : ∀ (d : ℕ) (k : Fin d → ℝ → ℂ)
+    (_ : ∀ j, Measurable (k j)) (P : Fin d → ℝ≥0∞) (x : Fin d → ℝ)
+    (_ : ∀ j (φ : ℝ → ℝ≥0∞), AEMeasurable φ → ∫⁻ t, ‖k j t‖ₑ * φ t ≤ B * P j * M1 q φ (x j))
+    (φ : (Fin d → ℝ) → ℝ≥0∞), Measurable φ →
+    ∫⁻ t, (∏ j, ‖k j (t j)‖ₑ) * φ t ≤ B ^ d * (∏ j, P j) * SM q φ x := by
+  intro d
+  induction d with
+  | zero =>
+    intro k _ P x _ φ _
+    rw [volume_pi, Measure.pi_of_empty _ x]
+    simp [SM]
+  | succ d ih =>
+    intro k hk P x H φ hφ
+    have hcons : Measurable fun p : ℝ × (Fin d → ℝ) => (Fin.cons p.1 p.2 : Fin (d + 1) → ℝ) :=
+      (split0 d).measurable
+    have hprod : ∀ {m : ℕ} (k : Fin m → ℝ → ℂ), (∀ j, Measurable (k j)) →
+        Measurable fun t : Fin m → ℝ => ∏ j, ‖k j (t j)‖ₑ := fun k hk =>
+      Finset.measurable_prod _ fun j _ => ((hk j).comp (measurable_pi_apply j)).eNorm
+    have hF : Measurable fun t : Fin (d + 1) → ℝ => (∏ j, ‖k j (t j)‖ₑ) * φ t :=
+      (hprod k hk).mul hφ
+    rw [← (split0 d).lintegral_comp hF, Measure.volume_eq_prod,
+      lintegral_prod (fun p : ℝ × (Fin d → ℝ) =>
+        (∏ j, ‖k j ((Fin.cons p.1 p.2 : Fin (d + 1) → ℝ) j)‖ₑ) * φ (Fin.cons p.1 p.2))
+        (hF.comp hcons).aemeasurable]
+    set ψ : ℝ → ℝ≥0∞ := fun s => SM q (fun t => φ (Fin.cons s t)) (Fin.tail x) with hψ
+    have hψm : Measurable ψ :=
+      (measurable_SM hq (Φ := fun p : ℝ × (Fin d → ℝ) => φ (Fin.cons p.1 p.2))
+        (hφ.comp hcons)).comp (measurable_id.prodMk measurable_const)
+    have inner : ∀ s : ℝ, ∫⁻ t' : Fin d → ℝ,
+        (∏ j, ‖k j ((Fin.cons s t' : Fin (d + 1) → ℝ) j)‖ₑ) * φ (Fin.cons s t') ≤
+        (B ^ d * ∏ j : Fin d, P j.succ) * (‖k 0 s‖ₑ * ψ s) := by
+      intro s
+      have hm : Measurable fun t' : Fin d → ℝ => φ (Fin.cons s t') :=
+        hφ.comp (hcons.comp measurable_prodMk_left)
+      have e : ∀ t' : Fin d → ℝ,
+          (∏ j, ‖k j ((Fin.cons s t' : Fin (d + 1) → ℝ) j)‖ₑ) * φ (Fin.cons s t') =
+          ‖k 0 s‖ₑ * ((∏ j : Fin d, ‖k j.succ (t' j)‖ₑ) * φ (Fin.cons s t')) := fun t' => by
+        rw [Fin.prod_univ_succ]; simp only [Fin.cons_zero, Fin.cons_succ]; rw [mul_assoc]
+      simp only [e]
+      have hm2 : Measurable fun t' : Fin d → ℝ =>
+          (∏ j : Fin d, ‖k j.succ (t' j)‖ₑ) * φ (Fin.cons s t') :=
+        (hprod _ fun j => hk j.succ).mul hm
+      rw [lintegral_const_mul _ hm2]
+      calc _ ≤ ‖k 0 s‖ₑ * (B ^ d * (∏ j : Fin d, P j.succ) * ψ s) := by
+            gcongr
+            exact ih (fun j => k j.succ) (fun j => hk _) (fun j => P j.succ) (Fin.tail x)
+              (fun j => H j.succ) _ hm
+        _ = _ := by ring
+    calc _ ≤ ∫⁻ s, (B ^ d * ∏ j : Fin d, P j.succ) * (‖k 0 s‖ₑ * ψ s) := lintegral_mono inner
+      _ = (B ^ d * ∏ j : Fin d, P j.succ) * ∫⁻ s, ‖k 0 s‖ₑ * ψ s :=
+          lintegral_const_mul _ ((hk 0).eNorm.mul hψm)
+      _ ≤ (B ^ d * ∏ j : Fin d, P j.succ) * (B * P 0 * M1 q ψ (x 0)) := by
+          gcongr; exact H 0 ψ hψm.aemeasurable
+      _ = _ := by rw [SM_succ, Fin.prod_univ_succ]; ring
+
+theorem item9_of_lem23 (H : Lem23) : Item9 := by
+  intro d μ δ q hμ hδ hq hqδ
+  obtain ⟨C, hC0, hCt, hC⟩ := H hμ hδ hq hqδ
+  refine ⟨C ^ d, pow_ne_zero _ hC0, ENNReal.pow_ne_top hCt, ?_⟩
+  intro K hK g hg n h x
+  set c := min (δ / 2) (min 1 ((q - 1) / q))
+  have hq0 : 0 < q := by linarith
+  have hexp : (2 : ℝ≥0∞) ^ (-c * ∑ j, |((h j : ℤ) : ℝ)|) =
+      ∏ j, (2 : ℝ≥0∞) ^ (-c * |(h j : ℝ)|) := by
+    rw [Finset.mul_sum]
+    induction (Finset.univ : Finset (Fin d)) using Finset.induction_on with
+    | empty => simp
+    | insert a s ha ih =>
+      rw [Finset.sum_insert ha, Finset.prod_insert ha,
+        ENNReal.rpow_add _ _ (by norm_num) (by norm_num), ih]
+  rw [hexp]
+  have hkm : ∀ j, Measurable (transitionKernel K (h j) (n j) (x j)) := fun j => by
+    unfold transitionKernel
+    have hi : ∀ s : Set ℝ, Measurable fun t : ℝ => ∫ u in s, K (n j + h j) u t := fun s =>
+      (StronglyMeasurable.integral_prod_left' (μ := volume.restrict s)
+        (f := fun p : ℝ × ℝ => K (n j + h j) p.1 p.2)
+        (hK.measurable _).stronglyMeasurable).measurable
+    exact ((hi _).const_smul ((2 : ℝ) ^ (n j))).sub ((hi _).const_smul ((2 : ℝ) ^ (n j - 1)))
+  obtain ⟨φ, hφm, hφ⟩ := hg.eNorm
+  have hL : ∫⁻ t, ‖tensorTransitionKernel K h n x t‖ₑ * ‖g t‖ₑ =
+      ∫⁻ t, (∏ j, ‖transitionKernel K (h j) (n j) (x j) (t j)‖ₑ) * φ t := by
+    refine lintegral_congr_ae (hφ.mono fun t ht => ?_)
+    simp only at ht ⊢
+    rw [ht, tensorTransitionKernel]
+    congr 1
+    simp only [← ofReal_norm, norm_prod]
+    rw [ENNReal.ofReal_prod_of_nonneg fun _ _ => norm_nonneg _]
+  rw [hL]
+  have hR : strongMaximalFunction q g x = SM q φ x := SM_congr hφ x
+  rw [hR]
+  refine item9_core hq0 C d (fun j => transitionKernel K (h j) (n j) (x j)) hkm
+    (fun j => (2 : ℝ≥0∞) ^ (-c * |(h j : ℝ)|)) x (fun j ψ hψ => ?_) φ hφm
+  refine lem23_ennreal (mul_ne_zero hC0 ?_) hq0 (fun g hg => hC K hK g hg _ _ _) ψ hψ
+  exact (ENNReal.rpow_pos (by norm_num) (by norm_num)).ne'
+
+#print axioms item9_of_lem23
+
+
+/-- if `M_q g(x) < ∞`, the absolute integral of `K_m(u,·) g` is bounded uniformly for `u` in a
+bounded neighbourhood of `x` -/
+theorem unif_bound {μ δ q : ℝ} (hμ : 0 < μ) (hδ : 0 < δ) (hq : 1 < q)
+    {K : ℤ → ℝ → ℝ → ℂ} (hK : IsAdaptedKernelFamily μ δ K) {g : ℝ → ℂ} (hg : AEMeasurable g)
+    {x : ℝ} (hfin : maximalFunction q g x ≠ ⊤) (m : ℤ) (r : ℝ) (hr : 0 ≤ r) :
+    ∃ B : ℝ≥0∞, B ≠ ⊤ ∧ ∀ u, |x - u| ≤ r → ∫⁻ y, ‖K m u y‖ₑ * ‖g y‖ₑ ≤ B := by
+  obtain ⟨C, -, hCt, hC⟩ := lintegral_enorm_mul_decay_le_maximalFunction hδ
+  have h1fin : maximalFunction 1 g x ≠ ⊤ :=
+    ne_top_of_le_ne_top hfin (maximalFunction_one_le hq.le hg x)
+  have hm : (0 : ℝ) < (2 : ℝ) ^ m := by positivity
+  refine ⟨ENNReal.ofReal (μ * (1 + 2 ^ m * r) ^ (1 + δ)) * (C * maximalFunction 1 g x),
+    ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.mul_ne_top hCt h1fin), fun u hu => ?_⟩
+  refine le_trans ?_ (mul_le_mul_right (hC m x g) _)
+  rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  refine lintegral_mono fun y => ?_
+  simp only
+  rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
+  gcongr
+  rw [← ofReal_norm]
+  refine ENNReal.ofReal_le_ofReal ((hK.norm_le m u y).trans ?_)
+  have hA : (0 : ℝ) < 1 + 2 ^ m * |u - y| := by positivity
+  have hB : (0 : ℝ) < 1 + 2 ^ m * |x - y| := by positivity
+  have hD : (0 : ℝ) < 1 + 2 ^ m * r := by positivity
+  have hle : 1 + (2 : ℝ) ^ m * |x - y| ≤ (1 + 2 ^ m * r) * (1 + 2 ^ m * |u - y|) := by
+    have ht : |x - y| ≤ r + |u - y| := (abs_sub_le x u y).trans (by linarith)
+    have : (2 : ℝ) ^ m * |x - y| ≤ 2 ^ m * r + 2 ^ m * |u - y| := by
+      rw [← mul_add]; exact mul_le_mul_of_nonneg_left ht hm.le
+    nlinarith [mul_nonneg (mul_nonneg hm.le hr) (mul_nonneg hm.le (abs_nonneg (u - y)))]
+  have hp : (1 + (2 : ℝ) ^ m * |x - y|) ^ (1 + δ) ≤
+      (1 + 2 ^ m * r) ^ (1 + δ) * (1 + 2 ^ m * |u - y|) ^ (1 + δ) := by
+    rw [← Real.mul_rpow hD.le hA.le]
+    exact Real.rpow_le_rpow hB.le hle (by linarith)
+  have hA' : (0 : ℝ) < (1 + 2 ^ m * |u - y|) ^ (1 + δ) := Real.rpow_pos_of_pos hA _
+  have hB' : (0 : ℝ) < (1 + 2 ^ m * |x - y|) ^ (1 + δ) := Real.rpow_pos_of_pos hB _
+  rw [← mul_div_assoc, div_le_div_iff₀ hA' hB']
+  calc μ * 2 ^ m * (1 + (2 : ℝ) ^ m * |x - y|) ^ (1 + δ)
+      ≤ μ * 2 ^ m * ((1 + 2 ^ m * r) ^ (1 + δ) * (1 + 2 ^ m * |u - y|) ^ (1 + δ)) := by gcongr
+    _ = _ := by ring
+
+/-- (repn), tex:301-309, for every `g` with `M_q g(x) < ∞` -/
+theorem repn {μ δ q : ℝ} (hμ : 0 < μ) (hδ : 0 < δ) (hq : 1 < q)
+    {K : ℤ → ℝ → ℝ → ℂ} (hK : IsAdaptedKernelFamily μ δ K) {g : ℝ → ℂ} (hg : AEMeasurable g)
+    {x : ℝ} (hfin : maximalFunction q g x ≠ ⊤) (n h : ℤ) :
+    (∀ u ∈ dyadicInterval (n - 1) x, Integrable fun y => K (n + h) u y * g y) ∧
+    IntegrableOn (kernelOperator K (n + h) g) (dyadicInterval (n - 1) x) ∧
+    transitionOperator K h n g x = ∫ t, transitionKernel K h n x t * g t := by
+  obtain ⟨B, hBt, hB⟩ := unif_bound hμ hδ hq hK hg hfin (n + h) ((2 : ℝ) ^ (-(n - 1)))
+    (by positivity)
+  have hKm := hK.measurable (n + h)
+  have hgs : AEStronglyMeasurable g volume := hg.aestronglyMeasurable
+  have hdist : ∀ u ∈ dyadicInterval (n - 1) x, |x - u| ≤ (2 : ℝ) ^ (-(n - 1)) := fun u hu =>
+    (abs_sub_lt_of_mem_dyadicInterval hu).le
+  have hjoint : ∀ s : Set ℝ, AEStronglyMeasurable (fun p : ℝ × ℝ => K (n + h) p.1 p.2 * g p.2)
+      ((volume.restrict s).prod volume) := fun s =>
+    hKm.aestronglyMeasurable.mul hgs.comp_snd
+  have hI : ∀ s ⊆ dyadicInterval (n - 1) x, MeasurableSet s →
+      Integrable (fun p : ℝ × ℝ => K (n + h) p.1 p.2 * g p.2) ((volume.restrict s).prod volume) := by
+    intro s hs hsm
+    refine ⟨hjoint s, ?_⟩
+    rw [hasFiniteIntegral_iff_eNorm, lintegral_prod _ (hjoint s).eNorm]
+    simp only [eNorm_mul]
+    calc ∫⁻ u in s, ∫⁻ y, ‖K (n + h) u y‖ₑ * ‖g y‖ₑ ≤ ∫⁻ _ in s, B :=
+          setLIntegral_mono' hsm fun u hu => hB u (hdist u (hs hu))
+      _ = B * volume s := by rw [setLIntegral_const]
+      _ ≤ B * volume (dyadicInterval (n - 1) x) := by gcongr
+      _ < ⊤ := by
+          rw [volume_dyadicInterval]
+          exact ENNReal.mul_lt_top hBt.lt_top ENNReal.ofReal_lt_top
+  have hI1 := hI _ (dyadicInterval_subset n x) (measurableSet_dyadicInterval n x)
+  have hI2 := hI _ subset_rfl (measurableSet_dyadicInterval (n - 1) x)
+  refine ⟨fun u hu => ⟨?_, ?_⟩, hI2.integral_prod_left, ?_⟩
+  · exact (hKm.comp measurable_prodMk_left).aestronglyMeasurable.mul hgs
+  · rw [hasFiniteIntegral_iff_eNorm]
+    simp only [eNorm_mul]
+    exact (hB u (hdist u hu)).trans_lt hBt.lt_top
+  · have e1 := integral_integral_swap (f := fun u y => K (n + h) u y * g y) hI1
+    have e2 := integral_integral_swap (f := fun u y => K (n + h) u y * g y) hI2
+    have i1 := hI1.integral_prod_right
+    have i2 := hI2.integral_prod_right
+    simp only [integral_mul_const] at e1 e2 i1 i2
+    show (2 : ℝ) ^ n • (∫ u in dyadicInterval n x, ∫ t, K (n + h) u t * g t) -
+      (2 : ℝ) ^ (n - 1) • (∫ u in dyadicInterval (n - 1) x, ∫ t, K (n + h) u t * g t) = _
+    have j1 : Integrable fun y =>
+        (2 : ℝ) ^ n • ((∫ a in dyadicInterval n x, K (n + h) a y) * g y) :=
+      i1.smul ((2 : ℝ) ^ n)
+    have j2 : Integrable fun y =>
+        (2 : ℝ) ^ (n - 1) • ((∫ a in dyadicInterval (n - 1) x, K (n + h) a y) * g y) :=
+      i2.smul ((2 : ℝ) ^ (n - 1))
+    rw [e1, e2, ← integral_smul, ← integral_smul, ← integral_sub j1 j2]
+    refine integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)
+    simp only [transitionKernel, sub_mul, smul_mul_assoc]
+
+theorem item8_of_lem23 (H : Lem23) : Item8 := by
+  intro μ δ q hμ hδ hq hqδ
+  obtain ⟨C, hC0, hCt, hC⟩ := H hμ hδ hq hqδ
+  refine ⟨C, hC0, hCt, fun K hK g hg n h x => ?_⟩
+  by_cases htop : maximalFunction q g x = ⊤
+  · rw [htop, ENNReal.mul_top]
+    · exact le_top
+    · exact mul_ne_zero hC0 (ENNReal.rpow_pos (by norm_num) (by norm_num)).ne'
+  rw [(repn hμ hδ hq hK hg htop n h).2.2]
+  refine (eNorm_integral_le_lintegral_eNorm _).trans ?_
+  simp only [eNorm_mul]
+  exact hC K hK g hg n h x
+
+#print axioms item8_of_lem23
+
+theorem lem23 : Lem23 := transitionKernel_lintegral_le
+theorem item8 : Item8 := item8_of_lem23 lem23
+theorem item9 : Item9 := item9_of_lem23 lem23
+#print axioms transitionKernel_lintegral_le
+#print axioms item8
+#print axioms item9
+#print axioms repn
+
+end FourierHaarMultipliers

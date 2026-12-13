@@ -1,0 +1,21 @@
+{
+ "comment": "Author-approved structures pinned by signature hash; a `structure` is not a literal `def`, so the checker of docs/frozen-anchors.json does not compare its fields. IsSubordinate is listed in both files. Verified by scripts/frozen_structures.py.",
+ "structures": [
+  {
+   "name": "FourierHaarMultipliers.IsAdaptedKernelFamily",
+   "module": "FourierHaarMultipliers.KernelFamily",
+   "source": "tex:265-276",
+   "approved": "2026-12-12",
+   "record": "docs/PROPOSAL-PHASE1-2026-12-11.md",
+   "signature_sha256": "365b2c8f2608808e6cc58d7f2c7ccbe2dab129c9f0618ec0f271723c4a0772ff"
+  },
+  {
+   "name": "FourierHaarMultipliers.IsSubordinate",
+   "module": "FourierHaarMultipliers.Frozen.IsSubordinate",
+   "source": "tex:498-508",
+   "approved": "2026-12-12",
+   "record": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+   "signature_sha256": "fd28de477c9b7206b47aa5ccbae8a6226188775288347d3fda2027e43a5ef781"
+  }
+ ]
+}

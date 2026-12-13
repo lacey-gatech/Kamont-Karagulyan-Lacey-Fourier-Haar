@@ -1,0 +1,3562 @@
+{
+ "schema_version": 1,
+ "manifest_state": "AUTHOR_APPROVED",
+ "seal_limits": {
+  "max_body_lines": 3,
+  "max_body_bytes": 240
+ },
+ "anchors": [
+  {
+   "id": "dyadic_left_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE1-2026-12-11.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:285-290"
+   },
+   "contract": {
+    "id": "paper.I_n_left",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+   "export": "FourierHaarMultipliers.dyadicLeft",
+   "split_policy": {
+    "source_group": "paper.I_n_left",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/AUDIT-PHASE1-2026-12-11.md"
+   },
+   "abi_sha256": "d50e7a8687f6f7f0f18e01f303fdecebe06c883761d03a9f32e470277f539406",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+  },
+  {
+   "id": "dyadic_interval_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE1-2026-12-11.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:285-290"
+   },
+   "contract": {
+    "id": "paper.I_n",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+   "export": "FourierHaarMultipliers.dyadicInterval",
+   "split_policy": {
+    "source_group": "paper.I_n",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/AUDIT-PHASE1-2026-12-11.md"
+   },
+   "abi_sha256": "d067ab6e1dc917ca5ec85d7ead708afe822546a1f7f19052f7e376c445ea0bef",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+  },
+  {
+   "id": "maximal_function_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE1-2026-12-11.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:381-385"
+   },
+   "contract": {
+    "id": "paper.M_q",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/MaximalFunction.lean",
+   "export": "FourierHaarMultipliers.maximalFunction",
+   "split_policy": {
+    "source_group": "paper.M_q",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/AUDIT-PHASE1-2026-12-11.md"
+   },
+   "abi_sha256": "2ca99543fdf382edb5cff38f6a432eb846e31fff4de1416e97374b178aaecba9",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "82c05dfb2c09678a65dbf9d4e95090e8c975154fb6ce38d5ca6745c6b75e817f"
+  },
+  {
+   "id": "transition_kernel_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE1-2026-12-11.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:301-309"
+   },
+   "contract": {
+    "id": "paper.K_hn",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TransitionKernel.lean",
+   "export": "FourierHaarMultipliers.transitionKernel",
+   "split_policy": {
+    "source_group": "paper.K_hn",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/AUDIT-PHASE1-2026-12-11.md"
+   },
+   "abi_sha256": "1f0f3d7aaa6aa842d94d892e835f2750217a6d2f36a4ebdb42c53b966d5ea77f",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "95167bdad122fa886972954d8a1231c9df35e16d42e98de710332a2e0d107ccb"
+  },
+  {
+   "id": "pointwise_lemma_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE1-2026-12-11.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:405-414"
+   },
+   "contract": {
+    "id": "paper.l_pointwise",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/PointwiseLemma.lean",
+   "export": "FourierHaarMultipliers.transitionKernel_lintegral_le",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.PointwiseLemma",
+    "export": "FourierHaarMultipliers.Internal.transitionKernel_lintegral_le"
+   },
+   "split_policy": {
+    "source_group": "paper.l_pointwise",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md"
+   },
+   "abi_sha256": "5a60e5e13fc8004ee9b253a9d78db7b5803b5793e23ad84fd7698036d0dc176c",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/MaximalFunction.lean",
+     "sha256": "82c05dfb2c09678a65dbf9d4e95090e8c975154fb6ce38d5ca6745c6b75e817f"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TransitionKernel.lean",
+     "sha256": "95167bdad122fa886972954d8a1231c9df35e16d42e98de710332a2e0d107ccb"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "7eb1e5dbfa4c5c42cfe52dfa9530083f844e4da81e5c476c3e8f01bae8d3274b",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "kernel_operator_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:277-280"
+   },
+   "contract": {
+    "id": "paper.U_n",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/KernelOperator.lean",
+   "export": "FourierHaarMultipliers.kernelOperator",
+   "split_policy": {
+    "source_group": "paper.U_n",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md"
+   },
+   "abi_sha256": "2be163bb4241b666a62beb2501ee27fe691d15281ab696e8fee2e099b4433832",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "c2da3c75e71ef4562e5865d5bc4bb6e9c015b3602eb676c38b6fb7d8763e2f69"
+  },
+  {
+   "id": "haar_average_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:285-289"
+   },
+   "contract": {
+    "id": "paper.H_n",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+   "export": "FourierHaarMultipliers.haarAverage",
+   "split_policy": {
+    "source_group": "paper.H_n",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md"
+   },
+   "abi_sha256": "9ea56cb814de8827c627b22a5b8235e896927166084f2eb0b5ea3742ff98f32a",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+  },
+  {
+   "id": "haar_difference_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:285-289"
+   },
+   "contract": {
+    "id": "paper.DeltaH_n",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/HaarDifference.lean",
+   "export": "FourierHaarMultipliers.haarDifference",
+   "split_policy": {
+    "source_group": "paper.DeltaH_n",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md"
+   },
+   "abi_sha256": "d923c29668e85f478a07e4f7d4b43630e922606d48cb2cfa0416e019b4ff02a0",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "7b679dc7c5b1f9525f6c1863c166242b5701b8bb5a7959fa35faad452067feb1"
+  },
+  {
+   "id": "transition_operator_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:291-293"
+   },
+   "contract": {
+    "id": "paper.T_hn",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TransitionOperator.lean",
+   "export": "FourierHaarMultipliers.transitionOperator",
+   "split_policy": {
+    "source_group": "paper.T_hn",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md"
+   },
+   "abi_sha256": "05a0cf0953819bf2cad1174ba6c75885767dff0107736243971c6ea91998fd0f",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarDifference.lean",
+     "sha256": "7b679dc7c5b1f9525f6c1863c166242b5701b8bb5a7959fa35faad452067feb1"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/KernelOperator.lean",
+     "sha256": "c2da3c75e71ef4562e5865d5bc4bb6e9c015b3602eb676c38b6fb7d8763e2f69"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "e3e839bfcd0f71da7eac62fcac0eb401c0be7cb11a9ecbda8ccd0076883e92fe"
+  },
+  {
+   "id": "coord_maximal_function_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:381-387"
+   },
+   "contract": {
+    "id": "paper.M_q_coord",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/CoordMaximalFunction.lean",
+   "export": "FourierHaarMultipliers.coordMaximalFunction",
+   "split_policy": {
+    "source_group": "paper.M_q_coord",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md"
+   },
+   "abi_sha256": "a52782f255c67d6d1da2199bf003c035277d413846567bae21ef7150a1ce2891",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "b9a72e0e1e6c5afa0b5301fd136a3930d0424769b67bd58070e2f329e00c1cde"
+  },
+  {
+   "id": "strong_maximal_function_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:385-387"
+   },
+   "contract": {
+    "id": "paper.M_q_S",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/StrongMaximalFunction.lean",
+   "export": "FourierHaarMultipliers.strongMaximalFunction",
+   "split_policy": {
+    "source_group": "paper.M_q_S",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md"
+   },
+   "abi_sha256": "c7a140045f044c460b734f51e9ec7b72282fcfca4e5739d7a04ef8f8f83f9b37",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/CoordMaximalFunction.lean",
+     "sha256": "b9a72e0e1e6c5afa0b5301fd136a3930d0424769b67bd58070e2f329e00c1cde"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "50361ccdf963efe2b656b7234a403bcd5c2deb32a48b5fb11a55c6f7be17c046"
+  },
+  {
+   "id": "tensor_transition_kernel_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:483-486"
+   },
+   "contract": {
+    "id": "paper.K_hn_tensor",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TensorTransitionKernel.lean",
+   "export": "FourierHaarMultipliers.tensorTransitionKernel",
+   "split_policy": {
+    "source_group": "paper.K_hn_tensor",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md"
+   },
+   "abi_sha256": "d2ace6b514cb9a94ad47b356047e9e93f813c91e2a1a2c0da4de471cde9dd974",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TransitionKernel.lean",
+     "sha256": "95167bdad122fa886972954d8a1231c9df35e16d42e98de710332a2e0d107ccb"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "914b78c430fb75439822b2ef73de0f34c9c802094d45cf7360f92ca9b6768a3e"
+  },
+  {
+   "id": "pointwise_operator_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:411-413"
+   },
+   "contract": {
+    "id": "paper.l_pointwise_operator",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TransitionOperatorBound.lean",
+   "export": "FourierHaarMultipliers.eNorm_transitionOperator_le",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.TransitionOperatorBound",
+    "export": "FourierHaarMultipliers.Internal.eNorm_transitionOperator_le"
+   },
+   "split_policy": {
+    "source_group": "paper.l_pointwise",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md"
+   },
+   "abi_sha256": "25ca90b5e7f6842efbc25ba66c08143b88a4376b10c1dd0c0f4b9acf8b1ed0ee",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/MaximalFunction.lean",
+     "sha256": "82c05dfb2c09678a65dbf9d4e95090e8c975154fb6ce38d5ca6745c6b75e817f"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarDifference.lean",
+     "sha256": "7b679dc7c5b1f9525f6c1863c166242b5701b8bb5a7959fa35faad452067feb1"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/KernelOperator.lean",
+     "sha256": "c2da3c75e71ef4562e5865d5bc4bb6e9c015b3602eb676c38b6fb7d8763e2f69"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TransitionOperator.lean",
+     "sha256": "e3e839bfcd0f71da7eac62fcac0eb401c0be7cb11a9ecbda8ccd0076883e92fe"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "c2d0fe1ce272ee4c0d2708ffd467a90888e96770214033d8f9f2bd3eda185aad",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "pointd_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:487-491"
+   },
+   "contract": {
+    "id": "paper.e_pointd",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TensorPointwiseLemma.lean",
+   "export": "FourierHaarMultipliers.tensorTransitionKernel_lintegral_le",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.TensorPointwiseLemma",
+    "export": "FourierHaarMultipliers.Internal.tensorTransitionKernel_lintegral_le"
+   },
+   "split_policy": {
+    "source_group": "paper.e_pointd",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE2-2026-12-12.md"
+   },
+   "abi_sha256": "92e83f324c737c69983b7ffb8d6c83c02d4f068cd8473336e95e7cc0b6179ab1",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TransitionKernel.lean",
+     "sha256": "95167bdad122fa886972954d8a1231c9df35e16d42e98de710332a2e0d107ccb"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorTransitionKernel.lean",
+     "sha256": "914b78c430fb75439822b2ef73de0f34c9c802094d45cf7360f92ca9b6768a3e"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/CoordMaximalFunction.lean",
+     "sha256": "b9a72e0e1e6c5afa0b5301fd136a3930d0424769b67bd58070e2f329e00c1cde"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/StrongMaximalFunction.lean",
+     "sha256": "50361ccdf963efe2b656b7234a403bcd5c2deb32a48b5fb11a55c6f7be17c046"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "11b463af8535e1b0f265173747959508b09843b4b6bd00a883a7308e2079a746",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "lp_space_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:498-499"
+   },
+   "contract": {
+    "id": "paper.Lp_space",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+   "export": "FourierHaarMultipliers.LpSpace",
+   "split_policy": {
+    "source_group": "paper.Lp_space",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "23beb7c4b7ff6b5cd47837cf2f0dd4e2885deb7284031283a5ea6786406ff161",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+  },
+  {
+   "id": "lp_family_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:498-499"
+   },
+   "contract": {
+    "id": "paper.Lp_family",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/LpFamily.lean",
+   "export": "FourierHaarMultipliers.LpFamily",
+   "split_policy": {
+    "source_group": "paper.Lp_family",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "e1506129b17a2d47546dff2bc198493960df69d30f77ae20158cd3163ef840a8",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "af7a5893db277ea2a55f62f208ac2db5a67a1d5a0d688472bc0c49e9f35d249c"
+  },
+  {
+   "id": "tensor_haar_difference_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:477-479"
+   },
+   "contract": {
+    "id": "paper.DeltaH_n_tensor",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TensorHaarDifference.lean",
+   "export": "FourierHaarMultipliers.tensorHaarDifference",
+   "split_policy": {
+    "source_group": "paper.DeltaH_n_tensor",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "24ff65200779bed487835e4c256a0e29e8ec0c2de176a73067d63da587ebdaa5",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarDifference.lean",
+     "sha256": "7b679dc7c5b1f9525f6c1863c166242b5701b8bb5a7959fa35faad452067feb1"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "1c5f394ef0b5b96c5d69ce7b2ace90aa7ffb789f40f53e74198cf59283fd9b0b"
+  },
+  {
+   "id": "haar_block_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:477-479"
+   },
+   "contract": {
+    "id": "paper.DeltaH_n_Lp",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/HaarBlock.lean",
+   "export": "FourierHaarMultipliers.haarBlock",
+   "split_policy": {
+    "source_group": "paper.DeltaH_n_Lp",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "71da87e22cab7b809d3df3bbc19ae65479585ee27e6fc280c1593000d6d41ee6",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarDifference.lean",
+     "sha256": "7b679dc7c5b1f9525f6c1863c166242b5701b8bb5a7959fa35faad452067feb1"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorHaarDifference.lean",
+     "sha256": "1c5f394ef0b5b96c5d69ce7b2ace90aa7ffb789f40f53e74198cf59283fd9b0b"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "f7e466a700b0f8e82e7160d5025a3b77f2b2f22df968a848f2300aeaf3a416e3"
+  },
+  {
+   "id": "tensor_kernel_operator_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:472-477"
+   },
+   "contract": {
+    "id": "paper.U_n_tensor",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TensorKernelOperator.lean",
+   "export": "FourierHaarMultipliers.tensorKernelOperator",
+   "split_policy": {
+    "source_group": "paper.U_n_tensor",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "9864d43baf84ce0778872f2c4a5062212bc116188af1b17efe42f5c19f991350",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "7844d263584dbb7e9265dbc4db4b129dbbb48790732af0ca6db66ca7fbbcbe03"
+  },
+  {
+   "id": "band_operator_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:493-497"
+   },
+   "contract": {
+    "id": "paper.U_n_band",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/BandOperator.lean",
+   "export": "FourierHaarMultipliers.bandOperator",
+   "split_policy": {
+    "source_group": "paper.U_n_band",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "baffd44c81066aa02c2d717e73f743ce0e0f259a53dd6b6e3095546a23a52559",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorKernelOperator.lean",
+     "sha256": "7844d263584dbb7e9265dbc4db4b129dbbb48790732af0ca6db66ca7fbbcbe03"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "dd90ba1ae9183cea094c57475c6ea971cb445798fd07c79f445a07ad3b1c0c30"
+  },
+  {
+   "id": "square_function_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:503-506"
+   },
+   "contract": {
+    "id": "paper.square_function",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/SquareFunction.lean",
+   "export": "FourierHaarMultipliers.squareFunction",
+   "split_policy": {
+    "source_group": "paper.square_function",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "a304d422603489c3bb4203ecc13560e7e92d77c6379bbba83df600dac7a581e2",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "8d00f7e75b0e9a95b5d49a91339b30e6e4ab0ede76cf1552cac3c4437cb29fe6"
+  },
+  {
+   "id": "is_subordinate_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:498-508"
+   },
+   "contract": {
+    "id": "paper.d_subord",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/IsSubordinate.lean",
+   "export": "FourierHaarMultipliers.IsSubordinate",
+   "split_policy": {
+    "source_group": "paper.d_subord",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "7b5e5ac9e3dc6fe6113cc7faccfae94a6cfe9ddb1d53870e1a5f140f58f2a1c0",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpFamily.lean",
+     "sha256": "af7a5893db277ea2a55f62f208ac2db5a67a1d5a0d688472bc0c49e9f35d249c"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorKernelOperator.lean",
+     "sha256": "7844d263584dbb7e9265dbc4db4b129dbbb48790732af0ca6db66ca7fbbcbe03"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/BandOperator.lean",
+     "sha256": "dd90ba1ae9183cea094c57475c6ea971cb445798fd07c79f445a07ad3b1c0c30"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/SquareFunction.lean",
+     "sha256": "8d00f7e75b0e9a95b5d49a91339b30e6e4ab0ede76cf1552cac3c4437cb29fe6"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "cb68b79c992113365b109d82e8b1eb896ef9f962c8b3ef829923472ab1fdb185"
+  },
+  {
+   "id": "is_dilation_covariant_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:509-511"
+   },
+   "contract": {
+    "id": "paper.d_subord_covariant",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/IsDilationCovariant.lean",
+   "export": "FourierHaarMultipliers.IsDilationCovariant",
+   "split_policy": {
+    "source_group": "paper.d_subord_covariant",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "04ba4fb95ecf79e1f5693116c90ff7115becdb20504167f177b8f60add2c8582",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpFamily.lean",
+     "sha256": "af7a5893db277ea2a55f62f208ac2db5a67a1d5a0d688472bc0c49e9f35d249c"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "4dcab2b5bee473664fc7a318e26b62778b6f0fc04147722027e0ed1e473ee7bc"
+  },
+  {
+   "id": "maximal_sum_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:579"
+   },
+   "contract": {
+    "id": "paper.S_Lambda_star",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/MaximalSum.lean",
+   "export": "FourierHaarMultipliers.maximalSum",
+   "split_policy": {
+    "source_group": "paper.S_Lambda_star",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "8adbb1a5640b03a47eaab48f9d1e4a992474c837b5417ac159af311135f8c4f7",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "412040e82198d2cf82de6037276e2d64284367db7ed996db7549040ee7173dfb"
+  },
+  {
+   "id": "weak_lp_norm_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:228-231"
+   },
+   "contract": {
+    "id": "paper.weak_Lp",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/WeakLpNorm.lean",
+   "export": "FourierHaarMultipliers.weakLpNorm",
+   "split_policy": {
+    "source_group": "paper.weak_Lp",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "4a5267c2cd02ddd4d7aa390cb7dfda9ecb70f303cf7a175f67109c8976e98afb",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "9066e3f8ccb646fca08108662ef644a723055b9272cc8c7e27ad564fb2a56b2f"
+  },
+  {
+   "id": "haar_resolution_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:211-214"
+   },
+   "contract": {
+    "id": "paper.haar_resolution",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/HaarResolution.lean",
+   "export": "FourierHaarMultipliers.hasSum_haarBlock",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.HaarResolution",
+    "export": "FourierHaarMultipliers.Internal.hasSum_haarBlock"
+   },
+   "split_policy": {
+    "source_group": "paper.haar_resolution",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "557a3ff4822549fb05df292bd9c8a3754b5fd864622487844e955d8df55ab968",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarDifference.lean",
+     "sha256": "7b679dc7c5b1f9525f6c1863c166242b5701b8bb5a7959fa35faad452067feb1"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorHaarDifference.lean",
+     "sha256": "1c5f394ef0b5b96c5d69ce7b2ace90aa7ffb789f40f53e74198cf59283fd9b0b"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarBlock.lean",
+     "sha256": "f7e466a700b0f8e82e7160d5025a3b77f2b2f22df968a848f2300aeaf3a416e3"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "d8d7536fa9ade4ee8245e3e5d3eac7ce929ba1a20e734bca0abbb08c6ed1e864",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "p1_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:523-535"
+   },
+   "contract": {
+    "id": "paper.p_P1",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/HaarBlockDecay.lean",
+   "export": "FourierHaarMultipliers.exists_haarBlock_sum_decay",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.HaarBlockDecay",
+    "export": "FourierHaarMultipliers.Internal.exists_haarBlock_sum_decay"
+   },
+   "split_policy": {
+    "source_group": "paper.p_P1",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "cd87afe864dac426d0d49347c4f943fbdcf5730c5344c1384fec71e054b934fc",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarDifference.lean",
+     "sha256": "7b679dc7c5b1f9525f6c1863c166242b5701b8bb5a7959fa35faad452067feb1"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorHaarDifference.lean",
+     "sha256": "1c5f394ef0b5b96c5d69ce7b2ace90aa7ffb789f40f53e74198cf59283fd9b0b"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarBlock.lean",
+     "sha256": "f7e466a700b0f8e82e7160d5025a3b77f2b2f22df968a848f2300aeaf3a416e3"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpFamily.lean",
+     "sha256": "af7a5893db277ea2a55f62f208ac2db5a67a1d5a0d688472bc0c49e9f35d249c"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorKernelOperator.lean",
+     "sha256": "7844d263584dbb7e9265dbc4db4b129dbbb48790732af0ca6db66ca7fbbcbe03"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/BandOperator.lean",
+     "sha256": "dd90ba1ae9183cea094c57475c6ea971cb445798fd07c79f445a07ad3b1c0c30"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/SquareFunction.lean",
+     "sha256": "8d00f7e75b0e9a95b5d49a91339b30e6e4ab0ede76cf1552cac3c4437cb29fe6"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsSubordinate.lean",
+     "sha256": "cb68b79c992113365b109d82e8b1eb896ef9f962c8b3ef829923472ab1fdb185"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "c9ba8119cf862f4b61678a4bf6593cfeb6d5ca5753159e3af85f4ebdb4355891",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "t2_forward_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:571-579"
+   },
+   "contract": {
+    "id": "paper.t_T2_forward",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TransferenceForward.lean",
+   "export": "FourierHaarMultipliers.maximalSum_le_haar",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.TransferenceForward",
+    "export": "FourierHaarMultipliers.Internal.maximalSum_le_haar"
+   },
+   "split_policy": {
+    "source_group": "paper.t_T2",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "05fa2f2f8a37f9be85364bdfcc4a0f634640eb1fd0342a24911fe7f4556307c0",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarDifference.lean",
+     "sha256": "7b679dc7c5b1f9525f6c1863c166242b5701b8bb5a7959fa35faad452067feb1"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorHaarDifference.lean",
+     "sha256": "1c5f394ef0b5b96c5d69ce7b2ace90aa7ffb789f40f53e74198cf59283fd9b0b"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarBlock.lean",
+     "sha256": "f7e466a700b0f8e82e7160d5025a3b77f2b2f22df968a848f2300aeaf3a416e3"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpFamily.lean",
+     "sha256": "af7a5893db277ea2a55f62f208ac2db5a67a1d5a0d688472bc0c49e9f35d249c"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorKernelOperator.lean",
+     "sha256": "7844d263584dbb7e9265dbc4db4b129dbbb48790732af0ca6db66ca7fbbcbe03"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/BandOperator.lean",
+     "sha256": "dd90ba1ae9183cea094c57475c6ea971cb445798fd07c79f445a07ad3b1c0c30"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/SquareFunction.lean",
+     "sha256": "8d00f7e75b0e9a95b5d49a91339b30e6e4ab0ede76cf1552cac3c4437cb29fe6"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsSubordinate.lean",
+     "sha256": "cb68b79c992113365b109d82e8b1eb896ef9f962c8b3ef829923472ab1fdb185"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/MaximalSum.lean",
+     "sha256": "412040e82198d2cf82de6037276e2d64284367db7ed996db7549040ee7173dfb"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/WeakLpNorm.lean",
+     "sha256": "9066e3f8ccb646fca08108662ef644a723055b9272cc8c7e27ad564fb2a56b2f"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "2c1c2f222239081effc5be0c52426ab727484638750ff627c2da4658264c26d8",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "t2_reverse_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:580-585"
+   },
+   "contract": {
+    "id": "paper.t_T2_reverse",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TransferenceReverse.lean",
+   "export": "FourierHaarMultipliers.haar_le_maximalSum",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.TransferenceReverse",
+    "export": "FourierHaarMultipliers.Internal.haar_le_maximalSum"
+   },
+   "split_policy": {
+    "source_group": "paper.t_T2",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "228c897e519eebc6749d03c60f2754faaa16052f11ebb40bf271d93531cefa73",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarDifference.lean",
+     "sha256": "7b679dc7c5b1f9525f6c1863c166242b5701b8bb5a7959fa35faad452067feb1"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorHaarDifference.lean",
+     "sha256": "1c5f394ef0b5b96c5d69ce7b2ace90aa7ffb789f40f53e74198cf59283fd9b0b"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarBlock.lean",
+     "sha256": "f7e466a700b0f8e82e7160d5025a3b77f2b2f22df968a848f2300aeaf3a416e3"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpFamily.lean",
+     "sha256": "af7a5893db277ea2a55f62f208ac2db5a67a1d5a0d688472bc0c49e9f35d249c"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorKernelOperator.lean",
+     "sha256": "7844d263584dbb7e9265dbc4db4b129dbbb48790732af0ca6db66ca7fbbcbe03"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/BandOperator.lean",
+     "sha256": "dd90ba1ae9183cea094c57475c6ea971cb445798fd07c79f445a07ad3b1c0c30"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/SquareFunction.lean",
+     "sha256": "8d00f7e75b0e9a95b5d49a91339b30e6e4ab0ede76cf1552cac3c4437cb29fe6"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsSubordinate.lean",
+     "sha256": "cb68b79c992113365b109d82e8b1eb896ef9f962c8b3ef829923472ab1fdb185"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/MaximalSum.lean",
+     "sha256": "412040e82198d2cf82de6037276e2d64284367db7ed996db7549040ee7173dfb"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/WeakLpNorm.lean",
+     "sha256": "9066e3f8ccb646fca08108662ef644a723055b9272cc8c7e27ad564fb2a56b2f"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsDilationCovariant.lean",
+     "sha256": "4dcab2b5bee473664fc7a318e26b62778b6f0fc04147722027e0ed1e473ee7bc"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "33b159a62cfc0640604d1da4888e4f67e0e7b234b20d9a33f9c9b2cd9e7a6301",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "c_smooth_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:646-657"
+   },
+   "contract": {
+    "id": "paper.c_C_smooth",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/KernelSubordination.lean",
+   "export": "FourierHaarMultipliers.exists_isSubordinate_tensorKernelOperator",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.KernelSubordination",
+    "export": "FourierHaarMultipliers.Internal.exists_isSubordinate_tensorKernelOperator"
+   },
+   "split_policy": {
+    "source_group": "paper.c_C_smooth",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE3-2026-12-12.md"
+   },
+   "abi_sha256": "2733a4e212d37ea7f451eec51ee8b0ada044a2f53dfba6a02ce8f440b942b9e1",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarDifference.lean",
+     "sha256": "7b679dc7c5b1f9525f6c1863c166242b5701b8bb5a7959fa35faad452067feb1"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorHaarDifference.lean",
+     "sha256": "1c5f394ef0b5b96c5d69ce7b2ace90aa7ffb789f40f53e74198cf59283fd9b0b"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarBlock.lean",
+     "sha256": "f7e466a700b0f8e82e7160d5025a3b77f2b2f22df968a848f2300aeaf3a416e3"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpFamily.lean",
+     "sha256": "af7a5893db277ea2a55f62f208ac2db5a67a1d5a0d688472bc0c49e9f35d249c"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorKernelOperator.lean",
+     "sha256": "7844d263584dbb7e9265dbc4db4b129dbbb48790732af0ca6db66ca7fbbcbe03"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/BandOperator.lean",
+     "sha256": "dd90ba1ae9183cea094c57475c6ea971cb445798fd07c79f445a07ad3b1c0c30"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/SquareFunction.lean",
+     "sha256": "8d00f7e75b0e9a95b5d49a91339b30e6e4ab0ede76cf1552cac3c4437cb29fe6"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsSubordinate.lean",
+     "sha256": "cb68b79c992113365b109d82e8b1eb896ef9f962c8b3ef829923472ab1fdb185"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/MaximalSum.lean",
+     "sha256": "412040e82198d2cf82de6037276e2d64284367db7ed996db7549040ee7173dfb"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/WeakLpNorm.lean",
+     "sha256": "9066e3f8ccb646fca08108662ef644a723055b9272cc8c7e27ad564fb2a56b2f"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/KernelOperator.lean",
+     "sha256": "c2da3c75e71ef4562e5865d5bc4bb6e9c015b3602eb676c38b6fb7d8763e2f69"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "cfb6dc35fa07adc852e04ae697869a85bc8e24e7d5b38f850423b3e88b9890db",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "dyadic_rectangle_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:207-210"
+   },
+   "contract": {
+    "id": "paper.D_n",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/DyadicRectangle.lean",
+   "export": "FourierHaarMultipliers.dyadicRectangle",
+   "split_policy": {
+    "source_group": "paper.D_n",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md"
+   },
+   "abi_sha256": "897e3b65bb44bc4d91fb3604bdedb7f2521100540c46af8c701a215a6d498fd0",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "7eaec610021c3318e035c9772cd09e2f1b7d3a57e46c6538d9248a0c1ce279ba"
+  },
+  {
+   "id": "fourier_transform_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:204-206"
+   },
+   "contract": {
+    "id": "paper.fourier_transform",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/FourierTransform.lean",
+   "export": "FourierHaarMultipliers.fourierTransform",
+   "split_policy": {
+    "source_group": "paper.fourier_transform",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md"
+   },
+   "abi_sha256": "580a8a363f3bf3942f0e981100c07676134c71c611c25c8a858aee4ca68cd7c1",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "d85ae4a20acced19c5f827177e5603754fc9922cef4b34495bdec9adb3439cf1"
+  },
+  {
+   "id": "is_block_multiplier_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:204-206"
+   },
+   "contract": {
+    "id": "paper.T_n_sharpblock",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/IsBlockMultiplier.lean",
+   "export": "FourierHaarMultipliers.IsBlockMultiplier",
+   "split_policy": {
+    "source_group": "paper.T_n_sharpblock",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md"
+   },
+   "abi_sha256": "40e1c2bee6dd3030d2c08055cd8db21d208ea0492f7df57ccb419e35ad348ade",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicRectangle.lean",
+     "sha256": "7eaec610021c3318e035c9772cd09e2f1b7d3a57e46c6538d9248a0c1ce279ba"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/FourierTransform.lean",
+     "sha256": "d85ae4a20acced19c5f827177e5603754fc9922cef4b34495bdec9adb3439cf1"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "5e9db35adb51bcef7ed763a908b31dd6d811190b3873c2ca3790076ac6008559"
+  },
+  {
+   "id": "haar_mother_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:182-191"
+   },
+   "contract": {
+    "id": "paper.h",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/HaarMother.lean",
+   "export": "FourierHaarMultipliers.haarMother",
+   "split_policy": {
+    "source_group": "paper.h",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md"
+   },
+   "abi_sha256": "a9a84e8e59850d51d20d562adf9ff2f9b374e84cea1906e3f3e28401495a85c4",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "8834b41554a9816de6f0ab03eff4d28fdcd1e36b0f5b74054311689b6b32b6c9"
+  },
+  {
+   "id": "haar_function_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:193-200"
+   },
+   "contract": {
+    "id": "paper.h_nk_tensor",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/HaarFunction.lean",
+   "export": "FourierHaarMultipliers.haarFunction",
+   "split_policy": {
+    "source_group": "paper.h_nk_tensor",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md"
+   },
+   "abi_sha256": "098ae5ce1d4c315b396e829a553ad6c550bf6c7724e29b380c412f4401e2b309",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarMother.lean",
+     "sha256": "8834b41554a9816de6f0ab03eff4d28fdcd1e36b0f5b74054311689b6b32b6c9"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "9c4f0cfadd6568a43c789654de350b5a87d3b3f56d07148960a64f44a9bebc27"
+  },
+  {
+   "id": "haar_block_expansion_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:201-202"
+   },
+   "contract": {
+    "id": "paper.DeltaH_n_projection",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/HaarBlockExpansion.lean",
+   "export": "FourierHaarMultipliers.haarBlock_ae_eq_tsum_haarFunction",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.HaarBlockExpansion",
+    "export": "FourierHaarMultipliers.Internal.haarBlock_ae_eq_tsum_haarFunction"
+   },
+   "split_policy": {
+    "source_group": "paper.DeltaH_n_projection",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md"
+   },
+   "abi_sha256": "7fd17c9c3ef3bd16e2bac5c2d9abef92aae78ed5ed7a76e0509e494f4683dcba",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarDifference.lean",
+     "sha256": "7b679dc7c5b1f9525f6c1863c166242b5701b8bb5a7959fa35faad452067feb1"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorHaarDifference.lean",
+     "sha256": "1c5f394ef0b5b96c5d69ce7b2ace90aa7ffb789f40f53e74198cf59283fd9b0b"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarBlock.lean",
+     "sha256": "f7e466a700b0f8e82e7160d5025a3b77f2b2f22df968a848f2300aeaf3a416e3"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarMother.lean",
+     "sha256": "8834b41554a9816de6f0ab03eff4d28fdcd1e36b0f5b74054311689b6b32b6c9"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarFunction.lean",
+     "sha256": "9c4f0cfadd6568a43c789654de350b5a87d3b3f56d07148960a64f44a9bebc27"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "84b99ba6c56a01c531d745d22449d19050e97dbe923dd9f5efbf4497cbf848e1",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "block_multiplier_existence_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:204-214"
+   },
+   "contract": {
+    "id": "paper.T_n_orthogonal_resolution",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/BlockMultiplierExistence.lean",
+   "export": "FourierHaarMultipliers.exists_unique_blockMultiplier",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.BlockMultiplierExistence",
+    "export": "FourierHaarMultipliers.Internal.exists_unique_blockMultiplier"
+   },
+   "split_policy": {
+    "source_group": "paper.T_n_orthogonal_resolution",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md"
+   },
+   "abi_sha256": "499dbc5a2af5fb841d70a9c1126bc92b5e697b6f17832063dba129742d10cb9b",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicRectangle.lean",
+     "sha256": "7eaec610021c3318e035c9772cd09e2f1b7d3a57e46c6538d9248a0c1ce279ba"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/FourierTransform.lean",
+     "sha256": "d85ae4a20acced19c5f827177e5603754fc9922cef4b34495bdec9adb3439cf1"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsBlockMultiplier.lean",
+     "sha256": "5e9db35adb51bcef7ed763a908b31dd6d811190b3873c2ca3790076ac6008559"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpFamily.lean",
+     "sha256": "af7a5893db277ea2a55f62f208ac2db5a67a1d5a0d688472bc0c49e9f35d249c"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "7df49f79ad5b73c3213a99de3550a380b6eaeee2324ac4631c93b50336b8d18e",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "sharp_lp_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:699-704"
+   },
+   "contract": {
+    "id": "paper.e_sharpLP",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/SharpLittlewoodPaley.lean",
+   "export": "FourierHaarMultipliers.blockMultiplier_squareFunction_equiv",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.SharpLittlewoodPaley",
+    "export": "FourierHaarMultipliers.Internal.blockMultiplier_squareFunction_equiv"
+   },
+   "split_policy": {
+    "source_group": "paper.e_sharpLP",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md"
+   },
+   "abi_sha256": "d5f3e5150cc0d26ec80d9a5a71192fe102c95bb489f9ead22e3a414f1408e347",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicRectangle.lean",
+     "sha256": "7eaec610021c3318e035c9772cd09e2f1b7d3a57e46c6538d9248a0c1ce279ba"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/FourierTransform.lean",
+     "sha256": "d85ae4a20acced19c5f827177e5603754fc9922cef4b34495bdec9adb3439cf1"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsBlockMultiplier.lean",
+     "sha256": "5e9db35adb51bcef7ed763a908b31dd6d811190b3873c2ca3790076ac6008559"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpFamily.lean",
+     "sha256": "af7a5893db277ea2a55f62f208ac2db5a67a1d5a0d688472bc0c49e9f35d249c"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/SquareFunction.lean",
+     "sha256": "8d00f7e75b0e9a95b5d49a91339b30e6e4ab0ede76cf1552cac3c4437cb29fe6"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "802629c3dcc6bfdb13bb6404aa9b9bcad3da3a39d0d59c21c376c4a1d86561bb",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "t1_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:221-232"
+   },
+   "contract": {
+    "id": "paper.t_T1",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/MaximalEquivalence.lean",
+   "export": "FourierHaarMultipliers.maximalSum_blockMultiplier_equiv_haar",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.MaximalEquivalence",
+    "export": "FourierHaarMultipliers.Internal.maximalSum_blockMultiplier_equiv_haar"
+   },
+   "split_policy": {
+    "source_group": "paper.t_T1",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE4-2026-12-12.md"
+   },
+   "abi_sha256": "254b2d03b36ced1947d9aefc64831c92e1b780ce1047535d0b371d7750038327",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarDifference.lean",
+     "sha256": "7b679dc7c5b1f9525f6c1863c166242b5701b8bb5a7959fa35faad452067feb1"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorHaarDifference.lean",
+     "sha256": "1c5f394ef0b5b96c5d69ce7b2ace90aa7ffb789f40f53e74198cf59283fd9b0b"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarBlock.lean",
+     "sha256": "f7e466a700b0f8e82e7160d5025a3b77f2b2f22df968a848f2300aeaf3a416e3"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicRectangle.lean",
+     "sha256": "7eaec610021c3318e035c9772cd09e2f1b7d3a57e46c6538d9248a0c1ce279ba"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/FourierTransform.lean",
+     "sha256": "d85ae4a20acced19c5f827177e5603754fc9922cef4b34495bdec9adb3439cf1"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsBlockMultiplier.lean",
+     "sha256": "5e9db35adb51bcef7ed763a908b31dd6d811190b3873c2ca3790076ac6008559"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpFamily.lean",
+     "sha256": "af7a5893db277ea2a55f62f208ac2db5a67a1d5a0d688472bc0c49e9f35d249c"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/MaximalSum.lean",
+     "sha256": "412040e82198d2cf82de6037276e2d64284367db7ed996db7549040ee7173dfb"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/WeakLpNorm.lean",
+     "sha256": "9066e3f8ccb646fca08108662ef644a723055b9272cc8c7e27ad564fb2a56b2f"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "b2c0eec0c024b37aac819d70ffeeb6afda5e26f1c79cecf8abf90226b9c659a9",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "torus_measure_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:721-728"
+   },
+   "contract": {
+    "id": "paper.torus",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+   "export": "FourierHaarMultipliers.torusMeasure",
+   "split_policy": {
+    "source_group": "paper.torus",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "e1fbe262874240ab12ffdd9c757550e6229f7e2ba91085167fbb057863ee5f50",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+  },
+  {
+   "id": "torus_lp_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:728-738"
+   },
+   "contract": {
+    "id": "paper.Lp_torus",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusLp.lean",
+   "export": "FourierHaarMultipliers.TorusLp",
+   "split_policy": {
+    "source_group": "paper.Lp_torus",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "a345df1963575a73654fcbeedd732e11900887bc1921dc52aca2075a6e760dde",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+     "sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "e45332e11c1ad05a3a9109cc58356b0ce5f307d3b6120768147846c6a9f1f516"
+  },
+  {
+   "id": "frequency_block_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:721-726"
+   },
+   "contract": {
+    "id": "paper.Delta_n_blocks",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/FrequencyBlock.lean",
+   "export": "FourierHaarMultipliers.frequencyBlock",
+   "split_policy": {
+    "source_group": "paper.Delta_n_blocks",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "59a1fa30d488568621803fa62a76481496c81e9a53535e77438ee0a1a0d4db54",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "19b5a1c8c33590ee616f428a0e65fcd554387633ac4a6f93650023a5bdc00a74"
+  },
+  {
+   "id": "torus_block_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:726-728"
+   },
+   "contract": {
+    "id": "paper.T_n_torus",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusBlock.lean",
+   "export": "FourierHaarMultipliers.torusBlock",
+   "split_policy": {
+    "source_group": "paper.T_n_torus",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "a3e61f3b8fba87de5a8ce880f3db081b31ee9c62762c80deb98abe2110df65d3",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/FrequencyBlock.lean",
+     "sha256": "19b5a1c8c33590ee616f428a0e65fcd554387633ac4a6f93650023a5bdc00a74"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+     "sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusLp.lean",
+     "sha256": "e45332e11c1ad05a3a9109cc58356b0ce5f307d3b6120768147846c6a9f1f516"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "1a1856b02e40d1e7997d8dd2ad9c8c8d80f3c8d0e4c7941693fecd9a093ae5eb"
+  },
+  {
+   "id": "torus_haar_average_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:728-730"
+   },
+   "contract": {
+    "id": "paper.H_n_torus",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusHaarAverage.lean",
+   "export": "FourierHaarMultipliers.torusHaarAverage",
+   "split_policy": {
+    "source_group": "paper.H_n_torus",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "ecc7dc8bad86c3dedc8b5a67d3b9057ce63849d1968d6ba7ba3156e44a3d33ff",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "6779999fd1277b1ad274ddad31229b6e537ec6de17365c16255b9e3c61cfa2ca"
+  },
+  {
+   "id": "torus_haar_difference_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:728-730"
+   },
+   "contract": {
+    "id": "paper.DeltaH_n_torus_1d",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusHaarDifference.lean",
+   "export": "FourierHaarMultipliers.torusHaarDifference",
+   "split_policy": {
+    "source_group": "paper.DeltaH_n_torus_1d",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "bf114c706655c280f08098b04302bd89a5047fe0caa33093ef141c167f389e34",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarAverage.lean",
+     "sha256": "6779999fd1277b1ad274ddad31229b6e537ec6de17365c16255b9e3c61cfa2ca"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "092a2c38427b41f8a0e603edb9a06b81a1c845b3af53c9a65523bdc089725c97"
+  },
+  {
+   "id": "torus_tensor_haar_difference_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:730-731"
+   },
+   "contract": {
+    "id": "paper.DeltaH_n_torus_tensor",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusTensorHaarDifference.lean",
+   "export": "FourierHaarMultipliers.torusTensorHaarDifference",
+   "split_policy": {
+    "source_group": "paper.DeltaH_n_torus_tensor",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "f5610629185dbb771cad819a5a81ac79528787012ee7d34ab52652d6f5984532",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarAverage.lean",
+     "sha256": "6779999fd1277b1ad274ddad31229b6e537ec6de17365c16255b9e3c61cfa2ca"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarDifference.lean",
+     "sha256": "092a2c38427b41f8a0e603edb9a06b81a1c845b3af53c9a65523bdc089725c97"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "7c18a5af397f898bdcb367812c865a27e44346018d780fb925035680a8e9b9c5"
+  },
+  {
+   "id": "torus_haar_block_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:728-731"
+   },
+   "contract": {
+    "id": "paper.DeltaH_n_torus",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusHaarBlock.lean",
+   "export": "FourierHaarMultipliers.torusHaarBlock",
+   "split_policy": {
+    "source_group": "paper.DeltaH_n_torus",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "5325cf3f0472582e394bc02d3e4c840a8aa5f95c6baad45db2469796f9fad571",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+     "sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusLp.lean",
+     "sha256": "e45332e11c1ad05a3a9109cc58356b0ce5f307d3b6120768147846c6a9f1f516"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarAverage.lean",
+     "sha256": "6779999fd1277b1ad274ddad31229b6e537ec6de17365c16255b9e3c61cfa2ca"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarDifference.lean",
+     "sha256": "092a2c38427b41f8a0e603edb9a06b81a1c845b3af53c9a65523bdc089725c97"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusTensorHaarDifference.lean",
+     "sha256": "7c18a5af397f898bdcb367812c865a27e44346018d780fb925035680a8e9b9c5"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "1dc86f91e7287c27bb5ac5e44108e86ee3801b077f4caaea898d8a1461753f40"
+  },
+  {
+   "id": "torus_haar_function_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:728-731"
+   },
+   "contract": {
+    "id": "paper.h_nk_torus",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusHaarFunction.lean",
+   "export": "FourierHaarMultipliers.torusHaarFunction",
+   "split_policy": {
+    "source_group": "paper.h_nk_torus",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "988fbbb4a0aff6bf6862f8ee2994235262ba46677c38cd59ac87687a04b561ef",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarMother.lean",
+     "sha256": "8834b41554a9816de6f0ab03eff4d28fdcd1e36b0f5b74054311689b6b32b6c9"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "9a936bc228ab8a61c002d6917da2b3c568c1d4455459367f35291371cbb24d36"
+  },
+  {
+   "id": "torus_maximal_sum_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:734-741"
+   },
+   "contract": {
+    "id": "paper.maximal_operators_torus",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusMaximalSum.lean",
+   "export": "FourierHaarMultipliers.torusMaximalSum",
+   "split_policy": {
+    "source_group": "paper.maximal_operators_torus",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "0cf252996980d1ed82a7b33109811146867e888ce4a2c8df85bc6183a0de89d4",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+     "sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusLp.lean",
+     "sha256": "e45332e11c1ad05a3a9109cc58356b0ce5f307d3b6120768147846c6a9f1f516"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "2e2d77357ae0bcb153e59ef311033a0c8d00240195107ce6b1ac105df3f7827f"
+  },
+  {
+   "id": "torus_weak_lp_norm_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:734-741"
+   },
+   "contract": {
+    "id": "paper.weak_Lp_torus",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusWeakLpNorm.lean",
+   "export": "FourierHaarMultipliers.torusWeakLpNorm",
+   "split_policy": {
+    "source_group": "paper.weak_Lp_torus",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "e09ea74772ca949e96d8e52c8075fc0945f5f6269a42f23dd1dfc5e06db2cef8",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+     "sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "18d4a975ae42df3c633ffb7e7a00b9e8f88bb264341cd5398d7c575e6d802e68"
+  },
+  {
+   "id": "shift_array_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:805-807"
+   },
+   "contract": {
+    "id": "paper.Lambda_h",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/ShiftArray.lean",
+   "export": "FourierHaarMultipliers.shiftArray",
+   "split_policy": {
+    "source_group": "paper.Lambda_h",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "5a35fed8a83d4fc48d4fde627d1714fd1d64650bbc05a8e02bf0623dbf7fd284",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "4ed059d2dc64ed06ef82e524a341ddde50f5e530b9ad5bf46e736f4bd78dd4b9"
+  },
+  {
+   "id": "torus_block_resolution_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:726-732"
+   },
+   "contract": {
+    "id": "paper.T_n_torus_resolution",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusBlockResolution.lean",
+   "export": "FourierHaarMultipliers.torusBlock_resolution",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.TorusBlockResolution",
+    "export": "FourierHaarMultipliers.Internal.torusBlock_resolution"
+   },
+   "split_policy": {
+    "source_group": "paper.T_n_torus_resolution",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "bc27a81017681513f5f3ab7331260d3763072bc99d448a18849eaddbde791175",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/FrequencyBlock.lean",
+     "sha256": "19b5a1c8c33590ee616f428a0e65fcd554387633ac4a6f93650023a5bdc00a74"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+     "sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusLp.lean",
+     "sha256": "e45332e11c1ad05a3a9109cc58356b0ce5f307d3b6120768147846c6a9f1f516"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusBlock.lean",
+     "sha256": "1a1856b02e40d1e7997d8dd2ad9c8c8d80f3c8d0e4c7941693fecd9a093ae5eb"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "6fa54e6cef6820630286cf0a6990b9632075fddac2d3b2da3cccbf5b8607fc7b",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "torus_haar_block_resolution_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:728-732"
+   },
+   "contract": {
+    "id": "paper.DeltaH_n_torus_resolution",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusHaarBlockResolution.lean",
+   "export": "FourierHaarMultipliers.torusHaarBlock_resolution",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.TorusHaarBlockResolution",
+    "export": "FourierHaarMultipliers.Internal.torusHaarBlock_resolution"
+   },
+   "split_policy": {
+    "source_group": "paper.DeltaH_n_torus_resolution",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "b73c16927bf6ba14e31af0a8791ed6ef5e27d824530c3eeaa8ab246781043c29",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+     "sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusLp.lean",
+     "sha256": "e45332e11c1ad05a3a9109cc58356b0ce5f307d3b6120768147846c6a9f1f516"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarAverage.lean",
+     "sha256": "6779999fd1277b1ad274ddad31229b6e537ec6de17365c16255b9e3c61cfa2ca"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarDifference.lean",
+     "sha256": "092a2c38427b41f8a0e603edb9a06b81a1c845b3af53c9a65523bdc089725c97"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusTensorHaarDifference.lean",
+     "sha256": "7c18a5af397f898bdcb367812c865a27e44346018d780fb925035680a8e9b9c5"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarBlock.lean",
+     "sha256": "1dc86f91e7287c27bb5ac5e44108e86ee3801b077f4caaea898d8a1461753f40"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "f146a335ee24517b02dd25fa90806e830cb1c414540047de4ea5776cbd4658f7",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "torus_haar_block_expansion_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:728-731"
+   },
+   "contract": {
+    "id": "paper.DeltaH_n_torus_projection",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusHaarBlockExpansion.lean",
+   "export": "FourierHaarMultipliers.torusHaarBlock_ae_eq_sum_torusHaarFunction",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.TorusHaarBlockExpansion",
+    "export": "FourierHaarMultipliers.Internal.torusHaarBlock_ae_eq_sum_torusHaarFunction"
+   },
+   "split_policy": {
+    "source_group": "paper.DeltaH_n_torus_projection",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "f8434e0fefeab10df87fb380272b59e41309d08250b116e28aa2cb8d0e7f4038",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+     "sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusLp.lean",
+     "sha256": "e45332e11c1ad05a3a9109cc58356b0ce5f307d3b6120768147846c6a9f1f516"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarAverage.lean",
+     "sha256": "6779999fd1277b1ad274ddad31229b6e537ec6de17365c16255b9e3c61cfa2ca"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarDifference.lean",
+     "sha256": "092a2c38427b41f8a0e603edb9a06b81a1c845b3af53c9a65523bdc089725c97"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusTensorHaarDifference.lean",
+     "sha256": "7c18a5af397f898bdcb367812c865a27e44346018d780fb925035680a8e9b9c5"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarBlock.lean",
+     "sha256": "1dc86f91e7287c27bb5ac5e44108e86ee3801b077f4caaea898d8a1461753f40"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarMother.lean",
+     "sha256": "8834b41554a9816de6f0ab03eff4d28fdcd1e36b0f5b74054311689b6b32b6c9"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarFunction.lean",
+     "sha256": "9a936bc228ab8a61c002d6917da2b3c568c1d4455459367f35291371cbb24d36"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "e41e3d5ba1a9b0d874155ab2e14d036887ae25c85c33f1b438a2872d07d64d0b",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "t3_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:734-741"
+   },
+   "contract": {
+    "id": "paper.t_T3",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusMaximalEquivalence.lean",
+   "export": "FourierHaarMultipliers.torusMaximalSum_torusBlock_equiv_haar",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.TorusMaximalEquivalence",
+    "export": "FourierHaarMultipliers.Internal.torusMaximalSum_torusBlock_equiv_haar"
+   },
+   "split_policy": {
+    "source_group": "paper.t_T3",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "09ea4a3b7581d083bcf2732f3bf4fa8d1d57171c11278f35f7aaf67fd64a0f02",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/FrequencyBlock.lean",
+     "sha256": "19b5a1c8c33590ee616f428a0e65fcd554387633ac4a6f93650023a5bdc00a74"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+     "sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusLp.lean",
+     "sha256": "e45332e11c1ad05a3a9109cc58356b0ce5f307d3b6120768147846c6a9f1f516"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusBlock.lean",
+     "sha256": "1a1856b02e40d1e7997d8dd2ad9c8c8d80f3c8d0e4c7941693fecd9a093ae5eb"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarAverage.lean",
+     "sha256": "6779999fd1277b1ad274ddad31229b6e537ec6de17365c16255b9e3c61cfa2ca"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarDifference.lean",
+     "sha256": "092a2c38427b41f8a0e603edb9a06b81a1c845b3af53c9a65523bdc089725c97"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusTensorHaarDifference.lean",
+     "sha256": "7c18a5af397f898bdcb367812c865a27e44346018d780fb925035680a8e9b9c5"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarBlock.lean",
+     "sha256": "1dc86f91e7287c27bb5ac5e44108e86ee3801b077f4caaea898d8a1461753f40"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMaximalSum.lean",
+     "sha256": "2e2d77357ae0bcb153e59ef311033a0c8d00240195107ce6b1ac105df3f7827f"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusWeakLpNorm.lean",
+     "sha256": "18d4a975ae42df3c633ffb7e7a00b9e8f88bb264341cd5398d7c575e6d802e68"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "46dfb966733f07222b944daef0ac53676cf6e7d0f38c8072ecfe286d8e794b4f",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "haarshift_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:827-833"
+   },
+   "contract": {
+    "id": "paper.l_haarshift",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusHaarShift.lean",
+   "export": "FourierHaarMultipliers.torusMaximalSum_haar_shiftArray_le",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.TorusHaarShift",
+    "export": "FourierHaarMultipliers.Internal.torusMaximalSum_haar_shiftArray_le"
+   },
+   "split_policy": {
+    "source_group": "paper.l_haarshift",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "17570e2d69cb930b39f6052374c97192a3970396d1a827052a46aa7ffc749261",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/ShiftArray.lean",
+     "sha256": "4ed059d2dc64ed06ef82e524a341ddde50f5e530b9ad5bf46e736f4bd78dd4b9"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+     "sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusLp.lean",
+     "sha256": "e45332e11c1ad05a3a9109cc58356b0ce5f307d3b6120768147846c6a9f1f516"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarAverage.lean",
+     "sha256": "6779999fd1277b1ad274ddad31229b6e537ec6de17365c16255b9e3c61cfa2ca"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarDifference.lean",
+     "sha256": "092a2c38427b41f8a0e603edb9a06b81a1c845b3af53c9a65523bdc089725c97"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusTensorHaarDifference.lean",
+     "sha256": "7c18a5af397f898bdcb367812c865a27e44346018d780fb925035680a8e9b9c5"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusHaarBlock.lean",
+     "sha256": "1dc86f91e7287c27bb5ac5e44108e86ee3801b077f4caaea898d8a1461753f40"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMaximalSum.lean",
+     "sha256": "2e2d77357ae0bcb153e59ef311033a0c8d00240195107ce6b1ac105df3f7827f"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "f3f43b75f5b7ce1b98c470c5c83d4bdc82a4534fdd43c165d30ace29c28e30c4",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "down_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:881-884"
+   },
+   "contract": {
+    "id": "paper.l_down",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusShiftDown.lean",
+   "export": "FourierHaarMultipliers.torusMaximalSum_shiftArray_le_add_two",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.TorusShiftDown",
+    "export": "FourierHaarMultipliers.Internal.torusMaximalSum_shiftArray_le_add_two"
+   },
+   "split_policy": {
+    "source_group": "paper.l_down",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "13b09fe21700424a23615db4bab691458195af627b1089008743fc56024197a1",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/ShiftArray.lean",
+     "sha256": "4ed059d2dc64ed06ef82e524a341ddde50f5e530b9ad5bf46e736f4bd78dd4b9"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/FrequencyBlock.lean",
+     "sha256": "19b5a1c8c33590ee616f428a0e65fcd554387633ac4a6f93650023a5bdc00a74"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+     "sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusLp.lean",
+     "sha256": "e45332e11c1ad05a3a9109cc58356b0ce5f307d3b6120768147846c6a9f1f516"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusBlock.lean",
+     "sha256": "1a1856b02e40d1e7997d8dd2ad9c8c8d80f3c8d0e4c7941693fecd9a093ae5eb"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMaximalSum.lean",
+     "sha256": "2e2d77357ae0bcb153e59ef311033a0c8d00240195107ce6b1ac105df3f7827f"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "411c2528d702fe6a8cb5af72bab19ff5f4e26e56d4504929621360f5f17ffff0",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "up_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:900-906"
+   },
+   "contract": {
+    "id": "paper.l_up",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/TorusShiftUp.lean",
+   "export": "FourierHaarMultipliers.torusMaximalSum_shiftArray_neg_le",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.TorusShiftUp",
+    "export": "FourierHaarMultipliers.Internal.torusMaximalSum_shiftArray_neg_le"
+   },
+   "split_policy": {
+    "source_group": "paper.l_up",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE5-2026-12-12.md"
+   },
+   "abi_sha256": "6ce5751be150c83088d437fea2ad371632d2493692053486ee43c19f8e9b3b3a",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/ShiftArray.lean",
+     "sha256": "4ed059d2dc64ed06ef82e524a341ddde50f5e530b9ad5bf46e736f4bd78dd4b9"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/FrequencyBlock.lean",
+     "sha256": "19b5a1c8c33590ee616f428a0e65fcd554387633ac4a6f93650023a5bdc00a74"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+     "sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusLp.lean",
+     "sha256": "e45332e11c1ad05a3a9109cc58356b0ce5f307d3b6120768147846c6a9f1f516"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusBlock.lean",
+     "sha256": "1a1856b02e40d1e7997d8dd2ad9c8c8d80f3c8d0e4c7941693fecd9a093ae5eb"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMaximalSum.lean",
+     "sha256": "2e2d77357ae0bcb153e59ef311033a0c8d00240195107ce6b1ac105df3f7827f"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "2d30ccb557c1947bc7469690d8b83ef8788dd89631a1fba6bf8ab3b9dd3c678e",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "smooth_space_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:1047-1050"
+   },
+   "contract": {
+    "id": "paper.Dsmooth",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/IsSmoothSpace.lean",
+   "export": "FourierHaarMultipliers.IsSmoothSpace",
+   "split_policy": {
+    "source_group": "paper.Dsmooth",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md"
+   },
+   "abi_sha256": "63f2148c2c8271ba3eb9830bbfbfedc5ba184cfa9a2cf8470b6c342e33f63028",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "3a9a886a3ad0e721053e6c5657fcdbf3a12defae0333c2d725059b9993ae6238"
+  },
+  {
+   "id": "martingale_difference_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:1023"
+   },
+   "contract": {
+    "id": "paper.martingale_difference",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/IsMartingaleDifference.lean",
+   "export": "FourierHaarMultipliers.IsMartingaleDifference",
+   "split_policy": {
+    "source_group": "paper.martingale_difference",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md"
+   },
+   "abi_sha256": "7d5cf3cd24c0394ecbf6ce897b2333a8d61f47a546f5e1d46e9161864d511388",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "486accad40703c1e323292238435d55ff30e3e0e0ad2bf086416adf16062cca0"
+  },
+  {
+   "id": "product_system_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:1023-1027"
+   },
+   "contract": {
+    "id": "paper.t2",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/ProductSystem.lean",
+   "export": "FourierHaarMultipliers.productSystem",
+   "split_policy": {
+    "source_group": "paper.t2",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md"
+   },
+   "abi_sha256": "95f3fdaa2e8dfdc6ce5579129f8d72ee8599a9121b80aed4554183cf4c3a8447",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "fad4ffe11e949bb3b3d53c225d28ef3c005b787c80ba8dce2ecd263f7f568e38"
+  },
+  {
+   "id": "bounded_arrays_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:245-247"
+   },
+   "contract": {
+    "id": "paper.L_N_d",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/BoundedArrays.lean",
+   "export": "FourierHaarMultipliers.boundedArrays",
+   "split_policy": {
+    "source_group": "paper.L_N_d",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md"
+   },
+   "abi_sha256": "0d35b430865cb9949cfda82ac7565fc438bd15fcc7fb2d7048fc14858963e42f",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "e4598c5b0d93d67b6e95328d5b8f6f4d421b1366fdeba0a6a43ff815e90a1c90"
+  },
+  {
+   "id": "ell2smooth_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:1060-1062"
+   },
+   "contract": {
+    "id": "paper.l_ell2smooth",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/SmoothSpaceLpTwo.lean",
+   "export": "FourierHaarMultipliers.isSmoothSpace_lp_two",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.SmoothSpaceLpTwo",
+    "export": "FourierHaarMultipliers.Internal.isSmoothSpace_lp_two"
+   },
+   "split_policy": {
+    "source_group": "paper.l_ell2smooth",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md"
+   },
+   "abi_sha256": "6321f6482bb7b24269f945171644d6edc69fa0397a74428202df72979bda3f96",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsSmoothSpace.lean",
+     "sha256": "3a9a886a3ad0e721053e6c5657fcdbf3a12defae0333c2d725059b9993ae6238"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "2267aa833fac989cc92c40c2069fbe909af66217e228127fc3c7b271d8bb8897",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "t5_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:1072-1077"
+   },
+   "contract": {
+    "id": "paper.t_T5",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/ProductSystemSmooth.lean",
+   "export": "FourierHaarMultipliers.exists_productSystem_smooth_le",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.ProductSystemSmooth",
+    "export": "FourierHaarMultipliers.Internal.exists_productSystem_smooth_le"
+   },
+   "split_policy": {
+    "source_group": "paper.t_T5",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md"
+   },
+   "abi_sha256": "bd0afcf8d9f6a9a4d9ca8af5cbda7662d659887d77e66f742f2973aa8825ad12",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsMartingaleDifference.lean",
+     "sha256": "486accad40703c1e323292238435d55ff30e3e0e0ad2bf086416adf16062cca0"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsSmoothSpace.lean",
+     "sha256": "3a9a886a3ad0e721053e6c5657fcdbf3a12defae0333c2d725059b9993ae6238"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/ProductSystem.lean",
+     "sha256": "fad4ffe11e949bb3b3d53c225d28ef3c005b787c80ba8dce2ecd263f7f568e38"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "d1e52f60020d172003f5c14e4e75a50ab250874e8bc1c26b913ebbed368d90a5",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "t8_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:1028-1033"
+   },
+   "contract": {
+    "id": "paper.t_T8",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/ProductSystemMaximal.lean",
+   "export": "FourierHaarMultipliers.exists_productSystem_maximal_le",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.ProductSystemMaximal",
+    "export": "FourierHaarMultipliers.Internal.exists_productSystem_maximal_le"
+   },
+   "split_policy": {
+    "source_group": "paper.t_T8",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md"
+   },
+   "abi_sha256": "94d19ca5d409e7e05f7399af1110742ae2455081bde28d98f642cf2537b182f6",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/BoundedArrays.lean",
+     "sha256": "e4598c5b0d93d67b6e95328d5b8f6f4d421b1366fdeba0a6a43ff815e90a1c90"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsMartingaleDifference.lean",
+     "sha256": "486accad40703c1e323292238435d55ff30e3e0e0ad2bf086416adf16062cca0"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/ProductSystem.lean",
+     "sha256": "fad4ffe11e949bb3b3d53c225d28ef3c005b787c80ba8dce2ecd263f7f568e38"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "fbea53e63948ff07ac7ec931abd788ab3c8d5cd3861071ddf6747dd20fbe0aae",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "t4_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-12",
+    "approval_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:248-255"
+   },
+   "contract": {
+    "id": "paper.t_T4",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/LogarithmicBound.lean",
+   "export": "FourierHaarMultipliers.maximalSum_boundedArrays_equiv_log",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.LogarithmicBound",
+    "export": "FourierHaarMultipliers.Internal.maximalSum_boundedArrays_equiv_log"
+   },
+   "split_policy": {
+    "source_group": "paper.t_T4",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE6-2026-12-12.md"
+   },
+   "abi_sha256": "b827d6a67cccd210c5e85663e1f5114803406d5700e6c4ec1b3969d19cba6e04",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/BoundedArrays.lean",
+     "sha256": "e4598c5b0d93d67b6e95328d5b8f6f4d421b1366fdeba0a6a43ff815e90a1c90"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpSpace.lean",
+     "sha256": "f09de2eeef63b53bc73d80e9d00a22ef0d44c1b6771e61692c272d8f8cb3ff7d"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicLeft.lean",
+     "sha256": "cbf4c3dac57b2885a3fbf2fc7416aceaccb5e2f3302e4a6ad729ddf9ab9269d4"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicInterval.lean",
+     "sha256": "02e0a3c43b63489379d32b6269b3924bdf994224d17f875eebdb4345a1b33c96"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarAverage.lean",
+     "sha256": "d983a2b755924413fd80b6b9cc0976e6b485871a9c106ead9b5e0dd3fc6b6fa8"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarDifference.lean",
+     "sha256": "7b679dc7c5b1f9525f6c1863c166242b5701b8bb5a7959fa35faad452067feb1"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TensorHaarDifference.lean",
+     "sha256": "1c5f394ef0b5b96c5d69ce7b2ace90aa7ffb789f40f53e74198cf59283fd9b0b"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/HaarBlock.lean",
+     "sha256": "f7e466a700b0f8e82e7160d5025a3b77f2b2f22df968a848f2300aeaf3a416e3"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/DyadicRectangle.lean",
+     "sha256": "7eaec610021c3318e035c9772cd09e2f1b7d3a57e46c6538d9248a0c1ce279ba"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/FourierTransform.lean",
+     "sha256": "d85ae4a20acced19c5f827177e5603754fc9922cef4b34495bdec9adb3439cf1"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsBlockMultiplier.lean",
+     "sha256": "5e9db35adb51bcef7ed763a908b31dd6d811190b3873c2ca3790076ac6008559"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/LpFamily.lean",
+     "sha256": "af7a5893db277ea2a55f62f208ac2db5a67a1d5a0d688472bc0c49e9f35d249c"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/MaximalSum.lean",
+     "sha256": "412040e82198d2cf82de6037276e2d64284367db7ed996db7549040ee7173dfb"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "18563acb51993126ca45603afdc6b9ef3bb513b164e4f826d843b04b2ae3ba33",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "weyl_multiplier_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-13",
+    "approval_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:1208-1217"
+   },
+   "contract": {
+    "id": "paper.Weyl_multiplier",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/IsWeylMultiplier.lean",
+   "export": "FourierHaarMultipliers.IsWeylMultiplier",
+   "split_policy": {
+    "source_group": "paper.Weyl_multiplier",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md"
+   },
+   "abi_sha256": "68c0570dda84c4e9096044339a650e13cbd2cf07306164d3e4b306e74007ce6a",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "e29842bd0694128f3a304f523f3cc9a79180d4bd5c614ec67616ac730ece15a9"
+  },
+  {
+   "id": "rc_multiplier_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-13",
+    "approval_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:1221-1222"
+   },
+   "contract": {
+    "id": "paper.RC_multiplier",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/IsRCMultiplier.lean",
+   "export": "FourierHaarMultipliers.IsRCMultiplier",
+   "split_policy": {
+    "source_group": "paper.RC_multiplier",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md"
+   },
+   "abi_sha256": "b570339700d3f44723a4955681a70ee1fa21d1ff16bed1df4e9cda17107ae8c1",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsWeylMultiplier.lean",
+     "sha256": "e29842bd0694128f3a304f523f3cc9a79180d4bd5c614ec67616ac730ece15a9"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "b87c28114b616267a9b54cca01e900466cd0ccd1dba298f3ec372d0e2610ff65"
+  },
+  {
+   "id": "uc_multiplier_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-13",
+    "approval_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:1222-1224"
+   },
+   "contract": {
+    "id": "paper.UC_multiplier",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/IsUCMultiplier.lean",
+   "export": "FourierHaarMultipliers.IsUCMultiplier",
+   "split_policy": {
+    "source_group": "paper.UC_multiplier",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md"
+   },
+   "abi_sha256": "1177de0d2773df57ec8aab57be886888bdbe15e6abd9dd0f5ff72d6acc514d2a",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "be66abe1d669a496a2eaff092a87f2f26c6e339e22cc173657b91682928e9c05"
+  },
+  {
+   "id": "pc_multiplier_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-13",
+    "approval_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:1256-1262"
+   },
+   "contract": {
+    "id": "paper.PC_multiplier",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/IsPCMultiplier.lean",
+   "export": "FourierHaarMultipliers.IsPCMultiplier",
+   "split_policy": {
+    "source_group": "paper.PC_multiplier",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md"
+   },
+   "abi_sha256": "c1b479cd90e5ba96ef035783487294b93b4698a190511fca9b76e6aa63e3940e",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsWeylMultiplier.lean",
+     "sha256": "e29842bd0694128f3a304f523f3cc9a79180d4bd5c614ec67616ac730ece15a9"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "ac216b840aa21bd6ca8c404219fced99fa9074735d0eb285c4892565505a9090"
+  },
+  {
+   "id": "rectangle_shell_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-13",
+    "approval_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:1270-1275"
+   },
+   "contract": {
+    "id": "paper.rect",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/RectangleShell.lean",
+   "export": "FourierHaarMultipliers.rectangleShell",
+   "split_policy": {
+    "source_group": "paper.rect",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md"
+   },
+   "abi_sha256": "9da44f258df5e80baabacb0d6430823a5bb4172bec7405c5dd414f0562202a72",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "ffb5275d94d90b7d658dc2bc5267254062d9e6274aca1757172e8fdad79404f5"
+  },
+  {
+   "id": "shell_polynomial_system_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-13",
+    "approval_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:1270-1275, 1298-1305"
+   },
+   "contract": {
+    "id": "paper.r33",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/IsShellPolynomialSystem.lean",
+   "export": "FourierHaarMultipliers.IsShellPolynomialSystem",
+   "split_policy": {
+    "source_group": "paper.r33",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md"
+   },
+   "abi_sha256": "4f9ef362b30720d01dafa92111440fb2058f45710bdf59830145dddc76eb60e5",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/FrequencyBlock.lean",
+     "sha256": "19b5a1c8c33590ee616f428a0e65fcd554387633ac4a6f93650023a5bdc00a74"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/RectangleShell.lean",
+     "sha256": "ffb5275d94d90b7d658dc2bc5267254062d9e6274aca1757172e8fdad79404f5"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+     "sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusLp.lean",
+     "sha256": "e45332e11c1ad05a3a9109cc58356b0ce5f307d3b6120768147846c6a9f1f516"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "95891d4432e2f3fda65cc446d49573dcf0c25a679c51a4ca7bd2a250c061069d"
+  },
+  {
+   "id": "c1_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-13",
+    "approval_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:1298-1308"
+   },
+   "contract": {
+    "id": "paper.c_C1",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/LogPCMultiplier.lean",
+   "export": "FourierHaarMultipliers.isPCMultiplier_log_of_isShellPolynomialSystem",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.LogPCMultiplier",
+    "export": "FourierHaarMultipliers.Internal.isPCMultiplier_log_of_isShellPolynomialSystem"
+   },
+   "split_policy": {
+    "source_group": "paper.c_C1",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md"
+   },
+   "abi_sha256": "9be65bc0c34f7f6fb56bad43d40e49853abcda14ee4c7aabb82cc41499ac9b7d",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsWeylMultiplier.lean",
+     "sha256": "e29842bd0694128f3a304f523f3cc9a79180d4bd5c614ec67616ac730ece15a9"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsPCMultiplier.lean",
+     "sha256": "ac216b840aa21bd6ca8c404219fced99fa9074735d0eb285c4892565505a9090"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsRCMultiplier.lean",
+     "sha256": "b87c28114b616267a9b54cca01e900466cd0ccd1dba298f3ec372d0e2610ff65"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/FrequencyBlock.lean",
+     "sha256": "19b5a1c8c33590ee616f428a0e65fcd554387633ac4a6f93650023a5bdc00a74"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/RectangleShell.lean",
+     "sha256": "ffb5275d94d90b7d658dc2bc5267254062d9e6274aca1757172e8fdad79404f5"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+     "sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusLp.lean",
+     "sha256": "e45332e11c1ad05a3a9109cc58356b0ce5f307d3b6120768147846c6a9f1f516"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsShellPolynomialSystem.lean",
+     "sha256": "95891d4432e2f3fda65cc446d49573dcf0c25a679c51a4ca7bd2a250c061069d"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "4a9bf983b1a0f0c9a14cd3863f00da15aad4fb29b46c77fe6d1ef8d5172cad01",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "c2_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Michael Lacey",
+    "approved_at": "2026-12-13",
+    "approval_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2",
+    "range": "Fourier_Haar_Multiplers.tex:1363-1366"
+   },
+   "contract": {
+    "id": "paper.c_C2",
+    "version": "1"
+   },
+   "path": "FourierHaarMultipliers/Frozen/ShellUCMultiplier.lean",
+   "export": "FourierHaarMultipliers.isUCMultiplier_of_isShellPolynomialSystem",
+   "implementation": {
+    "module": "FourierHaarMultipliers.Internal.ShellUCMultiplier",
+    "export": "FourierHaarMultipliers.Internal.isUCMultiplier_of_isShellPolynomialSystem"
+   },
+   "split_policy": {
+    "source_group": "paper.c_C2",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "docs/PROPOSAL-PHASE7-2026-12-12.md"
+   },
+   "abi_sha256": "a440d303c47b7d10ccb8809e9a747348675bc62131d68aa1af59753a045cc351",
+   "definition_closure": [
+    {
+     "path": "FourierHaarMultipliers/Frozen/FrequencyBlock.lean",
+     "sha256": "19b5a1c8c33590ee616f428a0e65fcd554387633ac4a6f93650023a5bdc00a74"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/RectangleShell.lean",
+     "sha256": "ffb5275d94d90b7d658dc2bc5267254062d9e6274aca1757172e8fdad79404f5"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusMeasure.lean",
+     "sha256": "1a96b013fb9b72a0f8cdb76f99c80de512244b1e4980478755f28f9da566b193"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/TorusLp.lean",
+     "sha256": "e45332e11c1ad05a3a9109cc58356b0ce5f307d3b6120768147846c6a9f1f516"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsShellPolynomialSystem.lean",
+     "sha256": "95891d4432e2f3fda65cc446d49573dcf0c25a679c51a4ca7bd2a250c061069d"
+    },
+    {
+     "path": "FourierHaarMultipliers/Frozen/IsUCMultiplier.lean",
+     "sha256": "be66abe1d669a496a2eaff092a87f2f26c6e339e22cc173657b91682928e9c05"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "e52c6f68506654631b23496e394197c470388403336ac8fcc01dc70ae9564eaa",
+   "suffix_sha256": "1204bd95ae69b2728aaf49055d9d3055dca702ed387d736291b4fce020a63bbd",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  }
+ ]
+}

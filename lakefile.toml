@@ -1,0 +1,24 @@
+name = "FourierHaarMultipliers"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["FourierHaarMultipliers"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+# Research repo, not a Mathlib PR: the header linter requires Mathlib's exact
+# copyright/license block. Re-enable if this is ever upstreamed.
+weak.linter.style.header = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "FourierHaarMultipliers"
+# Build every module, including any quarantined DRAFT_SORRY anchor, which the
+# root module may not import.
+globs = ["FourierHaarMultipliers", "FourierHaarMultipliers.+"]
