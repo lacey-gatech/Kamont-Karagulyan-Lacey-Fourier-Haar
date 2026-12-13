@@ -14,7 +14,8 @@ theorems and 49 definitions. There is no `sorry`, no custom axiom and no externa
   Corollary **C1** (tex:1298-1308) and Corollary **C2** (tex:1363-1366), with six definitions (Weyl, RC-, UC- and
   PC-multipliers, the shells `U_m`, the systems (r33)).
 - Git: the state after Phase 7 is the first commit on `main`, made on 2026-12-13 at the author's request. Later commits
-  need the author's explicit yes again. There is no remote.
+  and pushes need the author's explicit yes again. The remote `origin` is the public repository
+  <https://github.com/lacey-gatech/Kamont-Karagulyan-Lacey-Fourier-Haar>.
 
 ## Phase 7
 
