@@ -18,7 +18,13 @@ it in the version `95f1219c…`: **PASS** (third report). The two replacements i
 word, the optional ones were not. The file then has sha256
 `f51900b8ddb96924a45c2d904bfdb455c7e19ed00c9bcbf772c2c4f4596983ad`.
 
-The three reports follow, unchanged except for the level of the headings.
+**Added later on 2026-12-13: item 17.** The definition of a martingale difference sequence, the sense of the infinite sums and the
+reduction of (bdg) to probability spaces (tex:1023, 1027, 1059, 1108) were added at the author's request. The agent that made the other
+corrections wrote the text, and the reviewer checked it in the version `94262fd8…`: **PASS** (fourth report). Its replacements R1, R2 and
+R3 (lines 1059, 1023, 1094) were then applied word for word. The file then has sha256
+`15ce6c92cd63041f4c1b02e8485828a38a599af3066eb0445abdd29cdeb1313e`.
+
+The four reports follow, unchanged except for the level of the headings.
 
 ## Referee report on the edits to Fourier_Haar_Multiplers.tex
 
@@ -313,3 +319,88 @@ I read the Lean code but did not build it.
 **Optional.** 1296, append: `  The proof below uses only the martingale $\{\ZE_mg\}$, not the system $\ZD$.`
 
 Your version and mine both compile without errors or undefined references. Each has 32 pages (HEAD has 31) and the same single overfull box in the bibliography. I changed nothing in the repository.
+
+## Check of the remark 17 repair
+
+**Version read:** sha256 `94262fd8…`, unchanged from start to end. The diff against HEAD is lines 1023, 1027, 1059, 1108 only.
+
+**Overall: PASS.** The definition, the limit argument and your new reduction to probability spaces are correct. One wording in 1059 should be made precise (the initial value d_k). Two small changes are recommended and one is optional.
+
+### 1. Line 1023: OK
+- **Same as Lean.** `IsMartingaleDifference` asks for `ℱ_n`-measurability up to a null set, plus integral 0 over every set of `ℱ_{n-1}` of finite measure. For elements of L^p "up to a null set" is automatic, and integrability over sets of finite measure follows from `g_n ∈ L^p`. The theorems in Lean assume L^p separately.
+- **Lebesgue or Borel.** Lean takes sub-σ-algebras of the Borel sets, while the text allows Lebesgue measurable sets. This makes no difference: replace `ℱ_n` by the Borel sets that differ from a set of `ℱ_n` by a null set.
+- **σ-finiteness sentence.** True.
+- **Generated filtration.** True. If all g_n vanish off `[0,1)`, the complement always lies in an atom of infinite measure. Before the first non-zero g_n the generated σ-algebra is trivial.
+- "We do not assume this" is slightly ambiguous; "this" could be read as "the last condition" (R2).
+
+### 2. Line 1059: OK, but the initial value needs a clause
+**The decomposition is right.**
+- Take `ℱ_j`-measurable representatives. The set where d_k is the first non-zero difference lies in `ℱ_k`.
+- It is the disjoint union of its parts with `‖d_k‖ > 1` and `1/(i+1) < ‖d_k‖ ≤ 1/i`. Each part is in `ℱ_k` and has finite measure, because `d_k ∈ L^r`. Null parts are dropped.
+
+**It is a martingale on each A.** For l > k and `B ⊂ A` with `B ∈ ℱ_{l-1}`, B has finite measure, so `∫_B d_l = 0`. The earlier differences vanish on A, so `M_k = d_k` there.
+
+**The summation is right.**
+- The factor `1/|A|` cancels, the square function on A contains only the terms j ≥ k, and off all the sets A everything is 0.
+- So (bdg) follows with the same constant `C_r D`, independent of the filtration, X and the sequence.
+
+**The initial value.**
+- If "differences" means only `M_{l}-M_{l-1}` for l > k, then (bdg) is false for a martingale with `M_k ≠ 0`. The constant martingale 1 is a counterexample.
+- So d_k must be counted as a difference. Line 1340 uses the word the other way: there ψ_1 is not among "the differences".
+- If (bdg) is only known for martingales starting at 0, then `‖M*‖ ≤ ‖d_k‖ + ‖(M-d_k)*‖` gives the constant `(1+C)D`. This uses `D ≥ 1`, which holds for X ≠ {0} (put x = 0 in (Dsmooth)). It stays linear in D. See R1.
+
+**Your two tests.**
+- *Only member `1_{[0,1]}`.* It is a difference sequence for its generated filtration. Here A = [0,1], the martingale is constantly 1, and both sides of (bdg) have norm 1. This is exactly the case that needs d_k counted.
+- *σ-finite on a part of the line only.* Nothing changes. On an atom of infinite measure every L^r function measurable there is 0, so the first non-zero difference appears only after a set of finite measure has split off.
+- I simulated both effects on random trees with atoms of infinite measure, with values in `ℓ^q_N(ℂ)` and r = 1, 1.5, 2, 4. The decomposition held exactly. The ratios stayed below 1.13 times D.
+
+**Last sentence (Littlewood-Paley).** True for 1 < r < ∞.
+- On each A, `‖d_k‖_r ≤ ‖M_last‖_r` because conditional expectation is a contraction. So the initial value costs only a constant.
+- *Product version at 1126-1128.* For finite boxes of a product system both sides factorize, so the one-variable inequality gives it. For families as in 1147 it follows by random signs in each variable and Khinchine.
+
+I could not check in what form [ZK] and [Pis] state (bdg), in particular their convention for the initial value. Lean does not use your reduction: it proves the inequality directly for such sequences on any measure space. So the reduction is new, and it is right.
+
+`d_j ∈ L^r(ℝ)` should be `L^r(ℝ,X)`, since the d_j are X-valued.
+
+### 3. Line 1027: OK, not circular
+- The reading is the Lean one: the limit over the cubes is a hypothesis, and unconditional convergence is a conclusion.
+- *Convergence.* For finite E the chain 1123-1125, with λ_n = 0 off E, gives `‖Σ_E λ_n g_n‖_p ≤ C D^d ‖(Σ_E|g_n|²)^{1/2}‖_p`. It uses (t1) only, not the final inequality.
+- *Square function.* The finite Littlewood-Paley inequality on the cubes, together with the assumed limit and monotone convergence, gives `(Σ|g_n|²)^{1/2} ∈ L^p`. Dominated convergence then makes the partial sums Cauchy.
+- *Passing to the limit.* Both sides of T5 converge over the cubes. For T8 the maximum of N functions is continuous in L^p.
+- Only the finite case of T5 is used, so there is no circle.
+
+### 4. Line 1108: OK
+- *j ≥ 2.* The component with index (n_1,…,n_{j-1}) is `g^{(j)}_{n_j}(x_j)` times an element of X that does not depend on x_j. So it is `ℱ^{(j)}_{n_j}`-measurable with the right integrals. The filtration is the same for all components, so the W-valued function is a difference sequence. For finite sums only finitely many components are non-zero.
+- *j = 1.* The same reason works, with values in X. The text at 1094 says only "immediately follows" (optional R3).
+
+### 5. Other uses: OK
+- **1147.** `Σ ΔH_n f` converges to f over the cubes, so the sense of 1027 applies. The dyadic filtration is σ-finite. "Martingale difference sequence … for a filtration" now has a definition that fits. The argument of 1027 uses only the proof of T5, so it also covers these non-product families.
+- **1340-1345.** Only finitely many μ_m(l) are non-zero, so the finite case is enough. On a probability space the definition is the usual one. The martingale there starts at 0, so the point in item 2 does not arise.
+- **p = 2, N = 1.** Then q = 2, the space is `ℓ²_1`, `q-1 = 1` and `1+log 1 = 1`. T8 reads `‖Σλ_n g_n‖ ≲ ‖Σg_n‖`, which is correct.
+
+### 6. Repetitions and conflicts: none
+- 1021 announces T8 for "general martingales", which is now made precise.
+- 1036-1043 describe the method and are not affected.
+- 1073 refers to (t2), whose sequences are now defined.
+- The Littlewood-Paley inequality is named at 1027, 1059 and 1128, each time for a different purpose.
+
+### Replacement text (same lines, compiles in my scratch copy)
+
+**R1, line 1059 (should change).**
+- Replace `d_j\in L^r(\ZR)$` by `d_j\in L^r(\ZR,X)$`.
+- After `over all $k$ and $A$.` insert:
+```
+  Here $d_k$ has to be counted among the differences; this changes only the implied constant, since $\|d_k\|_X\le\big(\sum_j\|d_j\|_X^2\big)^{1/2}$ and $D\ge1$, as \e{Dsmooth} with $x=0$, $y\ne0$ shows.
+```
+
+**R2, line 1023 (recommended).** Replace `We do not assume this, because it fails in general` by:
+```
+We do not assume that it is $\sigma$-finite there, because this fails in general
+```
+
+**R3, line 1094 (optional).** Replace `which immediately follows from the inequality \e{bdg} with $M$ instead of the maximal martingale $M^*$.` by:
+```
+which follows from the inequality \e{bdg} in the variable $x_1$, for fixed values of the other variables and the filtration $\{\ZF^{(1)}_n\}$, with $M$ instead of the maximal martingale $M^*$.
+```
+
+Your version and mine both compile without errors or undefined references, with 32 pages and the same single overfull box in the bibliography. Row 17 of docs/SOURCE-FINDINGS.md and the second sha256 in docs/SOURCE.md need updating. I changed nothing in the repository.
