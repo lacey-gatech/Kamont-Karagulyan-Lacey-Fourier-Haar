@@ -966,14 +966,14 @@
 		$\Psi_i$, $P_\pm$ and the maps $\varphi_I$ --- act in a single variable and are bounded on
 		$L^p(\ZT^d)$ by Fubini's theorem, and the block projections factor as
 		$\zT_\n=\zT_{n_1}\otimes\cdots\otimes\zT_{n_d}$, so that \e{haardil}, \e{loc}, \e{trigdil} and \e{key}
-		hold verbatim in the shifted coordinate, tensored with the identity in the others.  One extra term
+		hold verbatim in the shifted coordinate, tensored with the identity in the others.  In each of the three lemmas the terms that for $d=1$ are at most $C_p\|g\|_p$ because $|\lambda_k(n)|\le1$ become maximal functions in the remaining variables.  The typical one
 		appears in \lem{up}, namely the part of the sum with $n_1=0$,
 		$\sum_{\n'}\lambda_k(0,\n')\zT_{(1,\n')}g$.  Writing
 		$\zT_1^{(1)}g=e^{2\pi ix_1}a(\x')+e^{-2\pi ix_1}b(\x')$, where
 		$\|a\|_{L^p(\ZT^{d-1})},\|b\|_{L^p(\ZT^{d-1})}\le\|g\|_{L^p(\ZT^d)}$ by Minkowski's inequality, this
 		term is at most $\zT^*_\Lambda(a\otimes1)+\zT^*_\Lambda(b\otimes1)$, where $a\otimes1$ is $a$ viewed
 		as a function on $\ZT^d$ constant in $x_1$; for such a function $\zT_{(0,\n')}(a\otimes1)$ is the
-		$\n'$-th block projection of $a$, so this is again controlled by $\|\zT^*_\Lambda\|\,\|g\|_p$.
+		$\n'$-th block projection of $a$, so this is again controlled by $\|\zT^*_\Lambda\|\,\|g\|_p$.  The others are controlled in the same way.  Let $s\ge0$ and let $u=u(x_1)$ be a character with frequency in $\Delta_s$.  Then $\sup_k\big|\sum_{\n'}\lambda_k(s,\n')\zT_{\n'}v\big|=\zT^*_\Lambda(v\otimes u)$ for every $v=v(\x')$.  Applying this to $v=w(x_1,\cdot)$ for almost every fixed $x_1$ and integrating in $x_1$ gives $\big\|\sup_k\big|\sum_{\n'}\lambda_k(s,\n')\zT_{\n'}w\big|\big\|_p\le\|\zT^*_\Lambda\|\,\|w\|_p$ for every $w\in L^p(\ZT^d)$, where $\zT_{\n'}$ acts in the variables $\x'$.  The same holds for $\Delta H_{\n'}$ and $\ZH^*_\Lambda$, with $u$ in the range of $\Delta H_s$ and $|u|=1$, and for the weak type norms.  For instance, the term with $m=h$ in the upward Haar shift is the case $s=0$, $w=\Delta H_h^{(1)}g$.  Hence for $d>1$ the right hand sides in \lem{haarshift} and \lem{down} have to be replaced by $C\big(\|\ZH^*_\Lambda\|+1\big)$ and $C\big(\|\zT^*_\Lambda\|+1\big)$, where $C=C(d,p)$ does not depend on $\h$; this is all that is used below.
 	\end{remark}
 	
 	\begin{proof}[Proof of \trm{T3}]
@@ -985,11 +985,11 @@
 		Write $\h=\h^+-\h^-$ componentwise.  We bound the summands in two ways.  By \lem{down} and \lem{up},
 		applied coordinatewise,
 		\begin{equation}\label{bda}
-			\big\|\zT^*_{\Lambda_{-\h}}\big\|\le C_1^{\|\h^+\|_1}\big(Y+C_2\big),
+			\big\|\zT^*_{\Lambda_{-\h}}\big\|\lesssim C_1^{\|\h^+\|_1}\big(Y+C_2\big),
 		\end{equation}
 		while by \e{fwdper} followed by \lem{haarshift},
 		\begin{equation}\label{bdb}
-			\big\|\zT^*_{\Lambda_{-\h}}\big\|\le A\Big(\big\|\ZH^*_{\Lambda_{-\h}}\big\|+1\Big)\le A\big(X+C_3\big),
+			\big\|\zT^*_{\Lambda_{-\h}}\big\|\le A\Big(\big\|\ZH^*_{\Lambda_{-\h}}\big\|+1\Big)\lesssim A\big(X+C_3\big),
 		\end{equation}
 		with $C_3$ independent of $\h$.  The point is that \e{bdb} is uniform in $\h$, whereas \e{bda}
 		degrades as $\h^+$ grows.  Since $\sum_{\h\in\ZZ^d}\gamma^{\|\h\|_1}=\big(\frac{1+\gamma}{1-\gamma}\big)^d<\infty$,

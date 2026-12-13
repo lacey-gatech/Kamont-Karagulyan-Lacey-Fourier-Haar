@@ -6,8 +6,13 @@ Object: the 48 changed lines of `Fourier_Haar_Multiplers.tex`, from sha256 `b09c
 The reviewer is an AI agent that did not make the first round of corrections. It worked read-only and reported twice. The first
 report is on the version `3997d39f…`; its replacements R2 to R6 were then applied (R2 at line 1343 in a slightly different form),
 and the second report is on the result: **PASS**. For these seven lines the reviewer is therefore not independent; the agent that made the
-corrections checked them by hand. R1 was not applied. It concerns an older gap, item 29 of SOURCE-FINDINGS.md, and its final text is in the
-second report. Both reports follow, unchanged except for the level of the headings.
+corrections checked them by hand. R1 concerns an older gap, item 29 of SOURCE-FINDINGS.md. It was not part of the version that passed.
+
+**Added later on 2026-12-13.** At the author's request the final text of R1, as given in the second report, was put into lines 969, 976, 988
+and 992. The file then has sha256 `72d836ba3e8315cb1d48b6464272e331367b25fa705d5b0d816f99c2ec01a844`. The text is the reviewer's; the agent that made
+the other corrections checked it by hand, with the proof of T3 that uses it. Nobody else has read it.
+
+Both reports follow, unchanged except for the level of the headings.
 
 ## Referee report on the edits to Fourier_Haar_Multiplers.tex
 

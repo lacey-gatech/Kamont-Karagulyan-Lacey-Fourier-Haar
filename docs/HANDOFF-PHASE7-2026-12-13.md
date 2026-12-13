@@ -58,9 +58,9 @@ lines that the global reviewer wrote.
    F4): `ℝ^d` is `Fin d → ℝ` (since named by R13); (pointd) assumes `g`
    a.e.-measurable, where tex:489 names no class; `coordMaximalFunction` is defined for
    every real `q`.
-3. Findings about the paper: SOURCE-FINDINGS.md, twenty-nine items. Eighteen were corrected in the TeX file on 2026-12-13,
-   line for line (see SOURCE.md, "The corrected version"); the authors should read these corrections. Of the other eleven, the ones
-   to look at first are rows 24 (a step of the proof of C1 that rests on [Kar1]) and 29 (Remark `dimd` is incomplete for `d > 1`).
+3. Findings about the paper: SOURCE-FINDINGS.md, twenty-nine items. Nineteen were corrected in the TeX file on 2026-12-13,
+   line for line (see SOURCE.md, "The corrected version"); the authors should read these corrections. Of the other ten, the one
+   to look at first is row 24 (a step of the proof of C1 that rests on [Kar1]).
 
 ## Scripts that must not be rerun
 
