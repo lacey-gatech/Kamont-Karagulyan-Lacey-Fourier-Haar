@@ -1265,7 +1265,7 @@ martingale differences with one function for each $\sigma$-algebra, and it is op
 true for arbitrary wavelet type systems.
 
 The following assertion in one dimension was proved in \cite{KLN}.  It is obtained by combining
-\trm{T3} with the result of \cite{Kar1}.
+\trm{T3} with the one-dimensional case of \trm{T8}, which goes back to \cite{Kar1, KKN}.
 
 We first fix the class of index sets to which it applies.  Let
 $\mathbf r(m)=(r_1(m),\ldots,r_d(m))\in \ZN_0^d$, $m\ge1$, be non-decreasing in $m$ in each coordinate,
@@ -1330,22 +1330,22 @@ range of some $\Delta H_\n$ with $\n\in U_m$ satisfies $\ZE_m\varphi=\varphi$ an
 	\end{equation*}
 	Thus \e{t8} follows once we show that $\|\ZH^*_\Lambda\|_{L^2\to L^2}\lesssim\sqrt{\log n}$. 
 	
-	\emph{The Haar side.}  Let $g\in L^2(\ZT^d)$ and let $\ZD=\{\varphi_j\}$ be the orthonormal martingale
-	difference system \e{ONMDS}.  For $\n\in \ZN_0^d$ let $A(\n)$ be the set of indices $j$ with $\varphi_j$
-	in the range of $\Delta H_\n$, and put $A_k=\bigcup_{\n\in B_k}A(\n)$.  The $A_k$ are pairwise disjoint,
-	and each is a union of shells of $\ZD$ by the hypothesis on $G_k$.  Then
+	\emph{The Haar side.}  Let $g\in L^2(\ZT^d)$ and put $\psi_l=\sum_{\n\in U_l}\Delta H_\n g$ for $l\ge1$, so that
+	$\psi_1=\ZE_1g$ and $\psi_l=\ZE_lg-\ZE_{l-1}g$ for $l\ge2$.  By the hypothesis on $G_k$ each $B_k$ is a finite union of
+	shells $U_l$.  Hence for $1\le m\le n$ the function $\lambda_m$ is constant on each non-empty shell $U_l$; let $\mu_m(l)\in\{0,1\}$
+	be its value there, and put $\mu_m(l)=0$ if $U_l=\emptyset$.  Only finitely many of the numbers $\mu_m(l)$ are non-zero, and
 	\begin{equation}
-		q_k:=\sum_{\n\in B_k}\Delta H_\n g=\sum_{j\in A_k}\langle g,\varphi_j\rangle\varphi_j ,
+		\sum_{\n\in\ZN_0^d}\lambda_m(\n)\,\Delta H_\n g=\sum_{l\ge1}\mu_m(l)\,\psi_l ,\qquad 1\le m\le n .
 	\end{equation}
-	so that $\{q_k\}_{k\le n}$ is a system of non-overlapping polynomials with respect to $\ZD$.  Put
-	$b_k=\|q_k\|_2=\big(\sum_{j\in A_k}|\langle g,\varphi_j\rangle|^2\big)^{1/2}$ and, when $b_k>0$,
-	$\tilde q_k=q_k/b_k$; the $\tilde q_k$ are orthonormal and $\sum_{k\le n}b_k^2\le\|g\|_2^2$ by Bessel's
-	inequality.  By the hypothesis on $G_k$ the $\tilde q_k$ are also non-overlapping polynomials with respect to the normalized non-zero functions among $\sum_{\n\in U_l}\Delta H_\n g$, $l\ge1$, which form an orthonormal system of martingale differences with one function for each $\sigma$-algebra.  Since $\log n$ is a PC-multiplier for every such system
-	\cite{Kar1}, the inequality \e{t8} holds for $\{\tilde q_k\}$, and therefore, the terms with $b_k=0$
-	being omitted,
+	The functions $\psi_l$, $l\ge2$, are the differences of the martingale $\{\ZE_lg\}_{l\ge1}$ on the probability space
+	$\ZT^d$.  We apply the one-parameter case of \trm{T8} to them, that is with $1$ in place of $d$, and with $p=2$ and $N=n$.  That theorem is stated for functions on the real line,
+	but for one parameter and $p=2$ the only facts about martingales in the proofs of \trm{T5} and \trm{T8} are \e{bdg} and the orthogonality of the differences, which replaces the Littlewood--Paley inequality,
+	and both hold on every probability space.  The term with $l=1$, which contains the mean of $g$, is at most $|\psi_1|$ in absolute
+	value, and $\|\psi_1\|_2\le\|g\|_2$.  As the $\psi_l$ are mutually orthogonal and $\sum_{l\ge1}\|\psi_l\|_2^2\le\|g\|_2^2$,
+	we obtain
 	\begin{equation}
-		\big\|\ZH^*_\Lambda g\big\|_2=\Big\|\max_{1\le m\le n}\Big|\sum_{k\le m}b_k\tilde q_k\Big|\Big\|_2
-		\lesssim\sqrt{\log n}\,\Big(\sum_{k\le n}b_k^2\Big)^{1/2}\le \sqrt{\log n}\,\|g\|_2 ,
+		\begin{aligned}\big\|\ZH^*_\Lambda g\big\|_2&\le\|\psi_1\|_2+\Big\|\max_{1\le m\le n}\Big|\sum_{l\ge2}\mu_m(l)\,\psi_l\Big|\Big\|_2\\
+		&\lesssim\|g\|_2+(1+\log n)^{1/2}\Big(\sum_{l\ge2}\|\psi_l\|_2^2\Big)^{1/2}\lesssim\sqrt{\log n}\,\|g\|_2 ,\end{aligned}
 	\end{equation}
 	which is the required bound.  This proves \e{t8}.
 	

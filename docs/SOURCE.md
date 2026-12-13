@@ -13,16 +13,18 @@ frozen anchor's `source.range` must be re-audited.
 ## The corrected version of 2026-12-13
 
 On 2026-12-13 errors in the TeX file were corrected at the author's request; SOURCE-FINDINGS.md lists them.
-The file in the repository now has sha256 `72d836ba3e8315cb1d48b6464272e331367b25fa705d5b0d816f99c2ec01a844`.
+The file in the repository now has sha256 `f51900b8ddb96924a45c2d904bfdb455c7e19ed00c9bcbf772c2c4f4596983ad`.
 
 - The statements in Lean, their audits, the manifest, DEPGRAPH.md and DEPGRAPH_COVERAGE.md refer to the formalized version above,
   which is `git show 88c3d1c:Fourier_Haar_Multiplers.tex`. They were not changed, and where they quote or criticize the
   paper they mean that version.
-- Every correction stays inside its line, so each `tex:` pin points to the same place in both versions.
+- Every correction stays inside its line, so each `tex:` pin points to the same place in both versions. One passage, tex:1333-1349 in
+  the proof of C1, was rewritten within the same 17 lines: it now uses T8, as the Lean proof does, and no longer the system `𝓓` (`ONMDS`).
 - Statements whose text changed: T4 (supremum for maximum), P1 and T2 (what the constants depend on), Lemmas `haarshift`,
   `down` and `up` (`|λ_k(n)| ≤ 1` as a hypothesis). For `d > 1` Remark `dimd` now gives `haarshift` and `down` with a constant
   factor; in Lean the three lemmas are stated for `d = 1`. The comparison with Lean is in TEX-CORRECTIONS-REVIEW-2026-12-13.md.
-- The PDF was compiled from the corrected version. The printed numbers in the next table did not change.
+- The PDF was compiled from the corrected version. The printed numbers in the next table did not change;
+  in Section 7 the equation numbers after (7.4) are smaller by one, because `ONMDS` is no longer cited and has lost its number.
 
 ## Numbers printed in the PDF
 

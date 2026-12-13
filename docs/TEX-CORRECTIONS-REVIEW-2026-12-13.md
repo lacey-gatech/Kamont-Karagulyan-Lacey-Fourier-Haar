@@ -3,7 +3,7 @@
 Object: the 48 changed lines of `Fourier_Haar_Multiplers.tex`, from sha256 `b09c996f…` (the formalized version) to
 `38aae96c0190ca41eed2bf492974977bad1962309a1c0816a374bf04ac6e103e`. The list of what was corrected is in SOURCE-FINDINGS.md.
 
-The reviewer is an AI agent that did not make the first round of corrections. It worked read-only and reported twice. The first
+The reviewer is an AI agent that did not make the first round of corrections. It worked read-only. Its first two reports concern these lines. The first
 report is on the version `3997d39f…`; its replacements R2 to R6 were then applied (R2 at line 1343 in a slightly different form),
 and the second report is on the result: **PASS**. For these seven lines the reviewer is therefore not independent; the agent that made the
 corrections checked them by hand. R1 concerns an older gap, item 29 of SOURCE-FINDINGS.md. It was not part of the version that passed.
@@ -12,7 +12,13 @@ corrections checked them by hand. R1 concerns an older gap, item 29 of SOURCE-FI
 and 992. The file then has sha256 `72d836ba3e8315cb1d48b6464272e331367b25fa705d5b0d816f99c2ec01a844`. The text is the reviewer's; the agent that made
 the other corrections checked it by hand, with the proof of T3 that uses it. Nobody else has read it.
 
-Both reports follow, unchanged except for the level of the headings.
+**Added later on 2026-12-13: item 24.** The Haar side of the proof of Corollary C1 (tex:1268, 1333-1349) was rewritten at the author's
+request, with T8 in place of the PC-property of [Kar1]. The agent that made the other corrections wrote the text, and the reviewer checked
+it in the version `95f1219c…`: **PASS** (third report). The two replacements it recommended, at lines 1341 and 1342, were then applied word for
+word, the optional ones were not. The file then has sha256
+`f51900b8ddb96924a45c2d904bfdb455c7e19ed00c9bcbf772c2c4f4596983ad`.
+
+The three reports follow, unchanged except for the level of the headings.
 
 ## Referee report on the edits to Fourier_Haar_Multiplers.tex
 
@@ -224,3 +230,86 @@ Lines 999-1003 need no change: they already carry an implied constant, and H_0 i
 **For remark 29:** the gap does not affect T3. A constant factor in front of X in (bdb) is absorbed by the choice of H_0. The formal proof of T3 does not use the shift lemmas at all, according to remark 12 (I did not check that in the Lean code).
 
 All of R1 is checked by hand only, apart from the two numerical checks above.
+
+## Check of the remark 24 repair
+
+**Version read:** sha256 `95f1219cc826a83169933f1c38eb161d859022b7b5cecf90a380a6ab6df0df08`, unchanged from start to end. Against HEAD the diff is 14 lines: 1268, 1333-1336, 1338, 1340-1345, 1347-1348. Lines 1337, 1339, 1346 and 1349 are unchanged.
+
+**Overall: PASS.** I could not break it. The argument is correct, the constant is uniform, and the Haar side no longer depends on [Kar1]. I recommend one clarification in lines 1341-1343, where "d = 1" can be confused with the dimension d of the torus.
+
+### 1. λ_m on the shells: OK
+- The `Δ_n` are nonempty and pairwise disjoint. If `Δ_n ⊂ G_k` and G_k is the union of the frequency sets of the shells `U_l`, l ∈ J_k, then n lies in one of these shells, and conversely. So `B_k = ⋃_{l∈J_k} U_l`.
+- G_k is finite, so only finitely many of these shells are nonempty, and B_k is a finite union of shells. It does not matter if J_k contains infinitely many indices of empty shells.
+- The shells are disjoint, so `λ_m = 1[B_1∪…∪B_m]` is 0 or 1 on each nonempty shell.
+- For an empty shell `ψ_l = 0`, so `μ_m(l) = 0` is a harmless convention.
+- The rows with m > n vanish and do not affect the supremum. `1 ≤ m ≤ n` is exactly the range needed.
+- The identity at 1338 is a finite sum on both sides.
+
+### 2. ψ_1 and ψ_l: OK
+- `U_1 = R_1` because `R_0 = ∅`, so `ψ_1 = 𝔼_1 g`.
+- For l ≥ 2, `R_{l-1} ⊂ R_l` gives `ψ_l = 𝔼_l g - 𝔼_{l-1} g`. A repeated rectangle gives `U_l = ∅` and `ψ_l = 0`, which agrees.
+- `𝔼_{l-1}ψ_l = 0` because the σ-algebras increase.
+
+I also ran points 1 and 2 numerically for d = 2, on 60 random rectangle sequences with empty shells, complex g with nonzero mean, and random groupings. All identities and the first inequality of 1347 held.
+
+### 3. T8 with d = 1, p = 2: OK
+I went through the proofs of T5 and T8 again.
+- **What is used for d = 1.** Only the step j = 1 of (t1) occurs, so Lemma `ell2smooth` is not needed. That step is (bdg) for the last term M, not for M*. The inequality `S_1 ≤ (Σ|g_l|²)^{1/2}` is pointwise. The final Littlewood-Paley inequality is an identity for p = 2, by orthogonality. The rest is the smoothness of `ℓ^q_N` and `N^{1/q} ≤ e`. So the claim at 1342 is right.
+- **General probability spaces.** This does not depend on what [ZK] states. For r = 2 and M in place of M*, (bdg) follows from (Dsmooth). Put `x = M_{l-1}` and `y = d_l`. By Jensen `∫‖M_{l-1}-d_l‖² ≥ ∫‖M_{l-1}‖²`, hence `∫‖M_l‖² ≤ ∫‖M_{l-1}‖² + 2D²∫‖d_l‖²`. This holds on any probability space and for any filtration.
+- **Complex scalars.** `ℓ^q_N(ℂ)` embeds isometrically and real-linearly into a real L^q, so it has the same smoothness constant. Also, the μ_m are real and the `ΔH_n` map real functions to real functions, so one may split g into real and imaginary parts.
+- **Start at l = 2.** The vector martingale is `M_L = Σ_{2≤l≤L} μ̄(l)ψ_l` with `M_1 = 0`. Nothing about `𝔼_1 g` enters, and the mean of g is in ψ_1, which is treated separately.
+- **N = n.** The array has n rows with entries 0 or 1, so it is admissible.
+
+The smoothness of real ℓ^q with constant q-1 is the cited [BCL] result. I did not check that paper.
+
+### 4. The constant: OK
+- The argument above gives `‖max_m|Σ_{l≥2}μ_m(l)ψ_l|‖_2² ≤ 2e²(q-1)Σ_{l≥2}‖ψ_l‖_2²` with `q = max(2, log n)`. The constant is absolute: it does not depend on g, n, the rectangles, the P_k, or even d.
+- The term ψ_1 costs `‖g‖_2`. For n ≥ 2, both 1 and `(1+log n)^{1/2}` are at most an absolute constant times `√(log n)`.
+- T3 adds a constant that depends on d only (p = 2), uniformly in Λ. So the constant in (t8) depends on d alone.
+
+Remark 24 is settled.
+
+### 5. Fit with the rest: OK
+- 1310-1331 fit. The proof shows exactly the bound announced at 1331.
+- 1352-1361 use only that (t8) holds for every system (r33) with a uniform constant, which is now proved.
+- Nothing refers any more to `A(n)`, `A_k`, `q_k`, `q̃_k` or `b_k`.
+- Yes, 𝒟 and (ONMDS) are now unused. Lines 1290-1296 are still true and can stay as orientation. 1278-1288 are needed, since they show that `𝔼_l` is a conditional expectation.
+- Since `showonlyrefs` is on, (ONMDS) loses its printed number, so (r33) moves from (7.6) to (7.5) and (t8) from (7.7) to (7.6). The theorem numbers in docs/SOURCE.md are not affected.
+- In docs/SOURCE-FINDINGS.md, rows 23 and 24 need new status texts. Row 23 says it is fixed by the sentence at tex:1343, which is gone. It is now fixed because the proof no longer uses 𝒟 or the PC-property. The sha256 in docs/SOURCE.md will change as well.
+- Remark 26 (the "standard argument" at 1310) stays open and is not affected.
+
+### 6. Line 1268: OK
+It agrees with 1036, which says that (t5) in one dimension was proved in [Kar1, KKN], and with 173-174. "Goes back to" is the right strength: 1036 says that proof used the Chang-Wilson-Wolff inequality for dyadic martingales, while the proof here uses T8 itself. I could not check either paper.
+
+### 7. Comparison with ShellMaximal.lean: the same argument
+`exists_shell_maximal_le` splits off the first shell, bounds it by `‖g‖`, and applies the one-parameter maximal inequality to the remaining shell sums for the shell filtration. It then uses that finite block sums are contractions of L². Differences:
+- Lean numbers shells from 0, so its first shell `D 0` is ψ_1.
+- Lean allows arbitrary finite sets of shells, not only nested ones.
+- Lean uses T8 for general measure spaces and general p (`exists_multiMartingale_maximal_le` with d = 1, p = 2), so it passes through the general square function theorem instead of orthogonality.
+- Lean's constant is also absolute (`2 + 2C₁`, chosen before d, r, N, g).
+
+I read the Lean code but did not build it.
+
+### Replacement text (same lines, compiles in my scratch copy)
+
+**Recommended.**
+
+1341:
+```
+	$\ZT^d$.  We apply the one-parameter case of \trm{T8} to them, that is with $1$ in place of $d$, and with $p=2$ and $N=n$.  That theorem is stated for functions on the real line,
+```
+1342:
+```
+	but for one parameter and $p=2$ the only facts about martingales in the proofs of \trm{T5} and \trm{T8} are \e{bdg} and the orthogonality of the differences, which replaces the Littlewood--Paley inequality,
+```
+
+**Optional.** This makes the step independent of the generality in which [ZK] states (bdg).
+
+1343:
+```
+	and both hold on every probability space.  (For $r=2$ and $M$ in place of $M^*$, which is all that is needed here, \e{bdg} follows from \e{Dsmooth} with $x=M_{l-1}$ and $y=d_l$: since $\int\|M_{l-1}-d_l\|_X^2\ge\int\|M_{l-1}\|_X^2$ by Jensen's inequality, $\int\|M_l\|_X^2\le\int\|M_{l-1}\|_X^2+2D^2\int\|d_l\|_X^2$.)  The term with $l=1$, which contains the mean of $g$, is at most $|\psi_1|$ in absolute
+```
+
+**Optional.** 1296, append: `  The proof below uses only the martingale $\{\ZE_mg\}$, not the system $\ZD$.`
+
+Your version and mine both compile without errors or undefined references. Each has 32 pages (HEAD has 31) and the same single overfull box in the bibliography. I changed nothing in the repository.
