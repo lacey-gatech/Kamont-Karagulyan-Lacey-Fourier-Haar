@@ -248,8 +248,8 @@
 	\begin{theorem}\label{T4}
 		Let $d\ge1$, $1<p<\infty$ and $N\ge2$. Then 
 		\begin{equation}\label{t3}
-			\max_{\Lambda\in \ZL_N^d}\big\|\ZH^*_\Lambda\big\|_{L^p(\ZR^d)\to L^p(\ZR^d)}
-			\sim \max_{\Lambda\in \ZL_N^d}\big\|\zT^*_\Lambda\big\|_{L^p(\ZR^d)\to L^p(\ZR^d)}
+			\sup_{\Lambda\in \ZL_N^d}\big\|\ZH^*_\Lambda\big\|_{L^p(\ZR^d)\to L^p(\ZR^d)}
+			\sim \sup_{\Lambda\in \ZL_N^d}\big\|\zT^*_\Lambda\big\|_{L^p(\ZR^d)\to L^p(\ZR^d)}
 			\sim\big(1+\log N\big)^{d/2}.
 		\end{equation}
 	\end{theorem}
@@ -258,7 +258,7 @@
 	\lem{pointwise}, which shows that the composition $\Delta H_n\circ\ZU_{n+h}$ of a Haar block projection
 	with a kernel operator at a different scale is dominated by $\gamma^{|h|}$ times a maximal function, with
 	a constant $0<\gamma<1$.  \sect{S3} tensorizes this and proves the transference principle \trm{T2}.  \sect{S4} deduces
-	\trm{T1}.  \sect{S5} treats the periodic case.  \sect{S6} contains the proofs of \trm{T4} and \trm{T5} on above mentioned $d$-multiple martingale transforms and in \sect{S7} we apply \trm{T3} (periodic case) to obtain sharp Weyl multipliers for certain orthonormal systems of dyadic block polynomials.
+	\trm{T1}.  \sect{S5} treats the periodic case.  \sect{S6} contains the proofs of \trm{T4} and \trm{T5} on above mentioned $d$-multiple martingale transforms and in \sect{S7} we apply \trm{T3} (periodic case) to obtain Weyl multipliers for certain orthonormal systems of dyadic block polynomials.
 
 	\section{Transition operators in one dimension}\label{S2}
 	\subsection{Kernels and operators}
@@ -312,7 +312,7 @@
 	\begin{equation}\label{osc}
 		|K_{h,n}(x,t)|\le \max_{u,u'\in I_{n-1}(x)}\big|K_{n+h}(u,t)-K_{n+h}(u',t)\big| .
 	\end{equation}
-	Note also that $K_{h,n}(\cdot,t)$ is constant on every dyadic interval of length $2^{-n+1}$.
+	Note also that $K_{h,n}(\cdot,t)$ is constant on every dyadic interval of length $2^{-n}$.
 	
 	\emph{\textbf{2.}}  Without loss of generality K2) may be assumed only under the additional restriction
 	$2^n|y-y'|\le 1$, since in the opposite case the inequality follows from K1) after adjusting $\mu$.  Granting
@@ -516,9 +516,9 @@
 	
 	Throughout this section we assume, as we may, that only finitely many of the numbers $\lambda_k(\n)$ are
 	nonzero and that only finitely many indices $k$ occur; the general case then follows by Fatou's
-	lemma. The operators $A_\h$, $B_\h$ of \pro{P1} are defined initially for $f$ in a dense
-	subspace of $L^p$, for instance for $f$ with compactly supported Fourier transform away from the
-	coordinate hyperplanes, and \pro{P1} provides their bounded extensions.
+	lemma, because restricting $\Lambda$ to a finite set $E$ of indices $\n$ increases the norm of $\ZH^*_\Lambda$, and in the reverse inequalities, where the $S_\n$ are mutually orthogonal projections, that of $S^*_\Lambda$, by at most a constant factor: the operators $\sum_{\n\in E}\Delta H_\n$ and $\sum_{\n\in E}S_\n$ are bounded on $L^p$ uniformly in $E$, by \e{y21} and (S2).  The series defining the operators $A_\h$, $B_\h$ of \pro{P1}
+	converge unconditionally in $L^p$ for every $f\in L^p$.  For $A_\h$ this follows from the proof below, applied to finite partial sums; for $B_\h$ the partial sums
+	are uniformly bounded by duality, and they converge on the finite sums of Haar blocks, which are dense in $L^p$.
 	
 	\begin{proposition}\label{P1}
 		Let $\{S_\n\}$ be subordinate to $\{\ZU_\n\}$ with band $\nu$, and let $1<p<\infty$.  Then the
@@ -531,7 +531,7 @@
 			\|A_\h\|_{L^p\to L^p}+\|B_\h\|_{L^p\to L^p}\lesssim \gamma^{\|\h\|_1},
 		\end{equation}
 		where $\gamma=\gamma(\delta,p)\in(0,1)$ is the constant of \lem{pointwise} and the implied constant
-		depends in addition on $\nu$.
+		depends in addition on $\nu$ and on the constant in \e{S2eq}.
 	\end{proposition}
 	\begin{proof}
 		We prove the bound for $A_\h$; the bound for $B_\h$ then follows by duality, because
@@ -576,7 +576,7 @@
 			&\left\|S_\Lambda^*\right\|_{L^p\to L^p}\lesssim \left\|\ZH_\Lambda^*\right\|_{L^p\to L^p},\label{main}\\
 			&\left\|S_\Lambda^*\right\|_{L^p\to L^{p,\infty}}\lesssim \left\|\ZH_\Lambda^*\right\|_{L^p\to L^{p,\infty}},\label{main-weak}
 		\end{align}
-		where $S^*_\Lambda f=\sup_k\big|\sum_\n\lambda_k(\n)S_\n f\big|$.
+		where $S^*_\Lambda f=\sup_k\big|\sum_\n\lambda_k(\n)S_\n f\big|$, and the implied constants, here and in the reverse inequalities below, depend in addition on $\nu$ and on the constant in \e{S2eq}.
 		If, in addition, the $S_\n$ are mutually orthogonal projections with $\sum_{\n}S_\n=I$, and the family
 		$\{S_\n\}$ is dilation covariant, then the reverse inequalities also hold, so that
 		\begin{align}
@@ -817,7 +817,7 @@
 		X:=\big\|\ZH^*_\Lambda\big\|\ge 1,\qquad Y:=\big\|\zT^*_\Lambda\big\|\ge 1 .
 	\end{equation}
 	Second, we may assume that only finitely many $\lambda_k(\n)$ are nonzero, so that $X,Y<\infty$; the
-	general case follows by Fatou's lemma.  The finiteness of $X$ is what makes the absorption at the end of
+	general case follows as in \sect{S3}, by Fatou's lemma and the uniform boundedness on $L^p$ of the finite partial sums of $\sum_\n\Delta H_\n$ and $\sum_\n\zT_\n$.  The finiteness of $X$ is what makes the absorption at the end of
 	this subsection legitimate.
 	
 	All three lemmas below are stated for a shift in a single coordinate; the general case follows by
@@ -825,7 +825,7 @@
 	alone.  We therefore write the proofs for $d=1$ and collect the changes for $d>1$ in \rem{dimd}.
 	
 	\begin{lemma}[Haar shifts]\label{haarshift}
-		For every $h\in\ZZ$ and every array $\Lambda$,
+		For every $h\in\ZZ$ and every array $\Lambda$ with $|\lambda_k(n)|\le1$,
 		\begin{equation}
 			\big\|\ZH^*_{\Lambda_h}\big\|_{L^p(\ZT)\to L^p(\ZT)}\le \big\|\ZH^*_{\Lambda}\big\|_{L^p(\ZT)\to L^p(\ZT)}+C_p,
 		\end{equation}
@@ -833,8 +833,8 @@
 	\end{lemma}
 	\begin{proof}
 		{\it Downward shifts, $h\ge0$.}  Let $\sigma_hf(x)=f(2^hx)$, a measure preserving $2^h$-to-one map of
-		$\ZT$, so that $\|\sigma_hf\|_p=\|f\|_p$.  A dyadic interval of generation $m$ pulls back under
-		$\sigma_h$ to the dyadic intervals of generation $m-h$, whence
+		$\ZT$, so that $\|\sigma_hf\|_p=\|f\|_p$.  For $m\ge h$ the map $x\mapsto2^hx$ carries each
+		dyadic interval of generation $m$ onto one of generation $m-h$, whence
 		\begin{align}
 			&\Delta H_m(\sigma_hf)=\sigma_h\big(\Delta H_{m-h}f\big)\quad(m>h),\quad
 			\Delta H_m(\sigma_hf)=0\quad(1\le m\le h),\label{haardil}
@@ -862,11 +862,11 @@
 		\begin{equation}
 			\sup_k\Big|\sum_{n\ge1}\lambda_k(n)\big(\Delta H_{n+h}g\big)\circ\varphi_I\Big|\le \ZH^*_\Lambda(f_I)+\big|(H_hg)\circ\varphi_I\big| .
 		\end{equation}
-		Raising to the power $p$, integrating over $[0,1)$ and using $\int_0^1|w\circ\varphi_I|^p=|I|^{-1}\int_I|w|^p$,
+		Taking norms in $L^p([0,1))$ and using $\int_0^1|w\circ\varphi_I|^p=|I|^{-1}\int_I|w|^p$,
 		\begin{equation}
-			\int_I\Big|\sup_k\Big|\sum_{n\ge1}\lambda_k(n)\Delta H_{n+h}g\Big|\Big|^p\lesssim \big\|\ZH^*_\Lambda\big\|^p\int_I|g|^p+\int_I|H_hg|^p .
+			\Big(\int_I\Big|\sup_k\Big|\sum_{n\ge1}\lambda_k(n)\Delta H_{n+h}g\Big|\Big|^p\Big)^{1/p}\le \big\|\ZH^*_\Lambda\big\|\Big(\int_I|g|^p\Big)^{1/p}+\Big(\int_I|H_hg|^p\Big)^{1/p} .
 		\end{equation}
-		Summing over the $2^h$ dyadic intervals $I$ of length $2^{-h}$ and using $\|H_hg\|_p\le\|g\|_p$ gives
+		Taking the $\ell^p$ norm over the $2^h$ dyadic intervals $I$ of length $2^{-h}$ and using Minkowski's inequality and $\|H_hg\|_p\le\|g\|_p$ gives
 		the claim for the terms with $n\ge1$.  The entries of $\Lambda_{-h}$ with index $m<h$ vanish, and the
 		one remaining term, that with $m=h$, is $\lambda_k(0)\Delta H_hg$, which satisfies $|\Delta H_hg|\le2\MM g$
 		pointwise and so contributes at most $C_p\|g\|_p$.
@@ -876,10 +876,10 @@
 	\begin{equation}\label{fwdper}
 		\big\|\zT^*_{M}\big\|\le A\Big(\big\|\ZH^*_{M}\big\|+1\Big)
 	\end{equation}
-	now holds on $\ZT^d$, with $A=A(d,p)$ and for \emph{every} array $M$.  We turn to the reverse
+	now holds on $\ZT^d$, with $A=A(d,p)$ and for \emph{every} array $M$ with entries bounded by $1$.  We turn to the reverse
 	inequality.  The downward shift of the trigonometric family is again a dilation.
 	\begin{lemma}[Trigonometric shifts downward]\label{down}
-		For every $h\ge0$ and every array $\Lambda$,
+		For every $h\ge0$ and every array $\Lambda$ with $|\lambda_k(n)|\le1$,
 		$\big\|\zT^*_{\Lambda_h}\big\|_{L^p(\ZT)\to L^p(\ZT)}\le\big\|\zT^*_{\Lambda}\big\|_{L^p(\ZT)\to L^p(\ZT)}+2$.
 	\end{lemma}
 	\begin{proof}
@@ -898,7 +898,7 @@
 		frequencies have been separated}, the maps $j\mapsto2j$ and $j\mapsto2j+1$ carry
 	$\Delta_n\cap\ZZ_{>0}$ bijectively onto the even and the odd part of $\Delta_{n+1}\cap\ZZ_{>0}$.
 	\begin{lemma}[Trigonometric shifts upward]\label{up}
-		There is a constant $C_p$ such that for every array $\Lambda$,
+		There is a constant $C_p$ such that for every array $\Lambda$ with $|\lambda_k(n)|\le1$,
 		\begin{equation}
 			\big\|\zT^*_{\Lambda_{-1}}\big\|_{L^p(\ZT)\to L^p(\ZT)}\le C_p\Big(\big\|\zT^*_{\Lambda}\big\|_{L^p(\ZT)\to L^p(\ZT)}+1\Big),
 		\end{equation}
@@ -954,11 +954,11 @@
 	\end{proof}
 	
 	\begin{remark}\label{sharpconst}
-		The constant $C_p>1$ in \lem{up} cannot simply be removed: separating the even from the odd
+		In the argument above, the constant $C_p>1$ of \lem{up} cannot simply be removed: separating the even from the odd
 		frequencies already costs a factor $2$, and carrying out the $h$-fold shift in a single step costs
 		$2^h$, the number of residues modulo $2^h$.  Since the decay $\gamma^{\|\h\|_1}$ of \pro{P1} always
 		has $\gamma\ge\frac12$, the product $\gamma^hC_p^{\,h}$ does not sum.  This is why the proof below is
-		a bootstrap rather than a direct summation.
+		a bootstrap rather than a direct summation.  Once \trm{T3} is proved, \e{bdb} gives \lem{up} with a constant that does not depend on $h$.
 	\end{remark}
 	
 	\begin{remark}\label{dimd}
@@ -1033,7 +1033,7 @@ is their tensor product system.
 \end{theorem}
 
 \begin{remark}
-	Inequality \e{t5} in one-dimension was proved in \cite{Kar1, KKN}, where it was essentially use the Chang-Wilson-Wolff exponential inequality \cite{CWW}: a dyadic martingale whose square function is bounded by $1$ has subgaussian distribution. The proof of \e{t5} applies a quite different argument. First applying the standard bound $\|\lambda\|_\infty\le \|\lambda\|_q\le e\|\lambda\|_\infty$ for a vector $\lambda=(\lambda_1,\ldots,\lambda_N)$ and with a parameter $q\ge \log N$, allows one to transfer the estimate \e{t5} to an estimate for  $\ell^p_N$-valued martingales.  Then a smoothness property of the Banach space $\ell^p_N$ becomes a crucial argument in the proof. 
+	Inequality \e{t5} in one-dimension was proved in \cite{Kar1, KKN}, where it was essentially use the Chang-Wilson-Wolff exponential inequality \cite{CWW}: a dyadic martingale whose square function is bounded by $1$ has subgaussian distribution. The proof of \e{t5} applies a quite different argument. First applying the standard bound $\|\lambda\|_\infty\le \|\lambda\|_q\le e\|\lambda\|_\infty$ for a vector $\lambda=(\lambda_1,\ldots,\lambda_N)$ and with a parameter $q\ge \log N$, allows one to transfer the estimate \e{t5} to an estimate for  $\ell^q_N$-valued martingales.  Then a smoothness property of the Banach space $\ell^q_N$ becomes a crucial argument in the proof. 
 	
 	The matching upper bound cannot come from the Chang--Wilson--Wolff
 	inequality, whose one-parameter character is exactly what fails for $d\ge2$.  It comes instead from
@@ -1061,11 +1061,11 @@ a $X$--valued martingale $M$ with differences $d_j$ and the maximal function $M^
 	If $X$ is $D$--smooth, then so is $\ell^2(X)$, with the same constant $D$.
 \end{lemma}
 \begin{proof}
-	Both sides of \e{Dsmooth} are sums over the coordinates, because the $\ell^2(Z)$ norm is
+	Both sides of \e{Dsmooth} are sums over the coordinates, because the $\ell^2(X)$ norm is
 	additive after squaring. Thus for $x=(x_i)$ and $y=(y_i)$ we have
 	\begin{align*}
-		\|x+y\|^2+\|x-y\|^2&=\sum_i\Big(\|x_i+y_i\|_Z^2+\|x_i-y_i\|_Z^2\Big)\\
-		&\le\sum_i\Big(2\|x_i\|_Z^2+2D^2\|y_i\|_Z^2\Big)=2\|x\|^2+2D^2\|y\|^2 . \qedhere
+		\|x+y\|^2+\|x-y\|^2&=\sum_i\Big(\|x_i+y_i\|_X^2+\|x_i-y_i\|_X^2\Big)\\
+		&\le\sum_i\Big(2\|x_i\|_X^2+2D^2\|y_i\|_X^2\Big)=2\|x\|^2+2D^2\|y\|^2 . \qedhere
 	\end{align*}
 \end{proof}
 
@@ -1122,29 +1122,29 @@ a $X$--valued martingale $M$ with differences $d_j$ and the maximal function $M^
 	\begin{align}
 		\left\|\sum_{\n\in \ZZ^d}\lambda_\n g_{\n}\right\|_{L^p(\ZR^d,X)}&= \|S_0\|_{L^p(\ZR^d)}\\
 		&\lesssim D^d\|S_d\|_{L^p(\ZR^d)}\\
-		&= D^d\left\|\left(\sum_{\n\in \ZZ^d}|g_{\n}|^2\right)^{1/2}\right\|_{L^p(\ZR^d)}\\
-		&\lesssim \left\|\sum_{\n\in \ZZ^d}g_{\n}\right\|_{L^p(\ZR^d)}
+		&\le D^d\left\|\left(\sum_{\n\in \ZZ^d}|g_{\n}|^2\right)^{1/2}\right\|_{L^p(\ZR^d)}\\
+		&\lesssim D^d\left\|\sum_{\n\in \ZZ^d}g_{\n}\right\|_{L^p(\ZR^d)}
 	\end{align}
-	where the middle inequality uses $S_d=\big(\sum_\n\|\lambda_\n\|_X^2g_\n^2\big)^{1/2}\le\big(\sum_\n g_\n^2\big)^{1/2}$, which is where the hypothesis $\|\lambda_\n\|_X\le1$ enters, and the last one is the product Littlewood--Paley inequality for real-valued martingales.
+	where the middle inequality uses $S_d=\big(\sum_\n\|\lambda_\n\|_X^2|g_\n|^2\big)^{1/2}\le\big(\sum_\n |g_\n|^2\big)^{1/2}$, which is where the hypothesis $\|\lambda_\n\|_X\le1$ enters, and the last one is the product Littlewood--Paley inequality for scalar-valued martingales.
 \end{proof}
 \begin{proof}[Proof of \trm{T8}]
 Put $q=\max\{2,\log N\}$ and $X=\ell^q_N$, which is $\sqrt{q-1}$--smooth by
 	\cite{BCL}. Put
 	\begin{align}
 		&\bar \lambda_\n=(\lambda_1(\n),\ldots, \lambda_N(\n))\in X, \\
-		&G=\sum_{\n} \bar \lambda_n g_\n=\left(\sum_\n\lambda_1(\n)g_\n,\ldots,\sum_\n\lambda_N(\n)g_\n\right).
+		&G=\sum_{\n} \bar \lambda_\n g_\n=\left(\sum_\n\lambda_1(\n)g_\n,\ldots,\sum_\n\lambda_N(\n)g_\n\right).
 	\end{align}
 	The latter can be considered as functions from $\ZR^d$ into $X$. As $|\lambda_k(\n)|\le1$ and $q\ge\log N$, $\left\|\bar \lambda_\n\right\|_X\le N^{1/q}\le e$.	Thus applying the pointwise bound 
 	\begin{equation}
 		\max_{1\le k\le N}\left|\sum_{\n\in \ZZ^d}\lambda_k(\n)g_\n\right|\le \|G\|_X
 	\end{equation}
-	as well as \trm{T5}, we obtain
+	as well as \trm{T5} for the vectors $e^{-1}\bar \lambda_\n$, we obtain
 	\begin{equation}
 		\left\|\max_{1\le k\le N}\left|\sum_{\n\in \ZZ^d}\lambda_k(\n)g_\n\right|\right\|_{L^p(\ZR^d)}\le 	\|G\|_{L^p(\ZR^d,X)}\lesssim(q-1)^{d/2} \left\| \sum_{\n\in \ZZ^d}g_\n\right\|_{L^p(\ZR^d)}
 	\end{equation}
-	Since $q-1<1+\log N$ we complete the proof of the upper bound.
+	Since $q-1\le1+\log N$ we complete the proof of the upper bound.
 \end{proof}
-\begin{proof}[Proof of \trm{T4}] The upper bound follows from \trm{T8}. The lower bound in one dimension is, for $p=2$, a well-known consequence of the inequality of Nikishin and Ul{\cprime}yanov \cite{NiUl}; see also \cite{KaSa}*{\S3.5, Lemma 1}.  The case of a general $p$ follows from the case $p=2$ by interpolation against the upper bound already proved, as we check below.  The high dimensional case is then a direct tensorization of the one-dimensional extremal configuration.
+\begin{proof}[Proof of \trm{T4}] The upper bound follows from \trm{T8} and its proof, applied to $g_\n=\Delta H_\n f$ with $f\in L^p(\ZR^d)$.  For $d\ge2$ these functions are in general not of the product form \e{t2}, but the proofs of \trm{T5} and \trm{T8} use that form only to know that, for each $j$ and for fixed values of the other variables and indices, $\{g_\n\}_{n_j\in\ZZ}$ is a martingale difference sequence in $x_j$ for a filtration that does not depend on these values; for $\Delta H_\n f$ this is the dyadic filtration. The lower bound in one dimension is, for $p=2$, a well-known consequence of the inequality of Nikishin and Ul{\cprime}yanov \cite{NiUl}; see also \cite{KaSa}*{\S3.5, Lemma 1}.  The case of a general $p$ follows from the case $p=2$ by interpolation against the upper bound already proved, as we check below.  The high dimensional case is then a direct tensorization of the one-dimensional extremal configuration.
 	We may assume that $N\ge2^d$: for $2\le N<2^d$ one has $(1+\log N)^{d/2}\sim_d1$, while testing $\ZH^*_\Lambda$ on a single Haar function shows that the left side of \e{t3} is $\ge1$.  Put $N_1=\lfloor N^{1/d}\rfloor$, so that $N_1\ge2$ and $N_1^d\le N$; moreover $N_1>N^{1/d}-1\ge N^{1/d}/2$, whence $\log N_1>\frac1d\log N-\log2$ and therefore $\log N_1\gtrsim_d 1+\log N$.  Let the function $F$ on $\ZR$, and arrays
 	$\eta_1,\ldots,\eta_{N_1}$ with values in $\{0,1\}$ form the one-dimensional extremal example, that is
 	\begin{equation}\label{onefactor}
@@ -1196,9 +1196,9 @@ Put $q=\max\{2,\log N\}$ and $X=\ell^q_N$, which is $\sqrt{q-1}$--smooth by
 
 
 \begin{remark}\label{dsharp}
-	For $d\ge2$, both \e{t4} and \e{t5} show that the Menshov--Rademacher bound $\log N$, valid for maximal
+	For $d\ge3$, \e{t3} shows that the Menshov--Rademacher bound $\log N$, valid for maximal
 	\emph{partial sums} of an orthogonal series, has no analogue for maximal transforms with
-	arbitrary bounded coefficient arrays: already for $d=3$ the common value in \e{t4} exceeds
+	arbitrary bounded coefficient arrays: already for $d=3$ the common value in \e{t3} exceeds
 	$\log N$.  The nesting of partial sums, on which the Menshov--Rademacher bisection rests, is
 	destroyed by passing to arbitrary arrays.
 \end{remark}
@@ -1212,18 +1212,18 @@ of positive numbers is an \emph{a.e.\ convergence Weyl multiplier} for $\Phi$ if
 \end{equation}
 whose coefficients satisfy
 \begin{equation}\label{t7}
-	\sum_{n\ge1}a_n^2w(n)<\infty
+	\sum_{n\ge1}|a_n|^2w(n)<\infty
 \end{equation}
 converges almost everywhere; see \cite{KaSa} or \cite{KaSt}.  The Menshov--Rademacher theorem (\cite{Men}, \cite{Rad})
 states that $w(n)=\log^2n$ is a Weyl multiplier for every orthonormal system, and Menshov showed in the
-same paper that no $w(n)=o(\log^2n)$ has this property.
+same paper that no $w(n)=o(\log^2n)$ has this property.  Here and below the weights $\log n$ and $\log^2n$ are to be read as $\log(n+1)$ and $\log^2(n+1)$, which are positive for every $n\ge1$.
 
 The following two definitions are classical.  A sequence $w(n)$ is an \emph{RC-multiplier} for $\Phi$ if it is a Weyl multiplier for every system
 $\{\phi_{n_k}\}$ obtained from $\Phi$ by passing to a subsequence in an arbitrary order; and $w(n)$ is a
 \emph{UC-multiplier} for $\Phi$ if, under condition \e{t7}, the series \e{t6} converges
 a.e.\ after every rearrangement of its terms.  By Orlicz \cite{Orl} and Tandori \cite{Tan}, a
 non-decreasing $\lambda(n)$ makes $\lambda(n)\log^2n$ a UC-multiplier for every orthonormal system if and
-only if $\sum_n (n\lambda(n)\log n)^{-1}<\infty$.
+only if $\sum_{n\ge2} (n\lambda(n)\log n)^{-1}<\infty$.
 
 For the classical systems the relevant scale is $\log n$ rather than $\log^2 n$.  The systematic study of a.e.\ convergence of
 general orthogonal series goes back to Kolmogorov and Menshov \cite{Kol}.  That $w\equiv1$ fails to be an
@@ -1242,7 +1242,7 @@ Ul{\cprime}yanov \cite{Uly1, Uly4, Uly3} then determined the exact growth for th
 	\end{equation}
 \end{OldTheorem}
 \begin{remark}
-	Subsequently, Poleshchuk \cite{Pol} proved that if an orthonormal system satisfies the first assertion of \trm{OT1}, then it automatically satisfies the second one as well.
+	Subsequently, Poleshchuk \cite{Pol} proved that if an orthonormal system satisfies the first assertion of \trm{OT1}, then every non-decreasing sequence $w(n)$ satisfying \e{a4} is a UC-multiplier for it.
 \end{remark}
 
 Analogues of the second assertion of \trm{OT1} for the Franklin, Ciesielski and Str\"omberg wavelet type systems are due to Gevorkyan
@@ -1260,12 +1260,12 @@ Following \cite{Kar1} one isolates a third variant of multipliers.  Given $\Phi$
 \end{equation}
 where the $G_m$ are pairwise disjoint finite sets of indices; and $w(n)$ is a \emph{PC-multiplier} for
 $\Phi$ if it is a Weyl multiplier for every such system.  Taking each $G_m$ to be a singleton shows that
-a PC-multiplier is an RC-multiplier.  By \cite{Kar1} the optimal PC-multiplier for the Haar system --- and
-more generally for any system of martingale differences --- is $\log n$, and by \cite{KaKa} the same is
+a PC-multiplier is an RC-multiplier.  By \cite{Kar1} $\log n$ is a PC-multiplier for every system of
+martingale differences with one function for each $\sigma$-algebra, and it is optimal for the Haar system; by \cite{KaKa} the same is
 true for arbitrary wavelet type systems.
 
 The following assertion in one dimension was proved in \cite{KLN}.  It is obtained by combining
-\trm{thm:periodic} with the result of \cite{Kar1}.
+\trm{T3} with the result of \cite{Kar1}.
 
 We first fix the class of index sets to which it applies.  Let
 $\mathbf r(m)=(r_1(m),\ldots,r_d(m))\in \ZN_0^d$, $m\ge1$, be non-decreasing in $m$ in each coordinate,
@@ -1274,7 +1274,7 @@ with $r_i(m)\to\infty$ for every $i$, and set
 	R_m=\{\n\in \ZN_0^d:\ n_i\le r_i(m),\ 1\le i\le d\},\qquad U_m=R_m\setminus R_{m-1}\quad (R_0=\emptyset).
 \end{equation}
 Thus $\{U_m\}_{m\ge1}$ is the partition of $\ZN_0^d$ into the successive shells of an increasing
-sequence of coordinate rectangles; the choice $r_i(m)=m$, that is $U_m=\{\n:\, \|\n\|_\infty=m\}$, is
+sequence of coordinate rectangles; the choice $r_i(m)=m-1$, that is $U_m=\{\n:\, \|\n\|_\infty=m-1\}$, is
 admissible, and so is any scheme that refines the coordinates one at a time.  The point of \e{rect} is
 that, by the definitions of \sect{S5} and the telescoping identity $\sum_{0\le n\le r}\Delta H_n=H_r$ in each variable,
 \begin{equation*}
@@ -1282,7 +1282,7 @@ that, by the definitions of \sect{S5} and the telescoping identity $\sum_{0\le n
 	=H_{r_1(m)}\otimes\cdots\otimes H_{r_d(m)}=:\ZE_m
 \end{equation*}
 is the conditional expectation onto the $\sigma$-algebra generated by the dyadic rectangles
-$I_{r_1(m)}\times\cdots\times I_{r_d(m)}$, and that $\{\ZE_m\}_{m\ge1}$ is therefore an increasing
+$I_{r_1(m)}\times\cdots\times I_{r_d(m)}$, and that these $\sigma$-algebras increase with $m$ and so form a
 filtration.  For $d\ge2$ it is the rectangular form of $R_m$ that is responsible for this: an arbitrary
 increasing sequence of down-sets in $\ZN_0^d$ will not do, since the range of $\sum_{\n\in R}\Delta H_\n$
 has to be an algebra.  For instance, with $d=2$ the down-set $R=\{(0,0),(1,0),(0,1)\}$ fails: its range is spanned by $1$, $h\otimes1$ and $1\otimes h$, and does not contain their product $h\otimes h$.
@@ -1309,12 +1309,12 @@ range of some $\Delta H_\n$ with $\n\in U_m$ satisfies $\ZE_m\varphi=\varphi$ an
 \begin{proof}
 	By the standard argument of \cite{Kar1, KaKa} it suffices to prove the maximal inequality
 	\begin{equation}\label{t8}
-		\left\|\max_{1\le m\le n}\left|\sum_{k=1}^ma_k P_k\right|\right\|_2\lesssim \sqrt{\log n}\left(\sum_{k=1}^na_k^2\right)^{1/2},\qquad n\ge2 .
+		\left\|\max_{1\le m\le n}\left|\sum_{k=1}^ma_k P_k\right|\right\|_2\lesssim \sqrt{\log n}\left(\sum_{k=1}^n|a_k|^2\right)^{1/2},\qquad n\ge2 .
 	\end{equation}
 	
 	\emph{Reduction to the Haar side.}  For $k\ge1$ set $B_k=\{\n\in \ZN_0^d:\, \Delta_\n\subset G_k\}$, so
 	that $G_k=\bigsqcup_{\n\in B_k}\Delta_\n$ and the $B_k$ are pairwise disjoint.  Fix $n\ge2$ and
-	$a_1,\ldots,a_n$, and put $f=\sum_{k\le n}a_kP_k$, so that $\|f\|_2=(\sum_{k\le n}a_k^2)^{1/2}$ by the
+	$a_1,\ldots,a_n$, and put $f=\sum_{k\le n}a_kP_k$, so that $\|f\|_2=(\sum_{k\le n}|a_k|^2)^{1/2}$ by the
 	orthonormality of $\{P_k\}$.  Define the array $\Lambda=\{\lambda_m(\n)\}$ by
 	\begin{equation*}
 		\lambda_m(\n)=\ZI\big[\n\in B_1\cup\cdots\cup B_m\big]\quad(1\le m\le n),\qquad \lambda_m\equiv0\quad(m>n),
@@ -1340,7 +1340,7 @@ range of some $\Delta H_\n$ with $\n\in U_m$ satisfies $\ZE_m\varphi=\varphi$ an
 	so that $\{q_k\}_{k\le n}$ is a system of non-overlapping polynomials with respect to $\ZD$.  Put
 	$b_k=\|q_k\|_2=\big(\sum_{j\in A_k}|\langle g,\varphi_j\rangle|^2\big)^{1/2}$ and, when $b_k>0$,
 	$\tilde q_k=q_k/b_k$; the $\tilde q_k$ are orthonormal and $\sum_{k\le n}b_k^2\le\|g\|_2^2$ by Bessel's
-	inequality.  Since $\log n$ is a PC-multiplier for every orthonormal system of martingale differences
+	inequality.  By the hypothesis on $G_k$ the $\tilde q_k$ are also non-overlapping polynomials with respect to the normalized non-zero functions among $\sum_{\n\in U_l}\Delta H_\n g$, $l\ge1$, which form an orthonormal system of martingale differences with one function for each $\sigma$-algebra.  Since $\log n$ is a PC-multiplier for every such system
 	\cite{Kar1}, the inequality \e{t8} holds for $\{\tilde q_k\}$, and therefore, the terms with $b_k=0$
 	being omitted,
 	\begin{equation}
@@ -1351,7 +1351,7 @@ range of some $\Delta H_\n$ with $\n\in U_m$ satisfies $\ZE_m\varphi=\varphi$ an
 	
 	\emph{From \e{t8} to the PC-multiplier property.}  The hypotheses of the corollary are stable under
 	passing to non-overlapping polynomials.  Indeed, if $\Gamma_1,\Gamma_2,\ldots$ are pairwise disjoint
-	finite sets of indices and $p_i=\sum_{m\in\Gamma_i}\alpha_mP_m$ with $\sum_{m\in\Gamma_i}\alpha_m^2=1$,
+	finite sets of indices and $p_i=\sum_{m\in\Gamma_i}\alpha_mP_m$ with $\sum_{m\in\Gamma_i}|\alpha_m|^2=1$,
 	then each $p_i$ is again of the form \e{r33}, with $G_m$ replaced by the pairwise disjoint sets
 	$\bigcup_{m\in\Gamma_i}G_m$, and these are again unions of the sets $\bigcup_{\n\in U_j}\Delta_\n$.
 	Hence \e{t8} holds for $\{p_i\}$ as well, so that $\log n$ is a Weyl multiplier for every system of
@@ -1359,7 +1359,7 @@ range of some $\Delta H_\n$ with $\n\in U_m$ satisfies $\ZE_m\varphi=\varphi$ an
 	observed above, a PC-multiplier is an RC-multiplier, and taking each $\Gamma_i$ to be a singleton shows
 	that it is a Weyl multiplier for $\{P_m\}$ itself.
 \end{proof}
-Combining \trm{OT1} with the remark following it gives the unconditional convergence counterpart.
+Combining \cor{C1} with the remark following \trm{OT1} gives the unconditional convergence counterpart.
 \begin{corollary}\label{C2}
 	If a non-decreasing sequence $w(n)$ satisfies \e{a4}, then $w(n)$ is a
 	UC-multiplier for every system \e{r33} satisfying the hypothesis of \cor{C1}.

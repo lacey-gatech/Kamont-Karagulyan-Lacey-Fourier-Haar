@@ -84,8 +84,8 @@ Some Lean proofs take another route than the printed ones:
 Not formalized are the remarks, the results that the paper only quotes from the literature, and the periodic version of
 Theorem 1.2, which the paper mentions but does not state.
 
-[docs/SOURCE-FINDINGS.md](docs/SOURCE-FINDINGS.md) lists 28 remarks on the text of the paper, made while formalizing it.
-None affects a result proved here.
+[docs/SOURCE-FINDINGS.md](docs/SOURCE-FINDINGS.md) lists 29 remarks on the text of the paper, made while formalizing it.
+None affects a result proved here. The short ones have been corrected in the TeX file and the PDF; the list says which.
 
 ## Building and checking
 

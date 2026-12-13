@@ -14,7 +14,7 @@ theorems and 49 definitions. There is no `sorry`, no custom axiom and no externa
   Corollary **C1** (tex:1298-1308) and Corollary **C2** (tex:1363-1366), with six definitions (Weyl, RC-, UC- and
   PC-multipliers, the shells `U_m`, the systems (r33)).
 - Git: the state after Phase 7 is the first commit on `main`, made on 2026-12-13 at the author's request. Later commits
-  and pushes need the author's explicit yes again. The remote `origin` is the public repository
+  and pushes need the author's explicit yes again. The remote `origin` is the private repository
   <https://github.com/lacey-gatech/Kamont-Karagulyan-Lacey-Fourier-Haar>.
 
 ## Phase 7
@@ -58,8 +58,9 @@ lines that the global reviewer wrote.
    F4): `ℝ^d` is `Fin d → ℝ` (since named by R13); (pointd) assumes `g`
    a.e.-measurable, where tex:489 names no class; `coordMaximalFunction` is defined for
    every real `q`.
-3. Findings about the paper: SOURCE-FINDINGS.md, twenty-eight items. The ones to look at first are row 22 (the remark at
-   tex:1244-1246 is false as printed) and row 23 (a step of the proof of C1 to repair).
+3. Findings about the paper: SOURCE-FINDINGS.md, twenty-nine items. Eighteen were corrected in the TeX file on 2026-12-13,
+   line for line (see SOURCE.md, "The corrected version"); the authors should read these corrections. Of the other eleven, the ones
+   to look at first are rows 24 (a step of the proof of C1 that rests on [Kar1]) and 29 (Remark `dimd` is incomplete for `d > 1`).
 
 ## Scripts that must not be rerun
 

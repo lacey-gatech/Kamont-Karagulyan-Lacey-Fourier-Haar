@@ -3,12 +3,25 @@
 - File: `Fourier_Haar_Multiplers.tex` (sic — the filename spells "Multiplers")
 - Title: *On maximal Fourier multipliers over dyadic blocks*
 - Authors: Anna Kamont, Grigori A. Karagulyan, Michael T. Lacey
-- sha256: `b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2`
+- sha256 of the formalized version: `b09c996f787dee1b44161fd7c1666e1a233b6060443cf590215014ba41a0b1f2`
 - Lines: 2113. Mathematical content ends at tex:1366; bibliography follows.
 
 All `tex:` pins below and throughout the repository refer to line numbers of
 this exact file at this hash. If the source changes, every pin and every
 frozen anchor's `source.range` must be re-audited.
+
+## The corrected version of 2026-12-13
+
+On 2026-12-13 short errors in the TeX file were corrected at the author's request; SOURCE-FINDINGS.md lists them.
+The file in the repository now has sha256 `38aae96c0190ca41eed2bf492974977bad1962309a1c0816a374bf04ac6e103e`.
+
+- The statements in Lean, their audits, the manifest, DEPGRAPH.md and DEPGRAPH_COVERAGE.md refer to the formalized version above,
+  which is `git show 88c3d1c:Fourier_Haar_Multiplers.tex`. They were not changed, and where they quote or criticize the
+  paper they mean that version.
+- Every correction stays inside its line, so each `tex:` pin points to the same place in both versions.
+- Statements whose text changed: T4 (supremum for maximum), P1 and T2 (what the constants depend on), Lemmas `haarshift`,
+  `down` and `up` (`|λ_k(n)| ≤ 1` as a hypothesis). The comparison with Lean is in TEX-CORRECTIONS-REVIEW-2026-12-13.md.
+- The PDF was compiled from the corrected version. The printed numbers in the next table did not change.
 
 ## Numbers printed in the PDF
 
