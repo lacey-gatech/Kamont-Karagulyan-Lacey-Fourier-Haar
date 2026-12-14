@@ -29,12 +29,13 @@ The author edited it again on 2026-12-14; the next section gives the current has
 
 ## The author's edits of 2026-12-14
 
-The file in the repository now has sha256 `2e783a7ab6cd838a9dbdf19ef6a8564689da56495cda74e70d1de89a3dcee010` and 2120 lines (commit `1a31096`).
-The author made two changes to the corrected version:
+The file in the repository now has sha256 `317caf935cd8c7d26b21eaba99c31e6c53d0ea4abefe6ef2cb3154996fa1ccfe` and 2120 lines.
+The author made two changes to the corrected version (commit `1a31096`, sha256 `2e783a7ab6cd838a9dbdf19ef6a8564689da56495cda74e70d1de89a3dcee010`):
 
 - The proof of Lemma `ell2smooth` (tex:1063-1070) is commented out, so the paper now states this lemma without proof. The lemma itself did not
   change, and it is proved in Lean (`Frozen/SmoothSpaceLpTwo.lean`).
 - An unnumbered section, "AI Usage Statement", was added before the bibliography, at lines 1368-1374 of the new file.
+  Its wording was then revised at the author's request, so that it also mentions the corrections of 2026-12-13; nothing else changed.
 
 No statement and no printed number changed. Lines 1-1367 keep their numbers, so every `tex:` pin still points to the same place; only the
 bibliography moved, by seven lines. The PDF was compiled from this version.
