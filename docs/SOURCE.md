@@ -13,7 +13,8 @@ frozen anchor's `source.range` must be re-audited.
 ## The corrected version of 2026-12-13
 
 On 2026-12-13 errors in the TeX file were corrected at the author's request; SOURCE-FINDINGS.md lists them.
-The file in the repository now has sha256 `15ce6c92cd63041f4c1b02e8485828a38a599af3066eb0445abdd29cdeb1313e`.
+After these corrections the file has sha256 `15ce6c92cd63041f4c1b02e8485828a38a599af3066eb0445abdd29cdeb1313e` (commit `defc7bb`).
+The author edited it again on 2026-12-14; the next section gives the current hash.
 
 - The statements in Lean, their audits, the manifest, DEPGRAPH.md and DEPGRAPH_COVERAGE.md refer to the formalized version above,
   which is `git show 88c3d1c:Fourier_Haar_Multiplers.tex`. They were not changed, and where they quote or criticize the
@@ -25,6 +26,18 @@ The file in the repository now has sha256 `15ce6c92cd63041f4c1b02e8485828a38a599
   factor; in Lean the three lemmas are stated for `d = 1`. The comparison with Lean is in TEX-CORRECTIONS-REVIEW-2026-12-13.md.
 - The PDF was compiled from the corrected version. The printed numbers in the next table did not change;
   in Section 7 the equation numbers after (7.4) are smaller by one, because `ONMDS` is no longer cited and has lost its number.
+
+## The author's edits of 2026-12-14
+
+The file in the repository now has sha256 `2e783a7ab6cd838a9dbdf19ef6a8564689da56495cda74e70d1de89a3dcee010` and 2120 lines (commit `1a31096`).
+The author made two changes to the corrected version:
+
+- The proof of Lemma `ell2smooth` (tex:1063-1070) is commented out, so the paper now states this lemma without proof. The lemma itself did not
+  change, and it is proved in Lean (`Frozen/SmoothSpaceLpTwo.lean`).
+- An unnumbered section, "AI Usage Statement", was added before the bibliography, at lines 1368-1374 of the new file.
+
+No statement and no printed number changed. Lines 1-1367 keep their numbers, so every `tex:` pin still points to the same place; only the
+bibliography moved, by seven lines. The PDF was compiled from this version.
 
 ## Numbers printed in the PDF
 
