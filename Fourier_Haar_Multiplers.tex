@@ -1059,15 +1059,15 @@ a $X$--valued martingale $M$ with differences $d_j$ and the maximal function $M^
  The explicit form \e{bdg}, with the constant \emph{linear} in $D$ as well as its optimality is due to Zorin-Kranich \cite[(1.5) and \S1]{ZK}, while the same inequality, without an explicit estimate for the constant on the right-hand side earlier was proved by Burkholder, Davis and Gundy \cite[Thm.~10.60]{Pis}.  We need \e{bdg} for finite sequences of martingale differences $d_j\in L^r(\ZR,X)$ in the sense defined above, with $M_k=\sum_{j\le k}d_j$.  This follows from the case of a probability space: the set where $d_k$ is the first non-zero difference is a countable union of disjoint sets $A\in\ZF_k$ of finite measure, on each of them, with the measure $dx/|A|$, the sequence $M_k,M_{k+1},\ldots$ is a martingale with the initial value $d_k$, and it remains to add up the $r$-th powers of the norms over all $k$ and $A$.  Here $d_k$ has to be counted among the differences; this changes only the implied constant, since $\|d_k\|_X\le\big(\sum_j\|d_j\|_X^2\big)^{1/2}$ and $D\ge1$, as \e{Dsmooth} with $x=0$, $y\ne0$ shows.  The Littlewood--Paley inequality for scalar-valued martingales extends in the same way.
 \begin{lemma}\label{ell2smooth}
 	If $X$ is $D$--smooth, then so is $\ell^2(X)$, with the same constant $D$.
-\end{lemma}
-\begin{proof}
-	Both sides of \e{Dsmooth} are sums over the coordinates, because the $\ell^2(X)$ norm is
-	additive after squaring. Thus for $x=(x_i)$ and $y=(y_i)$ we have
-	\begin{align*}
-		\|x+y\|^2+\|x-y\|^2&=\sum_i\Big(\|x_i+y_i\|_X^2+\|x_i-y_i\|_X^2\Big)\\
-		&\le\sum_i\Big(2\|x_i\|_X^2+2D^2\|y_i\|_X^2\Big)=2\|x\|^2+2D^2\|y\|^2 . \qedhere
-	\end{align*}
-\end{proof}
+\end{lemma} 
+%\begin{proof}
+%	Both sides of \e{Dsmooth} are sums over the coordinates, because the $\ell^2(X)$ norm is
+%	additive after squaring. Thus for $x=(x_i)$ and $y=(y_i)$ we have
+%	\begin{align*}
+%		\|x+y\|^2+\|x-y\|^2&=\sum_i\Big(\|x_i+y_i\|_X^2+\|x_i-y_i\|_X^2\Big)\\
+%		&\le\sum_i\Big(2\|x_i\|_X^2+2D^2\|y_i\|_X^2\Big)=2\|x\|^2+2D^2\|y\|^2 . \qedhere
+%	\end{align*}
+%\end{proof}
 
 \begin{theorem}\label{T5}
 	Let $X$ be a $D$-smooth Banach space and suppose that $\{g_\n\}$ is the product martingale difference \e{t2}. Then for any vectors $\lambda_\n\in X$, $\n\in \ZZ^d$, with $\|\lambda_\n\|\le 1$,
@@ -1364,6 +1364,13 @@ Combining \cor{C1} with the remark following \trm{OT1} gives the unconditional c
 	If a non-decreasing sequence $w(n)$ satisfies \e{a4}, then $w(n)$ is a
 	UC-multiplier for every system \e{r33} satisfying the hypothesis of \cor{C1}.
 \end{corollary}
+
+
+\section*{AI Usage Statement} 
+Arguments in Section 5 and 6 were generated with the assistance of AI tools. The authors reviewed and edited the content as needed and take full responsibility for the results presented. 
+In addition, Claude AI agents, in parallel, edited the entire document for grammar, spelling, and clarity. 
+Agents also \href{https://github.com/lacey-gatech/Kamont-Karagulyan-Lacey-Fourier-Haar}{formalized} 
+the paper. 
 
 \bibliographystyle{plain}
 
