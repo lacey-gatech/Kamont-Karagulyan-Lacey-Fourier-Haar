@@ -130,10 +130,10 @@
 	
 	\begin{abstract}
 		Let $\{G_k\}_{k\ge1}$ be a sequence of subsets of $\ZR^d$, each of which is a union of dyadic rectangles
-		$\{\bxi:\ 2^{n_j}<|\xi_j|\le 2^{n_j+1},\ 1\le j\le d\}$, and let $\zT_{G_k}$ be the Fourier projection
+		$D_\n=\{\bxi:\ 2^{n_j}<|\xi_j|\le 2^{n_j+1},\ 1\le j\le d\}$, $\n\in\ZZ^d$, and let $\zT_{G_k}$ be the Fourier projection
 		$\widehat{\zT_{G_k}f}=\ZI_{G_k}\widehat f$.  We prove that the maximal operator
 		$\zT^*f=\sup_k|\zT_{G_k}f|$ has the same $L^p$ and $L^{p,\infty}$ operator norms, up to constants
-		depending only on $d$ and $p$, as the corresponding maximal operator $\ZH^*f=\sup_k|\sum_{\n\in G_k}a_\n h_\n|$ associated with the $d$-dimensional Haar system $\{h_\n\}$.  More generally, the same
+		depending only on $d$ and $p$, as the corresponding maximal operator $\ZH^*f=\sup_k|\sum_{\n:\,D_\n\subset G_k}\Delta H_\n f|$ associated with the $d$-dimensional Haar system, where $\Delta H_\n$ is the orthogonal projection onto the $\n$-th block of Haar functions.  More generally, the same
 		transference principle holds for an arbitrary family of multipliers that are constant on dyadic
 		rectangles, and for a broad class of kernel operators.  As applications we obtain the sharp bound
 		$(\log N)^{d/2}$ for the maximal operators over $N$ dyadic block multipliers on $\ZR^d$.

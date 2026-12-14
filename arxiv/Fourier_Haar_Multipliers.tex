@@ -1,0 +1,2112 @@
+\documentclass[12pt,reqno,fleqn]{amsart}  
+\usepackage{tikz}
+\usepackage{amsmath,amstext,amsthm,amssymb,amsxtra}
+\usepackage[top=1.5in, bottom=1.5in, left=1.25in, right=1.25in]	{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand*\familydefault{\sfdefault}
+\usepackage{graphics}
+\graphicspath{{./images/}}
+\usepackage{mathrsfs}
+
+\usepackage{mathtools}
+\mathtoolsset{showonlyrefs,showmanualtags} 
+
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	citecolor=magenta,
+	filecolor=magenta,
+	urlcolor=cyan
+}
+
+\usepackage[msc-links]{amsrefs}  
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{OldTheorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\renewcommand{\theOldTheorem}{\Alph{OldTheorem}}
+\newtheorem*{procedure}{Procedure}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\def\spec{{\rm spec}}
+\def\line{{\rm line}}
+\def\sign{{\rm sign\,}}
+\def\pv{{\rm p.v. }}
+\def\ZF{\ensuremath{\mathcal F}}
+\def\r{{\rm r}}
+\def\Con{{\rm Constant}}
+\def\supp{{\rm supp\,}}
+\def\diam{{\rm diam\, }}
+\def\dist{{\rm dist}}
+\def\ZU{\ensuremath{\mathfrak U}}
+\def\ZO{\ensuremath{\mathcal O}}
+\def\ZS{\ensuremath{\mathcal S}}
+\def\MM{\ensuremath{\mathcal M}}
+\def\ZB{\ensuremath{\mathfrak B}}
+\def\ZA{\ensuremath{\mathcal A}}
+\def\zA{\ensuremath{\mathfrak A}}
+\def\ZZ{\ensuremath{\mathbb Z}}
+\def\ZI{\ensuremath{\textbf 1}}
+\def\x{\ensuremath{\textbf x}}
+\def\y{\ensuremath{\textbf y}}
+\def\u{\ensuremath{\textbf u}}
+\def\t{\ensuremath{\textbf t}}
+\def\h{\ensuremath{\textbf h}}
+\def\j{\ensuremath{\textbf j}}
+\def\i{\ensuremath{\textbf i}}
+\def\k{\ensuremath{\textbf k}}
+\def\n{\ensuremath{\textbf n}}
+\def\m{\ensuremath{\textbf m}}
+\def\bxi{\ensuremath{\boldsymbol \xi}}
+\def\ZN{\ensuremath{\mathbb N}}
+\def\zI{\ensuremath{\mathcal I}}
+\def\ZP{\ensuremath{\mathcal P}}
+\def\ZK{\ensuremath{\mathcal K}}
+\def\zT{\ensuremath{\mathcal T}}
+\def\ZR{\ensuremath{\mathbb R}}
+\def\zR{\ensuremath{\mathcal R}}
+\def\ZT{\ensuremath{\mathbb T}}
+\def\pr{\ensuremath{\mathrm {pr}}}
+\def\ZL{\ensuremath{\mathcal L}}
+\def\ZD{\ensuremath{\mathcal D}}
+\def\ZH{\ensuremath{\mathcal H}}
+\def\ch{{\rm ch}}
+\def\ZG{{\mathcal G\,}}
+\def\ZC{{\mathcal {C}}}
+\def\ZE{\ensuremath{\mathbb E}}
+
+\numberwithin{equation}{section}
+\def\md#1#2\emd{\ifx0#1
+	\begin{equation*} #2 \end{equation*}\fi
+	\ifx1#1\begin{equation}#2\end{equation}\fi
+	\ifx2#1\begin{align*}#2\end{align*}\fi
+	\ifx3#1\begin{align}#2\end{align}\fi
+	\ifx4#1\begin{gather*}#2\end{gather*}\fi
+	\ifx5#1\begin{gather}#2\end{gather}\fi
+	\ifx6#1\begin{multline*}#2\end{multline*}\fi
+	\ifx7#1\begin{multline}#2\end{multline}\fi
+	\ifx8#1\begin{multline*}\begin{split}#2\end{split}\end{multline*}\fi
+	\ifx9#1\begin{multline}\begin{split}#2\end{split}\end{multline}\fi
+}
+\newcommand {\e }[1]{\eqref{#1}}
+\newcommand {\lem }[1]{Lemma \ref{#1}}
+\newcommand {\rem }[1]{Remark \ref{#1}}
+\newcommand {\cor }[1]{Corollary \ref{#1}}
+\newcommand {\pro }[1]{Proposition \ref{#1}}
+\newcommand {\trm }[1]{Theorem \ref{#1}}
+\newcommand {\otrm }[1]{Theorem \ref{#1}}
+\newcommand {\sect }[1]{Section \ref{#1}}
+\newcommand {\df }[1]{Definition \ref{#1}}
+\newcommand {\prob }[1]{Problem \ref{#1}}
+
+\title{On maximal Fourier multipliers over dyadic blocks}
+\author{Anna Kamont}
+\address{Institute of Mathematics, Polish Academy of Sciences, ul. Abrahama 18, 81--825 Sopot, Poland}
+\email{anna.kamont@impan.pl}
+\author{Grigori A. Karagulyan}
+\address{Faculty of Mathematics and Mechanics, Yerevan State
+	University, Alex Manoogian, 1, 0025, Yerevan, Armenia} 
+\email{g.karagulyan@ysu.am}
+\author{Michael T. Lacey}
+\address{School of Mathematics, Georgia Institute of Technology, Atlanta GA 30332, USA}
+\email {lacey@math.gatech.edu}
+
+
+
+\subjclass[2020]{42B20, 42B25, 42A20, 42C10}
+\keywords{Maximal operator, Fourier multiplier, Littlewood--Paley decomposition, Haar system, martingale transform, Weyl multiplier, directional Hilbert transform}
+
+\begin{document}
+	
+	\begin{abstract}
+		Let $\{G_k\}_{k\ge1}$ be a sequence of subsets of $\ZR^d$, each of which is a union of dyadic rectangles
+		$D_\n=\{\bxi:\ 2^{n_j}<|\xi_j|\le 2^{n_j+1},\ 1\le j\le d\}$, $\n\in\ZZ^d$, and let $\zT_{G_k}$ be the Fourier projection
+		$\widehat{\zT_{G_k}f}=\ZI_{G_k}\widehat f$.  We prove that the maximal operator
+		$\zT^*f=\sup_k|\zT_{G_k}f|$ has the same $L^p$ and $L^{p,\infty}$ operator norms, up to constants
+		depending only on $d$ and $p$, as the corresponding maximal operator $\ZH^*f=\sup_k|\sum_{\n:\,D_\n\subset G_k}\Delta H_\n f|$ associated with the $d$-dimensional Haar system, where $\Delta H_\n$ is the orthogonal projection onto the $\n$-th block of Haar functions.  More generally, the same
+		transference principle holds for an arbitrary family of multipliers that are constant on dyadic
+		rectangles, and for a broad class of kernel operators.  As applications we obtain the sharp bound
+		$(\log N)^{d/2}$ for the maximal operators over $N$ dyadic block multipliers on $\ZR^d$.
+	\end{abstract}
+	
+	\maketitle
+	
+	\section{Introduction}
+	
+	\subsection{Maximal operators over families of singular integrals}
+	Let $\{T_k\}$ be a finite or infinite family of operators that are bounded on $L^p$, and let
+	$T^*f=\sup_k|T_kf|$ be the associated maximal operator.  For a finite family $\{T_k\}_{k=1}^N$ the basic
+	question is to determine the optimal constant $c(N)$ in the bound
+	\begin{equation}\label{r22}
+		\left\|T^*\right\|_{L^p\to L^p}\le c(N)\max_{1\le k\le N}\left\|T_k\right\|_{L^p\to L^p}.
+	\end{equation}
+	In the absence of any additional assumptions on the operators $T_k$, the only available bound is the trivial one $c(N)\le N^{1/p}$, which follows from $\|T^*f\|_p^p\le\sum_{k\le N}\|T_kf\|_p^p$ and which is in general best possible. The interest of \e{r22} lies in the fact that for structured families one can often do better, and get logarithmic estimates for the constant $c(N)$. The model case is the classical Menshov-Rademacher $L^2$ inequality, in which the operators $T_k$ are the partial-sum operators associated with an arbitrary orthonormal system and $c(N)\lesssim \log N$. 
+	
+	Logarithmic bounds often arise in the study of directional operators in the plane associated with a set of directions $\Theta=\{\theta_1,\ldots,\theta_N\}\subset S^1$.  For the directional maximal functions, Nagel, Stein
+	and Wainger \cite{NSW} proved that $c(N)$ is bounded uniformly when $\Theta$ is lacunary, while for an
+	arbitrary $\Theta$ the optimal bound $c(N)\lesssim\log N$ is due to Katz \cite{Katz}; see also
+	\cite{ASV, Bat, KaLa1}.  For the directional Hilbert transforms $H_\theta$ the picture is different.  The second author \cite{Kar4} proved the lower bound
+	$c(N)\gtrsim \sqrt{\log N}$, valid for every set of $N$ directions, while the upper bound $c(N)\lesssim \log N$ on $L^2$ trivially follows from the Menshov-Rademacher inequality. Demeter and Di Plinio
+	\cite{Dem} extended this logarithmic upper bound to $2<p<\infty$, considering general H\"ormander-Mikhlin operators. For equidistributed directions Demeter \cite{Dem1} had shown the matching lower bound $c(N)\gtrsim\log N$ on $L^2$, so that the logarithm is sharp there. For a lacunary set of $N$ directions \cite{Dem} proves also the sharp bound $\|H_\Theta\|_{L^p\to L^p}\lesssim_p\sqrt{\log N}$ for all $1<p<\infty$.  Their proof of the lacunary case
+	proceeds by using the Chang--Wilson--Wolff inequality \cite{CWW} to dominate the maximal operator by a
+	square function, at a cost of exactly $\sqrt{\log N}$; see also \cite{PlPa} for the extension of this result to higher order lacunary sets of directions.
+	
+	In the general setting of Calder\'on--Zygmund operators the second and third
+	authors proved in \cite{KaLa} that for Calder\'on--Zygmund operators $T_k$, $k=1,2,\ldots,N$, in \e{r22} with uniformly bounded parameters
+	it holds the bound $c(N)\lesssim \log N$.
+	This bound in fact follows from a more general result of \cite{KaLa} concerning sparse operators, and it
+	applies in particular to directional Calder\'on--Zygmund operators on $\ZR^d$.  It can, however, be improved to $\sqrt{\log N}$
+	under additional structural assumptions.  The first result of this kind is due to Grafakos, Honz\'ik and
+	Seeger \cite{GHS}, for Fourier multiplier operators on $\ZR^d$ whose symbols satisfy a
+	Mikhlin--H\"ormander condition uniformly.  A second was obtained by the first two authors \cite{KaKa} for
+	operators of the form $T_k(f)=\sum_{j}\lambda_{k,j}\langle f,\phi_j\rangle \phi_j$, where $\{\phi_j\}$ is
+	a general wavelet type orthonormal system on $[0,1]$ and $|\lambda_{k,j}|\le 1$; a similar bound for
+	martingale transforms was obtained earlier by the second author \cite{Kar1}.  A common feature of
+	\cite{GHS}, \cite{KaKa} and \cite{Kar1} is a square function estimate combined with an exponential
+	(subgaussian) distributional inequality.  Finally, we mention \cite{KLN}, where $\sqrt{\log N}$ bound was proved for maximal Calder\'on--Zygmund
+	operators having Littelwood-Paley type decomposition; that paper is the direct predecessor of
+	the present one.
+
+	
+	\subsection{The main result}
+	Recall that the Haar system on the real line is the wavelet basis generated by
+	\begin{equation*}
+		h(x)=\left\{
+		\begin{array}{rcl}
+			1&\hbox{ if }& x\in [0,1/2),\\
+			-1&\hbox{ if }& x\in [1/2,1),\\
+			0&\hbox{ otherwise, }&
+		\end{array}
+		\right.
+	\end{equation*}
+	namely the orthonormal system
+	\begin{equation}
+		h_{n,k}(x)=2^{n/2}h(2^nx-k),\quad n\in \ZZ, \quad k\in \ZZ .
+	\end{equation}
+	The $d$-dimensional Haar system is the tensor product of $d$ copies of the one-dimensional system:
+	\begin{align}
+		&h_{\n,\k}(\x)=h_{n_1,k_1}(x_1)\cdot \ldots \cdot h_{n_d,k_d}(x_d),\text{ where}\\
+		& \x=(x_1,\ldots,x_d)\in \ZR^d,\quad \n=(n_1,\ldots,n_d)\in \ZZ^d,\quad \k=(k_1,\ldots,k_d)\in \ZZ^d .
+	\end{align}
+	For $\n\in\ZZ^d$ let $\Delta H_\n$ denote the orthogonal projection of $L^2(\ZR^d)$ onto the closed
+	subspace spanned by the $\n$-th Haar block $\{h_{\n-\mathbf 1,\k}:\, \k\in \ZZ^d\}$, where $\mathbf 1=(1,\ldots,1)$.  The Fourier analytic
+	counterpart of $\Delta H_\n$ is the multiplier operator 
+	\begin{equation}\label{sharpblock}
+		\widehat {\zT_\n (f)}=\ZI_{D_\n}\cdot \hat f,
+	\end{equation}
+	associated with the dyadic rectangle
+	\begin{equation}\label{Dn}
+		D_\n=\{\bxi=(\xi_1,\ldots,\xi_d)\in \ZR^d:\, 2^{n_j}< |\xi_j|\le 2^{n_j+1},\ 1\le j\le d\},\quad \n\in \ZZ^d .
+	\end{equation}
+	Both $\{\Delta H_\n\}_{\n\in\ZZ^d}$ and $\{\zT_\n\}_{\n\in\ZZ^d}$ are families of mutually orthogonal
+	projections summing to the identity, and both satisfy the Littlewood--Paley inequalities; the first is a
+	product martingale decomposition, the second the classical product Littlewood--Paley decomposition.
+	
+	Throughout the paper $a\lesssim b$ means $a\le c\cdot b$ with a constant $c$ depending only on the
+	dimension $d$, the exponent $p$, and the parameters of the kernels involved; $a\sim b$ means $a\lesssim b$
+	and $b\lesssim a$. Our main result is the following.  Note that the two maximal operators act on different objects --- one is
+	a Fourier multiplier operator with a discontinuous symbol, the other a martingale transform --- and that
+	the statement is an equivalence of operator norms for \emph{each fixed} coefficient array, not merely a
+	comparison of uniform bounds.
+	\begin{theorem}\label{T1}
+		Let $\Lambda=\{\lambda_{k}(\n):\, k\in\ZN,\, \n\in \ZZ^d\}$ be a double sequence with
+		$|\lambda_{k}(\n)|\le 1$, and let $1<p<\infty$.  Then the maximal operators 
+		\begin{align*}
+			\zT_\Lambda^*(f)=\sup_{k\ge 1}\left|\sum_{\n\in \ZZ^d} \lambda_{k}(\n)\zT_\n(f)\right|,\qquad \ZH_\Lambda^*(f)=\sup_{k\ge 1}\left|\sum_{\n\in \ZZ^d} \lambda_{k}(\n) \Delta H_\n(f)\right|
+		\end{align*}
+		satisfy
+		\begin{align}
+			&\left\|\zT_\Lambda^*\right\|_{L^p\to L^p}\sim \left\|\ZH_\Lambda^*\right\|_{L^p\to L^p},\label{T1-strong}\\
+			&\left\|\zT_\Lambda^*\right\|_{L^p\to L^{p,\infty}}\sim   \left\|\ZH_\Lambda^*\right\|_{L^p\to L^{p,\infty}}.\label{T1-weak}
+		\end{align}
+	\end{theorem}
+	Taking $\lambda_k=\ZI_{S_k}$ for sets $S_k\subset\ZZ^d$ recovers the formulation of the abstract, with
+	$G_k=\bigcup_{\n\in S_k}D_\n$.
+	
+	\trm{T1} is deduced from a more flexible principle, \trm{T2} below, which applies to an arbitrary family
+	of operators \emph{subordinate} to a family of Calder\'on--Zygmund kernels adapted to the dyadic scales;
+	see \df{subord}.  \trm{T2} contains both \trm{T1} and the corresponding statement for smooth
+	Littlewood--Paley decompositions.  A periodic version of \trm{T1}, for the dyadic block partial sums of
+	trigonometric Fourier series, is given in \sect{S5}.
+	
+	
+	Combining \trm{T1} and \trm{T5} below, which yields a $D^d$ bound for $d$-multiple martingale transforms with coefficients from $D$-smooth Banach spaces,  we will prove the following sharp estimate for the maxima of $N$ dyadic block multiplier operators, stated in \trm{T4}. 
+	
+	For $N\in\ZN\cup\{\infty\}$ let $\ZL_N^d$ denote the set of arrays
+	$\Lambda=\{\lambda_k(\n):\,1\le k\le N\}$ with $|\lambda_k(\n)|\le1$, the index $\n$ running over
+	$\ZZ^d$ in the setting of \trm{T1} and over $\ZN_0^d$ in that of \trm{T3}, in the periodic case. We prove 
+	\begin{theorem}\label{T4}
+		Let $d\ge1$, $1<p<\infty$ and $N\ge2$. Then 
+		\begin{equation}\label{t3}
+			\sup_{\Lambda\in \ZL_N^d}\big\|\ZH^*_\Lambda\big\|_{L^p(\ZR^d)\to L^p(\ZR^d)}
+			\sim \sup_{\Lambda\in \ZL_N^d}\big\|\zT^*_\Lambda\big\|_{L^p(\ZR^d)\to L^p(\ZR^d)}
+			\sim\big(1+\log N\big)^{d/2}.
+		\end{equation}
+	\end{theorem}
+	
+	\sect{S2} contains the one-dimensional kernel estimates; the key point is the pointwise bound of
+	\lem{pointwise}, which shows that the composition $\Delta H_n\circ\ZU_{n+h}$ of a Haar block projection
+	with a kernel operator at a different scale is dominated by $\gamma^{|h|}$ times a maximal function, with
+	a constant $0<\gamma<1$.  \sect{S3} tensorizes this and proves the transference principle \trm{T2}.  \sect{S4} deduces
+	\trm{T1}.  \sect{S5} treats the periodic case.  \sect{S6} contains the proofs of \trm{T4} and \trm{T5} on above mentioned $d$-multiple martingale transforms and in \sect{S7} we apply \trm{T3} (periodic case) to obtain Weyl multipliers for certain orthonormal systems of dyadic block polynomials.
+
+	\section{Transition operators in one dimension}\label{S2}
+	\subsection{Kernels and operators}
+	Let $\mu,\delta>0$ be fixed and let
+	\begin{equation}\label{r37}
+		K_n(x,y)\in L^\infty (\ZR^2),\quad n\in \ZZ,
+	\end{equation} 
+	be a sequence of kernels satisfying
+	\begin{align}
+		&\textbf{K1)}\quad|K_n(x, y)|\le \mu\cdot\frac{2^{n}}{(1+2^n|x-y|)^{1+\delta}},\label{K1}\\
+		&\textbf{K2)}\quad |K_n(x, y) - K_n(x, y')|\le \mu\cdot\frac{2^{n} (2^n|y-y'|)^\delta}{(1+2^n|x-y|)^{1+\delta}}\\
+		&\qquad \qquad\qquad \text{ whenever }|x-y| > 2|y-y'|,\label{K2}\\
+		&\textbf{K3)}\quad\int_{\ZR} K_n(x, y)\, dy =0\quad\text{for every }x\in\ZR,\label{K3}\\
+		&\textbf{K4)}\quad \text{K1)--K3) also hold with the roles of the variables $x$ and $y$ interchanged.}\label{K4}
+	\end{align}
+	We associate with these kernels the operators
+	\begin{align}
+		\ZU_nf(x)=\int_\ZR K_n(x,y)f(y)\,dy. \label{y26}
+	\end{align}
+	Property K1) implies that these operators are bounded on $L^p(\ZR)$ for $1\le p\le\infty$, uniformly in
+	$n$, and that they admit the pointwise domination $|\ZU_nf|\lesssim\mu\,\MM f$ by the Hardy--Littlewood
+	maximal function.
+	
+	Together with \e{y26} we consider the Haar averaging and difference operators
+	\begin{align}
+		H_nf(x)=\frac{1}{|I_n(x)|}\int_{I_n(x)} f(t)\,dt,\qquad \Delta H_nf(x)=H_nf(x)-H_{n-1}f(x),\label{r15}
+	\end{align}
+	where $I_n(x)$ is the unique dyadic interval of length $2^{-n}$ containing $x$.  Thus $\Delta H_n$ is the
+	orthogonal projection onto the $n$-th Haar block.  The operators effecting the transition between the two
+	families are 
+	\begin{align}
+		&T_{h,n}f(x)=\Delta H_{n}\big(\ZU_{n+h}f\big)(x),\quad n,h\in \ZZ,\label{Thn}\\
+		&T_hf(x)=\sum_{n\in \ZZ} T_{h,n}f(x),\quad h\in \ZZ.\label{y1}
+	\end{align}
+
+	
+	\subsection{Preliminary estimates}
+	Throughout this subsection we fix $h,n\in\ZZ$ and write $m=n+h$.
+	
+	\emph{\textbf{1.}}  The operator $T_{h,n}$ has the integral representation
+	\begin{equation}\label{repn}
+		T_{h,n}f(x)=\int_\ZR K_{h,n}(x,t)f(t)\,dt,
+	\end{equation}
+	with kernel
+	\begin{align}
+		K_{h, n}(x,t)&=\frac{1}{|I_{n}(x)|}\int_{I_{n}(x)}K_{n+h}(u,t)\,du-\frac{1}{|I_{n-1}(x)|}\int_{I_{n-1}(x)}K_{n+h}(u,t)\,du\\
+		&=2^{n}\int_{I_{n}(x)}K_{n+h}(u,t)\,du-2^{n-1}\int_{I_{n-1}(x)}K_{n+h}(u,t)\,du.\label{y19}
+	\end{align}
+	Since $I_n(x)\subset I_{n-1}(x)$, the right hand side of \e{y19} is the difference of the mean values of
+	$K_{n+h}(\cdot,t)$ over two nested intervals. Thus we have the elementary but basic bound
+	\begin{equation}\label{osc}
+		|K_{h,n}(x,t)|\le \max_{u,u'\in I_{n-1}(x)}\big|K_{n+h}(u,t)-K_{n+h}(u',t)\big| .
+	\end{equation}
+	Note also that $K_{h,n}(\cdot,t)$ is constant on every dyadic interval of length $2^{-n}$.
+	
+	\emph{\textbf{2.}}  Without loss of generality K2) may be assumed only under the additional restriction
+	$2^n|y-y'|\le 1$, since in the opposite case the inequality follows from K1) after adjusting $\mu$.  Granting
+	this, a kernel satisfying K1) and K2) also satisfies, for every $0<\beta\le \delta$,
+	\begin{equation}\label{u2}
+		|K_n(x, y) - K_n(x, y')|\lesssim \frac{2^{n} (2^n|y-y'|)^\beta}{(1+2^n|x-y|)^{1+\delta}},\quad |x-y|>2|y-y'| ,
+	\end{equation}
+	and likewise with $x$ and $y$ interchanged, by K4).  We shall use \e{u2} with $\beta=\delta/2$.
+	
+	\emph{\textbf{3.}}  We fix once and for all the near field
+	\begin{equation}\label{J0}
+		J_0=J_0(n,x):=9I_{n-1}(x),
+	\end{equation}
+	the union of $I_{n-1}(x)$ with its four neighbours of the same length on each side, so that
+	$|J_0|=18\cdot2^{-n}$.  If $t\notin J_0$ and $u,u'\in I_{n-1}(x)$, then
+	\begin{equation}\label{farcond}
+		|u-t|\ge 8\cdot 2^{-n}>2|u-u'| \qquad\text{and}\qquad |u-t|\sim|x-t|\ge 8\cdot 2^{-n},
+	\end{equation}
+	since $|u-u'|\le 2^{-n+1}$ and $|x-u|\le 2^{-n+1}$.  Thus \e{u2} is applicable in the first variable
+	whenever $t\notin J_0$, and only there; this is why the near field has to be taken slightly larger than
+	$I_{n-1}(x)$.
+	
+	\emph{\textbf{4.}}  Let $t\notin J_0$.  If $h\ge0$, then $2^{n+h}|x-t|\ge 2^{h+3}\ge1$ and
+	$2^{n+h}|u-u'|\le 2^{h+1}$, so applying \e{osc} and \e{u2} in the first variable with $\beta=\delta/2$,
+	\begin{align}
+		|K_{h, n}(x,t)|
+		&\lesssim \frac{2^{n+h}\,2^{h\delta/2}}{(2^{n+h}|x-t|)^{1+\delta}}\\
+		&=\frac{2^{h\delta/2}}{2^{(n+h)\delta}\,|x-t|^{1+\delta}}
+		=\frac{1}{2^{n\delta}\cdot 2^{h\delta/2}\cdot |x-t|^{1+\delta}} .\label{y12}
+	\end{align}
+	If instead $h<0$, then $2^{n+h}|u-u'|\le 2^{h+1}\le1$ and we may use the full exponent $\beta=\delta$:
+	\begin{align}
+		|K_{h, n}(x,t)|
+		\lesssim \frac{2^{n+h}(2^{n+h}\cdot 2^{-n+1})^\delta}{(1+2^{n+h}|x-t|)^{1+\delta}}
+		\lesssim 2^{h\delta}\cdot\frac{2^{n+h}}{(1+2^{n+h}|x-t|)^{1+\delta}} .\label{y14}
+	\end{align}
+	On the near field $J_0$ no smoothness is available, and we shall use instead the two bounds supplied by
+	\e{y13} below and, for $h<0$, the trivial consequence of K1),
+	\begin{align}
+		|K_{h,n}(x,t)|&\le 2^{n-1}\!\!\int_{I_{n-1}(x)}\!\!|K_{n+h}(u,t)|\,du\\
+		&\qquad\qquad \qquad +2^{n}\!\!\int_{I_{n}(x)}\!\!|K_{n+h}(u,t)|\,du\\
+		&\lesssim 2^{n+h},\qquad t\in\ZR .\label{trivbd}
+	\end{align}
+	
+	\emph{\textbf{5.}}  For any interval $I=(a,b)\subset \ZR$ and any $t\in\ZR$,
+	\begin{align}
+		\left|\int_IK_{n+h}(u,t)\,du\right|\lesssim \frac{1}{\big(1+2^{n+h}\min\{|t-a|,|t-b|\}\big)^{\delta}} .\label{y22}
+	\end{align}
+	Here the integration is in the \emph{first} variable, so we use the hypothesis K4).  Indeed, if $t\le a$
+	then by K1) with the variables interchanged,
+	\begin{align}
+		\left|\int_IK_{n+h}(u,t)\,du\right|\le \int_a^{+\infty} \frac{\mu\,2^{n+h}\,du}{(1+2^{n+h}|u-t|)^{1+\delta}}\lesssim \frac{1}{(1+2^{n+h}|t-a|)^{\delta}},
+	\end{align}
+	and symmetrically for $t\ge b$.  If $t\in(a,b)$, then by the cancellation K3) in the first variable,
+	\begin{align}
+		\left|\int_IK_{n+h}(u,t)\,du\right|&=\left|\int_b^{+\infty} K_{n+h}(u,t)\,du+\int_{-\infty}^a K_{n+h}(u,t)\,du\right|\\
+		&\lesssim \frac{1}{\big(1+2^{n+h}\min\{|t-a|,|t-b|\}\big)^{\delta}} .
+	\end{align}
+	Since the endpoints of $I_{n-1}(x)$ and of $I_n(x)$ all lie in $2^{-n}\ZZ$, applying \e{y22} to each of
+	the two integrals in \e{y19} gives
+	\begin{align}
+		|K_{h, n}(x,t)|\lesssim \frac{2^n}{(1+2^{n+h}d_{n}(t))^\delta},\qquad t\in \ZR,\ h\in \ZZ,\label{y13}
+	\end{align}
+	where $d_{n}(t)=\dist(t,2^{-n}\ZZ)=\min_{j\in\ZZ}|t-j2^{-n}|$.
+	
+	\emph{\textbf{6.}}  For $1\le q<\infty$ let
+	\begin{equation}\label{r24}
+		\MM_q (f)(x)=\sup_{I\ni x}\left(\frac{1}{|I|}\int_I|f|^q\right)^{1/q},
+	\end{equation}
+	the supremum being over all open cubes $I\subset\ZR^d$ containing $x$; for $q=1$ we write $\MM$.  In
+	$\ZR^d$ we shall also need the \emph{strong} maximal operator $\MM_q^{S}$, obtained by iterating the
+	one-dimensional operators $\MM_q$ in each coordinate.  Recall the Fefferman--Stein vector valued maximal
+	inequality (see \cite{Ste1}*{Ch.~II}),
+	\begin{align}
+		&\left\|\Big(\sum_{k\ge1}  |\MM_q g_k|^2\Big)^{1/2}\right\|_p\\
+		&\qquad\qquad  \lesssim \left\|\Big(\sum_{k\ge1}  |g_k|^2\Big)^{1/2}\right\|_p,
+		\quad  1<p<\infty,\ 1\le  q<\min\{2,p\} ,\label{u41}
+	\end{align}
+	and note that iterating \e{u41} in each coordinate gives the same inequality for $\MM_q^{S}$ on $\ZR^d$.
+	
+	\emph{\textbf{7.}}  Finally we recall the Littlewood--Paley inequality for the Haar system,
+	\begin{align}
+		\left\|\Big(\sum_{n\in \ZZ}|\Delta H_n f|^2\Big)^{1/2}\right\|_p\sim \|f\|_p,\quad 1<p<\infty,\label{y21}
+	\end{align}
+	and its $d$-dimensional analogue over $\n\in\ZZ^d$, which follows from \e{y21} by iteration.
+	
+	\subsection{The pointwise estimate}
+	The following is the key lemma of the paper.  It says that $\Delta H_n$ and $\ZU_{n+h}$ are almost
+	orthogonal, in the strong sense of a pointwise bound with geometric gain in $|h|$.
+	\begin{lemma}\label{pointwise}
+		Let $\{K_n\}$ satisfy K1)--K4) and let $q>1$ satisfy $q'\delta\ge2$, where $q'=q/(q-1)$.  Then there is
+		a constant $\gamma=\gamma(\delta,q)\in(0,1)$ such that
+		\begin{equation}\label{point}
+			\int_\ZR\big|K_{h,n}(x,t)\big|\,|g(t)|\,dt\lesssim \gamma^{|h|}\,\MM_q (g)(x),\qquad x\in\ZR,\ n,h\in\ZZ,
+		\end{equation}
+		for every $g\in L^q_{\rm loc}(\ZR)$ for which the right hand side is finite.  In particular
+		$|T_{h,n}g(x)|\lesssim\gamma^{|h|}\MM_q(g)(x)$.  One may take $\gamma=2^{-c}$ with
+		$c=\min\{\delta/2,\,1,\,1/q'\}$.
+	\end{lemma}
+	\begin{proof}
+		Throughout, $J_0=9I_{n-1}(x)$ is the near field \e{J0}, of measure $18\cdot 2^{-n}$, and we set
+		$J_k=2^kJ_0$ for $k\ge1$, so that $|J_k|\sim 2^{k-n}$ and $|t-x|\gtrsim 2^{k-n}$ for
+		$t\in J_k\setminus J_{k-1}$.  We write
+		\begin{equation}
+			\int_\ZR|K_{h,n}(x,t)||g(t)|\,dt=\int_{J_0}+\sum_{k\ge1}\int_{J_k\setminus J_{k-1}}=:A+B .
+		\end{equation}
+		
+		\emph{The case $h<0$.}  On the near field we use \e{trivbd}:
+		\begin{equation}\label{y15a}
+			A\lesssim 2^{n+h}\int_{J_0}|g|\lesssim 2^{n+h}\cdot 2^{-n}\,\MM g(x)=2^{h}\,\MM g(x)=2^{-|h|}\MM g(x) .
+		\end{equation}
+		On the far field \e{y14} applies, and the resulting kernel is an integrable approximate identity of
+		scale $2^{-(n+h)}$ because $\delta>0$:
+		\begin{equation}\label{y15}
+			B\lesssim 2^{h\delta}\int_{\ZR} \frac{2^{n+h}\,|g(t)|}{(1+2^{n+h}|x-t|)^{1+\delta}}\,dt
+			\lesssim 2^{-|h|\delta}\, \MM g(x) .
+		\end{equation}
+		Adding \e{y15a} and \e{y15} gives $A+B\lesssim 2^{-|h|\min\{\delta,1\}}\MM g(x)\le\gamma^{|h|}\MM_q g(x)$.
+		
+		\emph{The case $h\ge0$.}  For the far field we use \e{y12}.  Since $|J_k|\sim 2^{k-n}$,
+		\begin{align}
+			B&\lesssim \frac{1}{2^{n\delta}\cdot 2^{h\delta/2}}\sum_{k\ge 1} \int_{J_k\setminus J_{k-1}}\frac{|g(t)|}{|t-x|^{1+\delta}}\,dt\\
+			&\lesssim\frac{1}{2^{n\delta}\cdot 2^{h\delta/2}}\sum_{k\ge 1}\frac{1}{2^{(k-n)(1+\delta)}}\int_{J_k}|g|\\
+			& \lesssim \frac{\MM g(x)}{2^{n\delta}\cdot 2^{h\delta/2}}\sum_{k\ge 1}\frac{2^{k-n}}{2^{(k-n)(1+\delta)}}\\
+			&= \frac{\MM g(x)}{2^{n\delta}\cdot 2^{h\delta/2}}\sum_{k\ge 1}2^{-(k-n)\delta}\\
+			&\lesssim 2^{-h\delta/2}\,\MM g(x),\label{y7}
+		\end{align}
+		because $\sum_{k\ge1}2^{-(k-n)\delta}\lesssim 2^{n\delta}$.	For the near field we use \e{y13} and H\"older's inequality.  Since $|J_0|\sim2^{-n}$,
+		\begin{align}
+			A&\le \left(\int_{J_0}|g|^q\right)^{1/q}\cdot \left(\int_{J_0} |K_{h,n}(x,t)|^{q'}dt\right)^{1/q'}\\
+			&\lesssim  2^{-n/q}\,\MM_q (g)(x)\cdot  \left(\int_{J_0} \frac{2^{nq'}\,dt}{(1+2^{n+h}d_n(t))^{q'\delta}}\right)^{1/q'} .
+		\end{align}
+		The set $J_0$ is a union of $18$ dyadic intervals of length $2^{-n}$, so $d_n$ restricted to $J_0$
+		attains each value in $[0,2^{-n-1}]$ at most $36$ times; as $q'\delta\ge2>1$,
+		\begin{equation}
+			\int_{J_0} \frac{dt}{(1+2^{n+h}d_n(t))^{q'\delta}}\lesssim \int_0^\infty\frac{ds}{(1+2^{n+h}s)^{q'\delta}}\lesssim 2^{-(n+h)} .
+		\end{equation}
+		Therefore, using $1/q+1/q'=1$,
+		\begin{align}
+			A\lesssim 2^{-n/q}\cdot 2^{n}\cdot 2^{-m/q'}\,\MM_q (g)(x)= 2^{-h/q'}\,\MM_q (g)(x).\label{u56}
+		\end{align}
+		Combining \e{y7} and \e{u56} and recalling $\MM\le \MM_q$ finishes the case $h\ge0$.
+	\end{proof}
+	
+	\begin{remark}\label{gammap}
+		The constant $\gamma$ depends on $\delta$ and on $q$, and in the applications below $q$ is chosen in
+		terms of $p$; thus $\gamma=\gamma(\delta,p)$.  Any choice of $q$ with
+		\begin{equation}\label{qchoice}
+			1<q<\min\{2,p,p'\}\quad\text{and}\quad q'\delta\ge 2
+		\end{equation}
+		is admissible, and such a $q$ exists for every $\delta>0$ and $p>1$.
+	\end{remark}
+
+	\section{Several variables and the transference principle}\label{S3}
+	\subsection{Tensor products}
+	From now on we work on $\ZR^d$.  Given a sequence $\{K_n\}$ of one-dimensional kernels satisfying
+	K1)--K4) we form the tensor products
+	\begin{align}
+		&K_\n(\x,\y)=K_{n_1}(x_1,y_1)\cdot\ldots\cdot K_{n_d}(x_d,y_d),\\
+		& \ZU_\n(f)(\x)=\int_{\ZR^d} K_\n(\x, \y)f(\y)\, d\y,
+	\end{align}
+	for $\n=(n_1,\ldots,n_d)\in\ZZ^d$.  Likewise $\Delta H_\n$ denotes the $d$-dimensional Haar block
+	projection, which is the composition of the one-dimensional projections $\Delta H_{n_j}$ acting in the
+	separate variables $x_j$.  Operators acting in distinct variables commute (see \cite{Kar6}, Lemma 7), so
+	\begin{align}
+		T_{\h,\n}:=\Delta H_{\n}\circ\ZU_{\n+\h}=\big(\Delta H_{n_1}\circ\ZU_{{n_1+h_1}}\big)\circ \cdots \circ \big(\Delta H_{n_d}\circ \ZU_{n_d+h_d}\big),
+	\end{align}
+	the $j$-th factor acting in the variable $x_j$ only.  Consequently $T_{\h,\n}$ has the integral kernel
+	\begin{equation}\label{prodker}
+		K_{\h,\n}(\x,\t)=\prod_{j=1}^dK_{h_j,n_j}(x_j,t_j),
+	\end{equation}
+	and iterating \lem{pointwise} in each variable yields the $d$-dimensional pointwise bound
+	\begin{equation}\label{pointd}
+		\int_{\ZR^d}\big|K_{\h,\n}(\x,\t)\big|\,|g(\t)|\,d\t\ \lesssim\ \gamma^{\|\h\|_1}\,\MM^S_q(g)(\x),\qquad \|\h\|_1:=\sum_{j=1}^d|h_j| ,
+	\end{equation}
+	where $\MM^S_q$ is the strong maximal operator of \e{r24} and $q$ is as in \e{qchoice}.
+	
+	\subsection{Subordinate families}
+	Fix an integer $\nu\ge0$ and write
+	\begin{equation}
+		\ZU^\pm_\n=\sum_{\j\in\ZZ^d,\ \|\j\|_\infty\le \nu}\ZU_{\n+\j} .
+	\end{equation}
+	\begin{definition}\label{subord}
+		Let $1<p<\infty$.  A family $\{S_\n\}_{\n\in\ZZ^d}$ of bounded operators on $L^p(\ZR^d)$ is said to be
+		\emph{subordinate} to $\{\ZU_\n\}$ with band $\nu$ if
+		\begin{itemize}
+			\item[(S1)] $S_\n=\ZU^\pm_\n S_\n$ and $S_\n=S_\n\ZU^\pm_\n$ for every $\n\in\ZZ^d$;
+			\item[(S2)] the square function bounds
+			\begin{equation}\label{S2eq}
+				\Big\|\Big(\sum_{\n\in\ZZ^d}|S_\n f|^2\Big)^{1/2}\Big\|_{r}\lesssim \|f\|_{r},\qquad r\in\{p,p'\},
+			\end{equation}
+			hold both for $\{S_\n\}$ and for the family of adjoints $\{S_\n^*\}$.
+		\end{itemize}
+		The family is called \emph{dilation covariant} if $\sigma_\h^{-1}S_{\n+\h}\sigma_\h=S_\n$ for all
+		$\n,\h\in\ZZ^d$, where $\sigma_\h f(\x)=f(2^{h_1}x_1,\ldots,2^{h_d}x_d)$.
+	\end{definition}
+	The Haar family $\{\Delta H_\n\}$ is dilation covariant, since $\sigma_\h$ maps the dyadic grid of
+	generation $\n+\h$ onto that of generation $\n$; and so is the family $\{\zT_\n\}$ of \e{sharpblock},
+	since $\sigma_\h$ dilates the Fourier transform by $2^{\h}$.  Note that $\sigma_\h$ is a bijection of
+	$L^r(\ZR^d)$ with $\|\sigma_\h f\|_r=2^{-(h_1+\cdots+h_d)/r}\|f\|_r$, and likewise on $L^{r,\infty}$.
+	
+	Throughout this section we assume, as we may, that only finitely many of the numbers $\lambda_k(\n)$ are
+	nonzero and that only finitely many indices $k$ occur; the general case then follows by Fatou's
+	lemma, because restricting $\Lambda$ to a finite set $E$ of indices $\n$ increases the norm of $\ZH^*_\Lambda$, and in the reverse inequalities, where the $S_\n$ are mutually orthogonal projections, that of $S^*_\Lambda$, by at most a constant factor: the operators $\sum_{\n\in E}\Delta H_\n$ and $\sum_{\n\in E}S_\n$ are bounded on $L^p$ uniformly in $E$, by \e{y21} and (S2).  The series defining the operators $A_\h$, $B_\h$ of \pro{P1}
+	converge unconditionally in $L^p$ for every $f\in L^p$.  For $A_\h$ this follows from the proof below, applied to finite partial sums; for $B_\h$ the partial sums
+	are uniformly bounded by duality, and they converge on the finite sums of Haar blocks, which are dense in $L^p$.
+	
+	\begin{proposition}\label{P1}
+		Let $\{S_\n\}$ be subordinate to $\{\ZU_\n\}$ with band $\nu$, and let $1<p<\infty$.  Then the
+		operators
+		\begin{equation}
+			A_\h=\sum_{\n\in\ZZ^d}\Delta H_\n S_{\n+\h},\qquad B_\h=\sum_{\n\in\ZZ^d} S_{\n+\h}\Delta H_\n,\qquad \h\in\ZZ^d,
+		\end{equation}
+		satisfy
+		\begin{equation}\label{y10}
+			\|A_\h\|_{L^p\to L^p}+\|B_\h\|_{L^p\to L^p}\lesssim \gamma^{\|\h\|_1},
+		\end{equation}
+		where $\gamma=\gamma(\delta,p)\in(0,1)$ is the constant of \lem{pointwise} and the implied constant
+		depends in addition on $\nu$ and on the constant in \e{S2eq}.
+	\end{proposition}
+	\begin{proof}
+		We prove the bound for $A_\h$; the bound for $B_\h$ then follows by duality, because
+		$B_\h^{*}=\sum_{\n}\Delta H_\n S^{*}_{\n+\h}$ is the operator $A_\h$ built from the family
+		$\{S^{*}_\n\}$, which by (S1), (S2) and K4) is subordinate, with the same band $\nu$, to the family of
+		adjoint kernel operators $\ZU^*_\n$; and $\|B_\h\|_{L^p\to L^p}=\|B^{*}_\h\|_{L^{p'}\to L^{p'}}$.
+		
+		Since $\Delta H_\m\Delta H_\n=0$ for $\m\neq\n$, we have $\Delta H_\n A_\h f=\Delta H_\n S_{\n+\h}f$, so
+		the Littlewood--Paley inequality \e{y21} gives
+		\begin{equation}\label{LPstart}
+			\|A_\h f\|_p\sim\Big\|\Big(\sum_{\n}\big|\Delta H_\n S_{\n+\h}f\big|^2\Big)^{1/2}\Big\|_p .
+		\end{equation}
+		By (S1), $S_{\n+\h}=\ZU^\pm_{\n+\h}S_{\n+\h}$, whence
+		\begin{equation}
+			\Delta H_\n S_{\n+\h}f=\sum_{\|\j\|_\infty\le\nu}\Delta H_\n \ZU_{\n+\h+\j}\big(S_{\n+\h}f\big)=\sum_{\|\j\|_\infty\le\nu}T_{\h+\j,\,\n}\big(S_{\n+\h}f\big).
+		\end{equation}
+		There are at most $(2\nu+1)^d$ terms, and $\gamma^{\|\h+\j\|_1}\le \gamma^{-d\nu}\gamma^{\|\h\|_1}$ for
+		$\|\j\|_\infty\le \nu$.  Hence \e{pointd} gives the pointwise bound
+		\begin{equation}
+			\big|\Delta H_\n S_{\n+\h}f\big|\lesssim_\nu \gamma^{\|\h\|_1}\,\MM^S_q\big(S_{\n+\h}f\big).
+		\end{equation}
+		Substituting this into \e{LPstart} and applying the Fefferman--Stein inequality \e{u41} for $\MM^S_q$
+		with $q$ as in \e{qchoice}, and then (S2), we obtain
+		\begin{align}
+			\|A_\h f\|_p&\lesssim \gamma^{\|\h\|_1} \Big\|\Big(\sum_{\n} \big|\MM^S_q\big(S_{\n+\h}f\big)\big|^2\Big)^{1/2}\Big\|_p\\
+			&\lesssim \gamma^{\|\h\|_1} \Big\|\Big(\sum_{\n} \big|S_{\n+\h}f\big|^2\Big)^{1/2}\Big\|_p
+			= \gamma^{\|\h\|_1} \Big\|\Big(\sum_{\m} \big|S_{\m}f\big|^2\Big)^{1/2}\Big\|_p\lesssim\gamma^{\|\h\|_1} \|f\|_p .\label{y23}
+		\end{align}
+	\end{proof}
+	
+	\begin{remark}
+		\pro{P1} is the only place where the kernel hypotheses are used, and it uses them solely through the
+		pointwise bound \e{pointd}.  Observe also that the proof requires \emph{no} relation between
+		$S_{\n}$ and $S_{\m}$ for $\n\ne\m$; the whole argument is carried by (S1), (S2) and \lem{pointwise}.
+	\end{remark}
+	
+	\subsection{The transference theorem}
+	\begin{theorem}\label{T2}
+		Let $1<p<\infty$ and let $\{S_\n\}$ be subordinate to $\{\ZU_\n\}$ with band $\nu$.  Then for every
+		$\Lambda=\{\lambda_k(\n)\}$ with $|\lambda_k(\n)|\le1$,
+		\begin{align}
+			&\left\|S_\Lambda^*\right\|_{L^p\to L^p}\lesssim \left\|\ZH_\Lambda^*\right\|_{L^p\to L^p},\label{main}\\
+			&\left\|S_\Lambda^*\right\|_{L^p\to L^{p,\infty}}\lesssim \left\|\ZH_\Lambda^*\right\|_{L^p\to L^{p,\infty}},\label{main-weak}
+		\end{align}
+		where $S^*_\Lambda f=\sup_k\big|\sum_\n\lambda_k(\n)S_\n f\big|$, and the implied constants, here and in the reverse inequalities below, depend in addition on $\nu$ and on the constant in \e{S2eq}.
+		If, in addition, the $S_\n$ are mutually orthogonal projections with $\sum_{\n}S_\n=I$, and the family
+		$\{S_\n\}$ is dilation covariant, then the reverse inequalities also hold, so that
+		\begin{align}
+			\left\|S_\Lambda^*\right\|_{L^p\to L^p}\sim \left\|\ZH_\Lambda^*\right\|_{L^p\to L^p},\qquad
+			\left\|S_\Lambda^*\right\|_{L^p\to L^{p,\infty}}\sim \left\|\ZH_\Lambda^*\right\|_{L^p\to L^{p,\infty}}.
+		\end{align}
+	\end{theorem}
+	\begin{proof}
+		Write $\Lambda_\h=\{\lambda_k(\n+\h)\}_{k,\n}$ for the shifted coefficient array.  Since
+		$\sigma_\h^{-1}\Delta H_{\n+\h}\sigma_\h=\Delta H_\n$ and $\sigma_\h$ is an isomorphism of $L^p$ and of
+		$L^{p,\infty}$ whose norm cancels against that of its inverse,
+		\begin{equation}\label{shiftinv}
+			\big\|\ZH^*_{\Lambda_\h}\big\|_{L^p\to L^p}= \big\|\ZH^*_{\Lambda}\big\|_{L^p\to L^p},\quad \big\|\ZH^*_{\Lambda_\h}\big\|_{L^p\to L^{p,\infty}}= \big\|\ZH^*_{\Lambda}\big\|_{L^p\to L^{p,\infty}}  .
+		\end{equation}
+		
+		\emph{Proof of \e{main}.}  Using $\sum_\m \Delta H_\m=I$ and substituting $\m=\n-\h$,
+		\begin{align}
+			\sum_{\n}\lambda_k(\n)S_\n f=\sum_{\n}\lambda_k(\n)\sum_{\m}\Delta H_\m S_\n f
+			=\sum_{\h}\sum_{\n}\lambda_k(\n)\Delta H_{\n-\h} S_\n f ,
+		\end{align}
+		and therefore
+		\begin{equation}\label{y17}
+			S^*_{\Lambda}(f)\le \sum_{\h\in \ZZ^d}\sup_{k}\Big|\sum_{\n}\lambda_k(\n)\Delta H_{\n-\h}S_\n (f)\Big| .
+		\end{equation}
+		Fix $\h$ and put $g_\h=A_\h f$.  Because the $\Delta H_\m$ are mutually orthogonal projections,
+		$\Delta H_\m g_\h=\Delta H_\m S_{\m+\h}f$, and hence, replacing $\n$ by $\m+\h$,
+		\begin{equation}\label{identify}
+			\sum_{\m}\lambda_k(\m+\h)\,\Delta H_\m g_\h=\sum_{\n}\lambda_k(\n)\,\Delta H_{\n-\h}S_\n f .
+		\end{equation}
+		The left hand side is precisely the $k$-th term defining $\ZH^*_{\Lambda_\h}(g_\h)$.  Consequently, by
+		\e{shiftinv} and \pro{P1},
+		\begin{align}
+			\Big\|\sup_{k}\Big|\sum_{\n}\lambda_k(\n)\Delta H_{\n-\h}S_\n f\Big|\Big\|_p
+			&=\big\|\ZH^*_{\Lambda_\h}(A_\h f)\big\|_p
+			\le \big\|\ZH^*_{\Lambda}\big\|_{L^p\to L^p}\cdot \|A_\h f\|_p\\
+			&\lesssim \gamma^{\|\h\|_1}\,\big\|\ZH^*_{\Lambda}\big\|_{L^p\to L^p}\,\|f\|_p .\label{y18}
+		\end{align}
+		Summing \e{y18} over $\h\in\ZZ^d$ and using $\sum_{\h\in\ZZ^d}\gamma^{\|\h\|_1}<\infty$ gives \e{main}.
+		
+		The weak type bound \e{main-weak} follows in the same way, once one replaces the quasi-norm of
+		$L^{p,\infty}$ by the equivalent norm
+		$\|f\|_{(p,\infty)}=\sup_{0<|E|<\infty}|E|^{-1/p'}\int_E|f|$, which satisfies the triangle inequality
+		for $p>1$ and obeys $\|f\|_{p,\infty}\le \|f\|_{(p,\infty)}\le p'\,\|f\|_{p,\infty}$; see
+		\cite{Graf}*{Ch.~1}.  With this normalization the sum over $\h$ in \e{y17} may be estimated termwise
+		exactly as above.
+		
+		\emph{Proof of the reverse inequalities.}  Assume now that the $S_\n$ are mutually orthogonal
+		projections with $\sum_\n S_\n=I$ and that the family is dilation covariant; the latter gives, as in
+		\e{shiftinv}, $\|S^*_{\Lambda_\h}\|_X=\|S^*_\Lambda\|_X$.  Inserting $I=\sum_\m S_\m$ and putting
+		$\m=\n+\h$,
+		\begin{equation}
+			\sum_{\n}\lambda_k(\n)\Delta H_\n f=\sum_{\h}\sum_{\n}\lambda_k(\n)S_{\n+\h}\Delta H_\n f,
+		\end{equation}
+		so that $\ZH^*_\Lambda(f)\le\sum_\h\sup_k\big|\sum_\n\lambda_k(\n)S_{\n+\h}\Delta H_\n f\big|$.  Fix
+		$\h$ and set $g_\h=B_\h f$.  Since $S_\m S_{\n+\h}=0$ unless $\m=\n+\h$, and $S_\m^2=S_\m$, we get
+		$S_\m g_\h=S_\m \Delta H_{\m-\h}f$ and hence
+		\begin{equation}
+			\sum_{\m}\lambda_k(\m-\h)\,S_\m g_\h=\sum_{\n}\lambda_k(\n)\,S_{\n+\h}\Delta H_\n f .
+		\end{equation}
+		Thus the $\h$-th term equals $S^*_{\Lambda_{-\h}}(B_\h f)$, and \pro{P1} gives
+		\begin{equation}
+			\big\|S^*_{\Lambda_{-\h}}(B_\h f)\big\|_p\le \big\|S^*_{\Lambda}\big\|_{L^p\to L^p}\|B_\h f\|_p\lesssim \gamma^{\|\h\|_1}\big\|S^*_{\Lambda}\big\|_{L^p\to L^p}\|f\|_p .
+		\end{equation}
+		Summing over $\h$ completes the proof, and the weak type case is identical.
+	\end{proof}
+	
+	We record the version of \trm{T2} in which the subordinate family is the kernel family itself.  For this
+	we need two further hypotheses on the kernels:
+	\begin{align}
+		&\textbf{K5)}\quad \ZU_n\ZU_n^\pm=\ZU_n^\pm\ZU_n=\ZU_n \quad\text{for every } n,\label{K5}\\
+		&\textbf{K6)}\quad \sum_{n\in \ZZ}\left\|\ZU_n f\right\|_2^2\le \eta \cdot \|f\|_2^2 .\label{K6}
+	\end{align}
+	\begin{corollary}\label{C-smooth}
+		Suppose $\{K_n\}$ satisfies K1)--K6).  Then $\{\ZU_\n\}$ is subordinate to itself, and consequently
+		$\|\ZU^*_\Lambda\|_{L^p\to L^p}\lesssim\|\ZH^*_\Lambda\|_{L^p\to L^p}$ and
+		$\|\ZU^*_\Lambda\|_{L^p\to L^{p,\infty}}\lesssim\|\ZH^*_\Lambda\|_{L^p\to L^{p,\infty}}$ for
+		$1<p<\infty$.
+	\end{corollary}
+	\begin{proof}
+		Condition (S1) is K5), tensorized.  For (S2), the map $f\mapsto (\ZU_nf)_{n\in\ZZ}$ is, by K1) and
+		\e{u2} with $\beta=\delta/2$, a Calder\'on--Zygmund operator with values in $\ell^2$ --- the exponent $\beta<\delta$ is what makes the $\ell^2$ sum of the smoothness bounds geometric in $n$, which K2) by itself does not --- while K6) provides its $L^2$ bound;
+		vector valued Calder\'on--Zygmund theory then yields
+		\begin{equation}\label{y27}
+			\Big\|\Big(\sum_{n\in \ZZ}|\ZU_n f|^2\Big)^{1/2}\Big\|_r\lesssim \|f\|_r,\quad 1<r<\infty,
+		\end{equation}
+		see \cite{Graf}*{Ch.~5} or \cite{KLN}.  Iterating \e{y27} in each variable gives \e{S2eq} for
+		$\{\ZU_\n\}$, and K4) gives the same for the adjoints.
+	\end{proof}
+	
+
+	\section{Proof of \trm{T1}}\label{S4}
+	It remains to exhibit a kernel family to which the sharp dyadic block projections $\zT_\n$ of
+	\e{sharpblock} are subordinate.  The point to notice is that the kernels of the $\zT_\n$ themselves do
+	\emph{not} satisfy K1): the Dirichlet type kernel of a sharp frequency cutoff decays only like
+	$|x-y|^{-1}$, so no $\delta>0$ is available.  The remedy is to interpose a smooth
+	Littlewood--Paley family, which reproduces $\zT_\n$ exactly.
+	
+	\begin{proof}[Proof of \trm{T1}]
+		Fix an even function $\varphi\in C^\infty_c(\ZR)$ with
+		\begin{equation}
+			0\le\varphi\le1,\qquad \varphi(\xi)=1 \text{ for }1\le|\xi|\le2,\qquad \supp \varphi\subset\{1/2<|\xi|<4\},
+		\end{equation}
+		and set $\psi_n(\xi)=\varphi(2^{-n}\xi)$ and
+		\begin{equation}
+			K_n(x,y)=\Phi_n(x-y),\qquad \Phi_n(x)=2^n\Phi(2^nx),\qquad \Phi=\check\varphi .
+		\end{equation}
+		Thus $\ZU_n$ is the Fourier multiplier operator with symbol $\psi_n$.  Since $\Phi\in\ZS(\ZR)$ is real
+		and even, the family $\{K_n\}$ satisfies K1)--K4) with $\delta=1$: K1) and K2) are the standard
+		estimates $|\Phi(x)|+|\Phi'(x)|\lesssim (1+|x|)^{-2}$ rescaled, K3) holds because
+		$\int\Phi_n=\psi_n(0)=0$, and K4) is automatic because $K_n(x,y)=K_n(y,x)$.
+		
+		By construction $\psi_n\equiv1$ on $\{2^n\le|\xi|\le2^{n+1}\}\supset D_n$, so in $d$ variables
+		$\prod_j\psi_{n_j}\equiv1$ on $D_\n$, and since $\widehat{\zT_\n f}$ is supported in $D_\n$ we have the
+		exact reproducing identities
+		\begin{equation}\label{reproduce}
+			\zT_\n=\ZU_\n\zT_\n=\zT_\n\ZU_\n ,\qquad \n\in\ZZ^d .
+		\end{equation}
+		Hence $\{\zT_\n\}$ satisfies (S1) of \df{subord} with band $\nu=0$.  Condition (S2) is the
+		Littlewood--Paley inequality for the sharp dyadic decomposition,
+		\begin{equation}\label{sharpLP}
+			\Big\|\Big(\sum_{\n\in\ZZ^d}|\zT_\n f|^2\Big)^{1/2}\Big\|_r\sim\|f\|_r,\qquad 1<r<\infty ,
+		\end{equation}
+		which in one variable is the classical theorem of Littlewood--Paley and Marcinkiewicz
+		(\cite{Zyg}*{Ch.~XV}, \cite{Ste1}*{Ch.~IV}) and in $d$ variables follows from it by iteration, using
+		the vector valued form of the one-dimensional inequality.  Since each $\zT_\n$ is self-adjoint, (S2)
+		holds for the adjoints as well.
+		
+		Finally, the $\zT_\n$ are mutually orthogonal projections, the sets $D_\n$, $\n\in\ZZ^d$, partition
+		$\ZR^d$ up to a set of measure zero, so that $\sum_\n\zT_\n=I$, and the family is dilation covariant
+		because $\sigma_\h$ dilates the Fourier transform by the factor $2^{\h}$ and $2^{\h}D_\n=D_{\n+\h}$.
+		All the hypotheses of the second part of \trm{T2} are met, and \e{T1-strong}, \e{T1-weak} follow.
+	\end{proof}
+	
+	
+	
+	
+
+	\section{The periodic case: dyadic blocks of trigonometric Fourier series}\label{S5}
+	We now state the analogue of \trm{T1} for trigonometric Fourier partial sums.  Only minor modifications
+	of the preceding proofs are needed, and we list them all.
+	
+	Let $\ZT=\ZR/\ZZ$ and let $\ZN_0=\{0,1,2,\ldots\}$.  Decompose the frequency lattice $\ZZ$ into dyadic
+	blocks
+	\begin{equation}\label{pblocks}
+		\Delta_0=\{0\},\qquad \Delta_n=\{j\in\ZZ:\ 2^{n-1}\le|j|<2^{n}\}\quad (n\ge1),
+	\end{equation}
+	so that $\ZZ=\bigsqcup_{n\ge0}\Delta_n$ and $\#\Delta_n=2^n$ for $n\ge1$.  For $\n\in\ZN_0^d$ put
+	$\Delta_\n=\Delta_{n_1}\times\cdots\times\Delta_{n_d}$ and let $\zT_\n$ be the Fourier projection of
+	$L^2(\ZT^d)$ onto the span of $\{e^{2\pi i \j\cdot\x}:\, \j\in\Delta_\n\}$.  On the Haar side, let
+	$\Delta H_0$ be the averaging operator $f\mapsto\int_{\ZT}f$ in one variable, let $\Delta H_n$, $n\ge1$,
+	be the usual Haar block projections on $[0,1)$, and let $\Delta H_\n$, $\n\in\ZN_0^d$, be their tensor
+	products.  Both $\{\zT_\n\}_{\n\in\ZN_0^d}$ and $\{\Delta H_\n\}_{\n\in\ZN_0^d}$ are complete families of
+	mutually orthogonal projections on $L^2(\ZT^d)$.
+	
+	\begin{theorem}\label{T3}
+		Let $1<p<\infty$ and let $\Lambda=\{\lambda_k(\n):\,k\in\ZN,\ \n\in\ZN_0^d\}$ satisfy
+		$|\lambda_k(\n)|\le1$.  Then
+		\begin{align}
+			&\big\|\zT^*_\Lambda\big\|_{L^p(\ZT^d)\to L^p(\ZT^d)}\sim \big\|\ZH^*_\Lambda\big\|_{L^p(\ZT^d)\to L^p(\ZT^d)},\label{T3-strong}\\
+			&\big\|\zT^*_\Lambda\big\|_{L^p(\ZT^d)\to L^{p,\infty}(\ZT^d)}\sim \big\|\ZH^*_\Lambda\big\|_{L^p(\ZT^d)\to L^{p,\infty}(\ZT^d)}.\label{T3-weak}
+		\end{align}
+	\end{theorem}
+	
+	\subsection{Modifications to the proof}
+	The proof follows \sect{S2}--\sect{S4} after the four changes listed next.  Only (c) needs a little more attention.  The dilation invariance \e{shiftinv}, on which both halves of the proof of \trm{T2} rest,
+	is not available on $\ZT^d$; replacing it occupies \sect{S5shift}.
+	
+	\emph{\textbf{(a) Kernels.}}  The kernels $K_n(x,y)$, $n\ge0$, are $1$-periodic in each variable, and
+	K1), K2), K4) are imposed with $|x-y|$ replaced by the distance $\|x-y\|=\dist(x-y,\ZZ)$ on $\ZT$, and
+	only for $\|x-y\|\le1/2$.  The cancellation K3) is imposed for $n\ge1$ only.  This is forced: a complete
+	family on $\ZT$ must reproduce the constants, so $K_0$ cannot have mean zero.  The restriction is
+	harmless, because K3) enters the proof of \lem{pointwise} only through \e{y13}, which is used only when
+	$h\ge0$; since $n\ge 0$, this means $m=n+h=0$ only for the single pair $n=h=0$, and for that pair the
+	trivial bound $|T_{0,0}g|\lesssim \MM g=\gamma^{0}\MM g$ supplied by K1) suffices.
+	
+	\emph{\textbf{(b) Indices.}}  All indices $\n$ range over $\ZN_0^d$; we set $\zT_\n=\Delta H_\n=\ZU_\n=0$
+	for $\n\notin\ZN_0^d$, so that the shifts $\h\in\ZZ^d$ in the proof of \trm{T2} continue to make sense.
+	The maximal functions $\MM_q$, $\MM_q^S$ are the periodic ones, and the Fefferman--Stein inequality
+	\e{u41} and the Haar Littlewood--Paley inequality \e{y21} hold on $\ZT^d$ with the same proofs.
+	
+	\emph{\textbf{(c) Dilations.}}  On $\ZR^d$ the identity \e{shiftinv} came from the exact dilation
+	covariance of the two families $\{\Delta H_\n\}$ and $\{\zT_\n\}$.  On $\ZT^d$ the dilation
+	$\sigma_\h(\x)=2^{\h}\x$ is $2^{\|\h\|_1}$-to-one: it produces downward shifts of the coefficient array
+	but not upward ones, and the resulting identity acquires an error coming from the lowest block.
+	\sect{S5shift} supplies the three shift lemmas that replace \e{shiftinv}, together with the bootstrap
+	that the upward shift makes necessary.
+	
+	\emph{\textbf{(d) The smooth family.}}  In the proof of \trm{T1} the compactly supported bump
+	$\varphi$ is replaced by de la Vall\'ee Poussin kernels.  Let
+	\begin{equation}
+		F_M(x)=\sum_{|j|<M}\Big(1-\frac{|j|}{M}\Big) e^{2\pi ijx}=\frac{1}{M}\left(\frac{\sin(\pi Mx)}{\sin (\pi x)}\right)^2
+	\end{equation}
+	be the Fej\'er kernel and $W_M=2F_{2M}-F_M$, so that
+	\begin{equation*}
+		\widehat{W_M}(j)=\left\{
+		\begin{array}{rcl}
+			1&\hbox{ if }&|j|<M,\\
+			2-|j|/M&\hbox{ if }& M\le|j|<2M,\\
+			0&\hbox{ if }& |j|\ge 2M.\\
+		\end{array}
+		\right.
+		\end{equation*}
+	The definition of $\widehat{W_M}$ above makes sense for $M=1/2$ as well and gives
+	$\widehat{W_{1/2}}=\ZI_{\{0\}}$, that is $W_{1/2}\equiv1$.  With this convention put
+	\begin{equation}\label{Vn}
+		V_0=W_1,\qquad V_n=W_{2^{n}}-W_{2^{n-2}}\ \ (n\ge1),
+	\end{equation}
+	and $K_n(x,y)=V_n(x-y)$; thus $V_1=W_2-1$.  Then $0\le\widehat {V_n}\le1$,
+	\begin{equation}
+		\widehat{V_n}\equiv 1 \text{ on } \Delta_n,\qquad \supp\widehat{V_n}\subset \Delta_{n-1}\cup\Delta_n\cup\Delta_{n+1},
+	\end{equation}
+	and $\widehat{V_n}(0)=0$ for $n\ge1$.  The standard Fej\'er kernel estimates
+	\begin{align}
+		&|V_n(x)|\lesssim \frac{2^n}{(1+2^n\|x\|)^2},\\
+		&|V_n(x)-V_n(y)|\lesssim \frac{2^{2n} \|x-y\|}{(1+2^n\|x\|)^{2}}\quad (2\|x-y\|\le \|x\|)
+	\end{align}
+	show that $\{K_n\}$ satisfies K1), K2), K4) with $\delta=1$, and K3) for $n\ge1$.  Since
+	$\widehat{V_n}\equiv1$ on $\Delta_n$ we again have the exact reproducing identities
+	$\zT_n=\ZU_n\zT_n=\zT_n\ZU_n$, so $\{\zT_\n\}$ is subordinate to $\{\ZU_\n\}$ with band $\nu=0$.  Finally,
+	\e{sharpLP} is replaced by the periodic Littlewood--Paley inequality for the blocks \e{pblocks}
+	(\cite{Zyg}*{Ch.~XV}), tensorized over the $d$ variables.  With these substitutions the proofs of
+	\pro{P1} applies unchanged, and so does the proof of \trm{T2} once \e{shiftinv} is replaced as described
+	in \sect{S5shift}.
+	
+	\subsection{Shifts on \texorpdfstring{$\ZT^d$}{the torus}}\label{S5shift}
+	For $\h\in\ZZ^d$ write $\Lambda_\h=\{\lambda_k(\n+\h)\}_{k,\,\n\in\ZN_0^d}$, with the convention that
+	$\lambda_k(\m)=0$ for $\m\notin\ZN_0^d$; thus $\Lambda_\h$ with $\h\ge0$ is a \emph{downward} shift of
+	the array and $\Lambda_{-\h}$ an \emph{upward} one.  The proof of \trm{T2} uses \e{shiftinv} twice: the
+	forward inequality \e{main} needs $\|\ZH^*_{\Lambda_\h}\|\lesssim\|\ZH^*_\Lambda\|$, and the reverse
+	inequality needs $\|\zT^*_{\Lambda_{-\h}}\|\lesssim\|\zT^*_\Lambda\|$, in both cases for all
+	$\h\in\ZZ^d$.
+	
+	Two normalizations are harmless.  First, both sides of \e{T3-strong} are homogeneous of degree one in
+	$\Lambda$, so we may assume $\sup_{k,\n}|\lambda_k(\n)|=1$; testing $\ZH^*_\Lambda$ on a Haar function
+	of block $\n_0$ and $\zT^*_\Lambda$ on a character $e^{2\pi i\j\cdot\x}$ with $\j\in\Delta_{\n_0}$, where
+	$|\lambda_{k_0}(\n_0)|$ is close to $1$, then gives
+	\begin{equation}\label{geq1}
+		X:=\big\|\ZH^*_\Lambda\big\|\ge 1,\qquad Y:=\big\|\zT^*_\Lambda\big\|\ge 1 .
+	\end{equation}
+	Second, we may assume that only finitely many $\lambda_k(\n)$ are nonzero, so that $X,Y<\infty$; the
+	general case follows as in \sect{S3}, by Fatou's lemma and the uniform boundedness on $L^p$ of the finite partial sums of $\sum_\n\Delta H_\n$ and $\sum_\n\zT_\n$.  The finiteness of $X$ is what makes the absorption at the end of
+	this subsection legitimate.
+	
+	All three lemmas below are stated for a shift in a single coordinate; the general case follows by
+	applying them in each coordinate in turn, which multiplies the constants by a factor depending on $d$
+	alone.  We therefore write the proofs for $d=1$ and collect the changes for $d>1$ in \rem{dimd}.
+	
+	\begin{lemma}[Haar shifts]\label{haarshift}
+		For every $h\in\ZZ$ and every array $\Lambda$ with $|\lambda_k(n)|\le1$,
+		\begin{equation}
+			\big\|\ZH^*_{\Lambda_h}\big\|_{L^p(\ZT)\to L^p(\ZT)}\le \big\|\ZH^*_{\Lambda}\big\|_{L^p(\ZT)\to L^p(\ZT)}+C_p,
+		\end{equation}
+		with $C_p$ independent of $h$ and of $\Lambda$.
+	\end{lemma}
+	\begin{proof}
+		{\it Downward shifts, $h\ge0$.}  Let $\sigma_hf(x)=f(2^hx)$, a measure preserving $2^h$-to-one map of
+		$\ZT$, so that $\|\sigma_hf\|_p=\|f\|_p$.  For $m\ge h$ the map $x\mapsto2^hx$ carries each
+		dyadic interval of generation $m$ onto one of generation $m-h$, whence
+		\begin{align}
+			&\Delta H_m(\sigma_hf)=\sigma_h\big(\Delta H_{m-h}f\big)\quad(m>h),\quad
+			\Delta H_m(\sigma_hf)=0\quad(1\le m\le h),\label{haardil}
+		\end{align}
+		while $\Delta H_0(\sigma_hf)=\int_\ZT f=\Delta H_0f$.  Therefore
+		\begin{equation}
+			\sum_{m\ge0}\lambda_k(m)\Delta H_m(\sigma_hf)=\lambda_k(0)\Delta H_0f+\sigma_h\Big(\sum_{n\ge1}\lambda_k(n+h)\Delta H_nf\Big),
+		\end{equation}
+		and taking the supremum over $k$, using $|\sigma_hw|=\sigma_h|w|$,
+		\begin{equation}
+			\sigma_h\Big(\sup_k\Big|\sum_{n\ge1}\lambda_k(n+h)\Delta H_nf\Big|\Big)\le \ZH^*_\Lambda(\sigma_hf)+|\Delta H_0f| .
+		\end{equation}
+		Taking $L^p$ norms and adding the $n=0$ term $|\lambda_k(h)\Delta H_0f|\le|\Delta H_0f|$ gives the
+		claim with $C_p=2$.
+		
+		{\it Upward shifts, that is the array $\Lambda_{-h}$ with $h\ge0$.}  Here the dilation is
+		unavailable, and we use instead the self-similarity of the dyadic filtration.  Let $I$ be a dyadic
+		interval with $|I|=2^{-h}$, let $\varphi_I:[0,1)\to I$ be the increasing affine bijection, and put
+		$f_I=g\circ\varphi_I$.  Since $\varphi_I$ carries the dyadic intervals of generation $n$ onto those
+		of generation $n+h$ inside $I$,
+		\begin{equation}\label{loc}
+			\Delta H_n f_I=\big(\Delta H_{n+h}\,g\big)\circ\varphi_I\qquad(n\ge1),
+		\end{equation}
+		whereas $\Delta H_0f_I=(H_hg)\circ\varphi_I$ with $H_h$ as in \e{r15}.  Consequently
+		\begin{equation}
+			\sup_k\Big|\sum_{n\ge1}\lambda_k(n)\big(\Delta H_{n+h}g\big)\circ\varphi_I\Big|\le \ZH^*_\Lambda(f_I)+\big|(H_hg)\circ\varphi_I\big| .
+		\end{equation}
+		Taking norms in $L^p([0,1))$ and using $\int_0^1|w\circ\varphi_I|^p=|I|^{-1}\int_I|w|^p$,
+		\begin{equation}
+			\Big(\int_I\Big|\sup_k\Big|\sum_{n\ge1}\lambda_k(n)\Delta H_{n+h}g\Big|\Big|^p\Big)^{1/p}\le \big\|\ZH^*_\Lambda\big\|\Big(\int_I|g|^p\Big)^{1/p}+\Big(\int_I|H_hg|^p\Big)^{1/p} .
+		\end{equation}
+		Taking the $\ell^p$ norm over the $2^h$ dyadic intervals $I$ of length $2^{-h}$ and using Minkowski's inequality and $\|H_hg\|_p\le\|g\|_p$ gives
+		the claim for the terms with $n\ge1$.  The entries of $\Lambda_{-h}$ with index $m<h$ vanish, and the
+		one remaining term, that with $m=h$, is $\lambda_k(0)\Delta H_hg$, which satisfies $|\Delta H_hg|\le2\MM g$
+		pointwise and so contributes at most $C_p\|g\|_p$.
+	\end{proof}
+	
+	\lem{haarshift} is all that \e{main} requires, so the forward inequality
+	\begin{equation}\label{fwdper}
+		\big\|\zT^*_{M}\big\|\le A\Big(\big\|\ZH^*_{M}\big\|+1\Big)
+	\end{equation}
+	now holds on $\ZT^d$, with $A=A(d,p)$ and for \emph{every} array $M$ with entries bounded by $1$.  We turn to the reverse
+	inequality.  The downward shift of the trigonometric family is again a dilation.
+	\begin{lemma}[Trigonometric shifts downward]\label{down}
+		For every $h\ge0$ and every array $\Lambda$ with $|\lambda_k(n)|\le1$,
+		$\big\|\zT^*_{\Lambda_h}\big\|_{L^p(\ZT)\to L^p(\ZT)}\le\big\|\zT^*_{\Lambda}\big\|_{L^p(\ZT)\to L^p(\ZT)}+2$.
+	\end{lemma}
+	\begin{proof}
+		With $\sigma_h$ as above, $\widehat{\sigma_hf}(j)=\hat f(j/2^h)$ when $2^h\mid j$ and $0$ otherwise.
+		Every multiple of $2^h$ lying in $\Delta_{n+h}$ is of the form $2^hj$ with $j\in\Delta_n$, and
+		conversely, so
+		\begin{equation}\label{trigdil}
+			\zT_{n+h}(\sigma_hf)=\sigma_h\big(\zT_nf\big)\quad(n\ge1),\qquad \zT_m(\sigma_hf)=0\quad(1\le m\le h),
+		\end{equation}
+		and $\zT_0(\sigma_hf)=\zT_0f$.  The proof is now word for word that of the first half of
+		\lem{haarshift}.
+	\end{proof}
+	
+	The upward shift is the one point that is genuinely new.  Frequencies cannot be divided; but they can
+	be decimated, and this is possible precisely because, \emph{after the positive and the negative
+		frequencies have been separated}, the maps $j\mapsto2j$ and $j\mapsto2j+1$ carry
+	$\Delta_n\cap\ZZ_{>0}$ bijectively onto the even and the odd part of $\Delta_{n+1}\cap\ZZ_{>0}$.
+	\begin{lemma}[Trigonometric shifts upward]\label{up}
+		There is a constant $C_p$ such that for every array $\Lambda$ with $|\lambda_k(n)|\le1$,
+		\begin{equation}
+			\big\|\zT^*_{\Lambda_{-1}}\big\|_{L^p(\ZT)\to L^p(\ZT)}\le C_p\Big(\big\|\zT^*_{\Lambda}\big\|_{L^p(\ZT)\to L^p(\ZT)}+1\Big),
+		\end{equation}
+		and consequently $\big\|\zT^*_{\Lambda_{-h}}\big\|\lesssim C_p^{\,h}\big(\big\|\zT^*_{\Lambda}\big\|+1\big)$ for every $h\ge0$.
+	\end{lemma}
+	\begin{proof}
+		Let $P_+,P_-$ be the Riesz projections onto the frequencies $j>0$ and $j<0$, and $P_0f=\hat f(0)$;
+		each is bounded on $L^p(\ZT)$ for $1<p<\infty$.  Since $P_0g$ is constant, $\zT_{n+1}P_0g=0$ for all
+		$n\ge0$, so $P_0$ contributes nothing.  We treat $g_+=P_+g$ and indicate the change for $g_-$ at the
+		end.
+		
+		Define the \emph{decimation operators}
+		\begin{equation}\label{psi}
+			\widehat{\Psi_0 g}(j)=\hat g(2j),\qquad \widehat{\Psi_1 g}(j)=\hat g(2j+1),\qquad j\in\ZZ .
+		\end{equation}
+		Both have norm at most $1$ on $L^p(\ZT)$.  Indeed, let $Eg(x)=\tfrac12\big(g(x)+g(x+\tfrac12)\big)$ be
+		the projection onto the even frequencies and $M_rg(x)=e^{2\pi irx}g(x)$.  Then $Eg=\sigma_1(\Psi_0g)$,
+		so $\|\Psi_0g\|_p=\|\sigma_1\Psi_0g\|_p=\|Eg\|_p\le\|g\|_p$, and $\Psi_1=\Psi_0\circ M_{-1}$.
+		
+		{\it The decimation identity.}  We claim that for every $n\ge1$,
+		\begin{equation}\label{key}
+			\zT_{n+1}\,g_+=\sigma_1\big(\zT_n\Psi_0g_+\big)+M_1\sigma_1\big(\zT_n\Psi_1g_+\big).
+		\end{equation}
+		Compare Fourier coefficients at a frequency $l$.  The first term on the right is carried by the even
+		frequencies, with coefficient $\ZI_{\Delta_n}(j)\,\widehat{g_+}(2j)$ at $l=2j$; the second is carried
+		by the odd ones, with coefficient $\ZI_{\Delta_n}(j)\,\widehat{g_+}(2j+1)$ at $l=2j+1$.  As
+		$\widehat{g_+}$ is supported in $\ZZ_{>0}$, only $l>0$ matters.  For $l=2j>0$,
+		\begin{equation}
+			j\in\Delta_n\iff 2^{n-1}\le j<2^{n}\iff 2^{n}\le l<2^{n+1}\iff l\in\Delta_{n+1}.
+		\end{equation}
+		For $l=2j+1>0$, the condition $j\in\Delta_n$ reads $2^{n}\le2j<2^{n+1}$, that is $2^n<l<2^{n+1}+1$;
+		since $l$ is odd and $2^{n+1}$ is even this is $2^n<l<2^{n+1}$, and since $2^n$ is even for $n\ge1$ it
+		is the same as $l\in\Delta_{n+1}$.  In both cases the right hand side of \e{key} has coefficient
+		$\widehat{g_+}(l)$ exactly when $l\in\Delta_{n+1}$, which is \e{key}.
+		
+		{\it Conclusion.}  Multiplying \e{key} by $\lambda_k(n)$ and summing over $n\ge1$,
+		\begin{equation}
+			\sum_{n\ge1}\lambda_k(n)\,\zT_{n+1}g_+=\sigma_1\Big(\sum_{n\ge1}\lambda_k(n)\zT_n\Psi_0g_+\Big)+M_1\sigma_1\Big(\sum_{n\ge1}\lambda_k(n)\zT_n\Psi_1g_+\Big).
+		\end{equation}
+		For any $w$ one has $\sup_k\big|\sum_{n\ge1}\lambda_k(n)\zT_nw\big|\le\zT^*_\Lambda(w)+|\hat w(0)|$.
+		Since $|M_1w|=|w|$ and $\|\sigma_1w\|_p=\|w\|_p$, taking first the supremum over $k$ and then $L^p$
+		norms gives
+		\begin{equation}
+			\Big\|\sup_k\Big|\sum_{n\ge1}\lambda_k(n)\zT_{n+1}g_+\Big|\Big\|_p\le\sum_{i=0,1}\Big(\big\|\zT^*_\Lambda\big\|+1\Big)\big\|\Psi_ig_+\big\|_p\le2\Big(\big\|\zT^*_\Lambda\big\|+1\Big)\|g_+\|_p .
+		\end{equation}
+		The entry of $\Lambda_{-1}$ with $n=0$ contributes $\lambda_k(0)\zT_1g$, and
+		$\|\zT_1g\|_p\lesssim\|g\|_p$ because $\zT_1$ has rank two.  For the negative frequencies one
+		replaces $\Psi_1$ by $\Psi_1'=\Psi_0\circ M_{+1}$, so that $\widehat{\Psi_1'g}(j)=\hat g(2j-1)$, and
+		$M_1$ by $M_{-1}$ in \e{key}: for $l=2j-1<0$ the computation above becomes
+		$j\in\Delta_n\iff-2^{n+1}<l<-2^n$, which is $l\in\Delta_{n+1}$ since $-2^n$ is even for $n\ge1$.
+		Adding the three pieces of $g=g_++g_-+P_0g$ and using the boundedness of $P_\pm$ completes the proof;
+		the final assertion follows by iteration, as $\Lambda_{-h}=(\Lambda_{-(h-1)})_{-1}$.
+	\end{proof}
+	
+	\begin{remark}\label{sharpconst}
+		In the argument above, the constant $C_p>1$ of \lem{up} cannot simply be removed: separating the even from the odd
+		frequencies already costs a factor $2$, and carrying out the $h$-fold shift in a single step costs
+		$2^h$, the number of residues modulo $2^h$.  Since the decay $\gamma^{\|\h\|_1}$ of \pro{P1} always
+		has $\gamma\ge\frac12$, the product $\gamma^hC_p^{\,h}$ does not sum.  This is why the proof below is
+		a bootstrap rather than a direct summation.  Once \trm{T3} is proved, \e{bdb} gives \lem{up} with a constant that does not depend on $h$.
+	\end{remark}
+	
+	\begin{remark}\label{dimd}
+		For $d>1$ one shifts one coordinate at a time.  All the operators used --- $\sigma_h$, $M_r$, $E$,
+		$\Psi_i$, $P_\pm$ and the maps $\varphi_I$ --- act in a single variable and are bounded on
+		$L^p(\ZT^d)$ by Fubini's theorem, and the block projections factor as
+		$\zT_\n=\zT_{n_1}\otimes\cdots\otimes\zT_{n_d}$, so that \e{haardil}, \e{loc}, \e{trigdil} and \e{key}
+		hold verbatim in the shifted coordinate, tensored with the identity in the others.  In each of the three lemmas the terms that for $d=1$ are at most $C_p\|g\|_p$ because $|\lambda_k(n)|\le1$ become maximal functions in the remaining variables.  The typical one
+		appears in \lem{up}, namely the part of the sum with $n_1=0$,
+		$\sum_{\n'}\lambda_k(0,\n')\zT_{(1,\n')}g$.  Writing
+		$\zT_1^{(1)}g=e^{2\pi ix_1}a(\x')+e^{-2\pi ix_1}b(\x')$, where
+		$\|a\|_{L^p(\ZT^{d-1})},\|b\|_{L^p(\ZT^{d-1})}\le\|g\|_{L^p(\ZT^d)}$ by Minkowski's inequality, this
+		term is at most $\zT^*_\Lambda(a\otimes1)+\zT^*_\Lambda(b\otimes1)$, where $a\otimes1$ is $a$ viewed
+		as a function on $\ZT^d$ constant in $x_1$; for such a function $\zT_{(0,\n')}(a\otimes1)$ is the
+		$\n'$-th block projection of $a$, so this is again controlled by $\|\zT^*_\Lambda\|\,\|g\|_p$.  The others are controlled in the same way.  Let $s\ge0$ and let $u=u(x_1)$ be a character with frequency in $\Delta_s$.  Then $\sup_k\big|\sum_{\n'}\lambda_k(s,\n')\zT_{\n'}v\big|=\zT^*_\Lambda(v\otimes u)$ for every $v=v(\x')$.  Applying this to $v=w(x_1,\cdot)$ for almost every fixed $x_1$ and integrating in $x_1$ gives $\big\|\sup_k\big|\sum_{\n'}\lambda_k(s,\n')\zT_{\n'}w\big|\big\|_p\le\|\zT^*_\Lambda\|\,\|w\|_p$ for every $w\in L^p(\ZT^d)$, where $\zT_{\n'}$ acts in the variables $\x'$.  The same holds for $\Delta H_{\n'}$ and $\ZH^*_\Lambda$, with $u$ in the range of $\Delta H_s$ and $|u|=1$, and for the weak type norms.  For instance, the term with $m=h$ in the upward Haar shift is the case $s=0$, $w=\Delta H_h^{(1)}g$.  Hence for $d>1$ the right hand sides in \lem{haarshift} and \lem{down} have to be replaced by $C\big(\|\ZH^*_\Lambda\|+1\big)$ and $C\big(\|\zT^*_\Lambda\|+1\big)$, where $C=C(d,p)$ does not depend on $\h$; this is all that is used below.
+	\end{remark}
+	
+	\begin{proof}[Proof of \trm{T3}]
+		The forward inequality is \e{fwdper}.  For the reverse, keep the notation \e{geq1} and recall from
+		the proof of \trm{T2} that
+		\begin{equation}\label{needT}
+			X\lesssim \sum_{\h\in \ZZ^d}\gamma^{\|\h\|_1}\,\big\|\zT^*_{\Lambda_{-\h}}\big\| .
+		\end{equation}
+		Write $\h=\h^+-\h^-$ componentwise.  We bound the summands in two ways.  By \lem{down} and \lem{up},
+		applied coordinatewise,
+		\begin{equation}\label{bda}
+			\big\|\zT^*_{\Lambda_{-\h}}\big\|\lesssim C_1^{\|\h^+\|_1}\big(Y+C_2\big),
+		\end{equation}
+		while by \e{fwdper} followed by \lem{haarshift},
+		\begin{equation}\label{bdb}
+			\big\|\zT^*_{\Lambda_{-\h}}\big\|\le A\Big(\big\|\ZH^*_{\Lambda_{-\h}}\big\|+1\Big)\lesssim A\big(X+C_3\big),
+		\end{equation}
+		with $C_3$ independent of $\h$.  The point is that \e{bdb} is uniform in $\h$, whereas \e{bda}
+		degrades as $\h^+$ grows.  Since $\sum_{\h\in\ZZ^d}\gamma^{\|\h\|_1}=\big(\frac{1+\gamma}{1-\gamma}\big)^d<\infty$,
+		the tail $\varepsilon(H_0)=\sum_{\|\h\|_1>H_0}\gamma^{\|\h\|_1}$ tends to $0$ as $H_0\to\infty$.
+		Using \e{bda} for $\|\h\|_1\le H_0$ and \e{bdb} for $\|\h\|_1> H_0$ in \e{needT},
+		\begin{equation}
+			X\lesssim \Big(\sum_{\|\h\|_1\le H_0}\gamma^{\|\h\|_1}C_1^{\|\h^+\|_1}\Big)\big(Y+C_2\big)+A\,\varepsilon(H_0)\big(X+C_3\big).
+		\end{equation}
+		Choose $H_0=H_0(d,p,\gamma)$ so large that the implied constant times $A\,\varepsilon(H_0)$ is at most
+		$\frac12$.  The first bracket is then a constant depending only on $d$, $p$ and $\gamma$, and since
+		$X<\infty$ the term $\frac12X$ may be absorbed, leaving $X\lesssim Y+1\lesssim Y$ by \e{geq1}.  This
+		is \e{T3-strong}.  For \e{T3-weak} the same argument applies after the $L^{p,\infty}$ quasi-norm is
+		replaced by the equivalent norm $\|f\|_{(p,\infty)}$ used in the proof of \trm{T2}.
+	\end{proof}
+	
+	\begin{remark}
+		The bootstrap makes the reverse inequality formally dependent on the forward one.  This is harmless,
+		since \e{fwdper} is proved independently, but it does mean that on $\ZT^d$ the two halves of
+		\trm{T3} cannot be presented symmetrically, as they are on $\ZR^d$.
+	\end{remark}
+	
+	
+
+\section{Proof of \trm{T4}}\label{S6}
+	To prove the upper bound in \e{t3}, in view of \trm{T1}, it suffices to establish only the bound
+\begin{equation}\label{t4}
+		\big\|\ZH^*_\Lambda\big\|_{L^p(\ZR^d)\to L^p(\ZR^d)}\lesssim\big(1+\log N\big)^{d/2}
+\end{equation}
+for every $\Lambda\in \ZL_N^d$. For the lower bound we will need to construct an array $\Lambda\in \ZL_N^d$ with a reverse inequality in \e{t4}. We will prove the analogous of upper bound \e{t4} for general martingales:  \trm{T8} below.  We will consider the real-line version of $\ZH^*_\Lambda$, the corresponding version on $[0,1]$ can be treated similarly.
+
+Let $1<p<\infty$, and let $\{\ZF_n\}_{n\in\ZZ}$ be a filtration on $\ZR$, that is an increasing sequence of $\sigma$-algebras of measurable sets.  We call functions $g_n\in L^p(\ZR)$, $n\in\ZZ$, a \emph{martingale difference sequence} for $\{\ZF_n\}$ if $g_n$ is $\ZF_n$-measurable and $\int_Ag_n=0$ for every $A\in\ZF_{n-1}$ of finite measure.  If Lebesgue measure is $\sigma$-finite on $\ZF_{n-1}$, the last condition says that the conditional expectation of $g_n$ given $\ZF_{n-1}$ is zero.  We do not assume that it is $\sigma$-finite there, because this fails in general for the filtration generated by the functions $g_n$ themselves.  The same definition is used for functions with values in a Banach space.  Now let $\{g_n^{(k)}; n\in \ZZ\}$, $k=1,2,\ldots,d$, be martingale difference sequences for filtrations $\{\ZF_n^{(k)}\}$, and suppose that
+\begin{equation}\label{t2}
+	g_\n(\x)=g_{n_1}^{(1)}(x_1)\cdot \cdots \cdot g_{n_d}^{(d)}(x_d),\quad \n\in \ZZ^d,
+\end{equation} 
+is their tensor product system.  In the next two theorems $\sum_{\n}g_\n$ is the limit in $L^p(\ZR^d)$ of the sums over the cubes $\{\n:\,|n_j|\le m,\ 1\le j\le d\}$ as $m\to\infty$, which is assumed to exist.  It suffices to prove the theorems for finite sums.  The sums with bounded coefficients then converge unconditionally in $L^p$, because the proof of \trm{T5} bounds the norm of such a sum over a finite set $E$ of indices by a constant times $\big\|\big(\sum_{\n\in E}|g_\n|^2\big)^{1/2}\big\|_p$, and $\big(\sum_{\n}|g_\n|^2\big)^{1/2}\in L^p(\ZR^d)$ by the Littlewood--Paley inequality.
+\begin{theorem}\label{T8}
+	Given product martingale difference system \e{t2} and an array $\Lambda\in \ZL_N^d$.  Then
+	\begin{equation}\label{t5}
+		\left\|\max_{1\le k\le N}\left|\sum_{\n\in \ZZ^d}\lambda_k(\n)g_\n\right|\right\|_{L^p(\ZR^d)}\lesssim(1+\log N)^{d/2}\left\|\sum_{\n\in \ZZ^d}g_\n\right\|_{L^p(\ZR^d)}.
+	\end{equation}
+\end{theorem}
+
+\begin{remark}
+	Inequality \e{t5} in one-dimension was proved in \cite{Kar1, KKN}, where it was essentially use the Chang-Wilson-Wolff exponential inequality \cite{CWW}: a dyadic martingale whose square function is bounded by $1$ has subgaussian distribution. The proof of \e{t5} applies a quite different argument. First applying the standard bound $\|\lambda\|_\infty\le \|\lambda\|_q\le e\|\lambda\|_\infty$ for a vector $\lambda=(\lambda_1,\ldots,\lambda_N)$ and with a parameter $q\ge \log N$, allows one to transfer the estimate \e{t5} to an estimate for  $\ell^q_N$-valued martingales.  Then a smoothness property of the Banach space $\ell^q_N$ becomes a crucial argument in the proof. 
+	
+	The matching upper bound cannot come from the Chang--Wilson--Wolff
+	inequality, whose one-parameter character is exactly what fails for $d\ge2$.  It comes instead from
+	the uniform smoothness of $\ell^q$ for large $q$: taking $q=\log N$ replaces the maximum over $N$
+	indices by an $\ell^q$ norm at a cost of a factor $N^{1/q}=e$, and smoothness then tensorizes over the
+	$d$ parameters because it is an $L^2$ statement about each variable separately, with the remaining
+	variables frozen.
+\end{remark}
+
+
+Call a Banach space $X$ \emph{$D$-smooth} if
+\begin{equation}\label{Dsmooth}
+	\|x+y\|_X^2+\|x-y\|_X^2\le2\|x\|_X^2+2D^2\|y\|_X^2,\qquad x,y\in X .
+\end{equation}
+A Hilbert space is $1$-smooth, with equality.  By the sharp two-uniform smoothness inequality of
+Ball, Carlen and Lieb \cite{BCL}, $\ell^q$ is $\sqrt{q-1}$-smooth for every $2\le q<\infty$, and the
+constant $q-1$ is best possible. For a $D$--smooth Banach space $X$ and
+a $X$--valued martingale $M$ with differences $d_j$ and the maximal function $M^*$, one has, for $1\le r<\infty$,
+\begin{equation}\label{bdg}
+	\|M^*\|_{L^r}\lesssim D\,
+	\Big\|\Big(\sum_j\|d_j\|_X^2\Big)^{1/2}\Big\|_{L^r} .
+\end{equation}
+ The explicit form \e{bdg}, with the constant \emph{linear} in $D$ as well as its optimality is due to Zorin-Kranich \cite[(1.5) and \S1]{ZK}, while the same inequality, without an explicit estimate for the constant on the right-hand side earlier was proved by Burkholder, Davis and Gundy \cite[Thm.~10.60]{Pis}.  We need \e{bdg} for finite sequences of martingale differences $d_j\in L^r(\ZR,X)$ in the sense defined above, with $M_k=\sum_{j\le k}d_j$.  This follows from the case of a probability space: the set where $d_k$ is the first non-zero difference is a countable union of disjoint sets $A\in\ZF_k$ of finite measure, on each of them, with the measure $dx/|A|$, the sequence $M_k,M_{k+1},\ldots$ is a martingale with the initial value $d_k$, and it remains to add up the $r$-th powers of the norms over all $k$ and $A$.  Here $d_k$ has to be counted among the differences; this changes only the implied constant, since $\|d_k\|_X\le\big(\sum_j\|d_j\|_X^2\big)^{1/2}$ and $D\ge1$, as \e{Dsmooth} with $x=0$, $y\ne0$ shows.  The Littlewood--Paley inequality for scalar-valued martingales extends in the same way.
+\begin{lemma}\label{ell2smooth}
+	If $X$ is $D$--smooth, then so is $\ell^2(X)$, with the same constant $D$.
+\end{lemma} 
+
+\begin{theorem}\label{T5}
+	Let $X$ be a $D$-smooth Banach space and suppose that $\{g_\n\}$ is the product martingale difference \e{t2}. Then for any vectors $\lambda_\n\in X$, $\n\in \ZZ^d$, with $\|\lambda_\n\|\le 1$,
+	\begin{equation}
+		\left\|\sum_{\n\in \ZZ^d}\lambda_\n g_{\n}\right\|_{L^p(\ZR^d,X)}\lesssim D^d \left\|\sum_{\n\in \ZZ^d} g_{\n}\right\|_{L^p(\ZR^d)}
+	\end{equation}
+\end{theorem}
+\begin{proof}
+	Put
+	\begin{align*}
+		&S_0=\left\|\sum_{\n\in \ZZ^d}\lambda_\n g_{\n}\right\|_X,\\
+		&S_j=\left(\sum_{n_1,\ldots,n_j\in\ZZ}
+		\left\|\sum_{n_{j+1},\ldots,n_d\in\ZZ}\lambda_\n  g_{\n}\right\|_X^2\right)^{1/2}, \quad 1\le j\le d
+	\end{align*}
+	We claim that
+	\begin{equation}\label{t1}
+		\|S_{j-1}\|_{L^p}\lesssim D\,\|S_j\|_{L^p},\quad 1\le j\le d, 
+	\end{equation}
+	For $j=1$ it is the inequality 
+	\begin{equation}
+		\left\|\sum_{\n\in \ZZ^d}\lambda_\n  g_{\n}\right\|_{L^p(\ZR^d,X)}\lesssim D \left\|\left(\sum_{n_1\in\ZZ}
+		\left\|\sum_{n_{2},\ldots,n_d\in\ZZ}\lambda_\n  g_{\n}\right\|_X^2\right)^{1/2}\right\|_{L^p(\ZR^d)}
+	\end{equation}
+	which follows from the inequality \e{bdg} in the variable $x_1$, for fixed values of the other variables and the filtration $\{\ZF^{(1)}_n\}$, with $M$ instead of the maximal martingale $M^*$. 
+	Fix $2\le j\le d$ and let $W=\ell^2(X)$ denote the Banach space of $j-1$-dimensional sequences 
+	\begin{equation}
+		u=\{u_{n_1,\ldots,n_{j-1}}\in X;\, (n_1,\ldots,n_{j-1})\in\ZZ^{j-1} \}
+	\end{equation}
+	with the norm
+	\begin{equation}
+		\|u\|_{W}=\left(\sum_{n_1,\ldots,n_{j-1}}\|u_{n_1,\ldots,n_{j-1}}\|_X^2\right)^{1/2}.
+	\end{equation}
+	Put
+	\begin{equation}
+		G=\left(\sum_{n_{j},\ldots,n_d\in\ZZ}\lambda_\n  g_{\n}\right)_{n_1,\ldots,n_{j-1}}=\left(\sum_{n_{j}\in\ZZ}\sum_{n_{j+1},\ldots,n_d\in\ZZ}\lambda_\n  g_{\n}\right)_{n_1,\ldots,n_{j-1}}
+	\end{equation}
+	as a function $G:\ZR^d\to W$ with $\|G\|_W=S_{j-1}$ pointwise.  For fixed values of the variables other than
+	$x_j$, the function $G$ is a one--dimensional $W$--valued martingale in $x_j$: each component of the $n_j$-th term below equals $g^{(j)}_{n_j}(x_j)$ times a factor independent of $x_j$, and so is $\ZF^{(j)}_{n_j}$-measurable, with integral zero over the sets of $\ZF^{(j)}_{n_j-1}$ of finite measure.  Its
+	differences
+	\begin{equation}
+		\sum_{n_{j+1},\ldots,n_d\in\ZZ}\lambda_\n  g_{\n},\quad n_j\in \ZZ.
+	\end{equation}
+	By \lem{ell2smooth} the space $W$ is $D$--smooth, so \e{bdg} applies in the variable $x_j$;
+	raising it to the $p$-th power and integrating in the remaining variables gives
+	\begin{align*}
+		\big\|S_{j-1}\big\|_{L^p(\ZR^d)}&=\|G\|_{L^p(\ZR^d;W)}\\
+		&\lesssim D\,\Big\|\Big(\sum_{n_j\in \ZZ}\big\|\sum_{n_{j+1},\ldots,n_d\in\ZZ}\lambda_\n g_{\n}\big\|_W^2\Big)^{1/2}\Big\|_{L^p(\ZR^d)}\\
+		&= D\,\Big\|\Big(\sum_{n_j\in \ZZ}\sum_{n_{1},\ldots,n_{j-1}\in\ZZ}\big\|\sum_{n_{j+1},\ldots,n_d\in\ZZ}\lambda_\n  g_{\n}\big\|_X^2\Big)^{1/2}\Big\|_{L^p(\ZR^d)}\\
+		&= D\,\big\|S_j\big\|_{L^p(\ZR^d)},
+	\end{align*}
+	which is the claim. Iterating \e{t1}, started from $S_0$, we obtain 
+	\begin{align}
+		\left\|\sum_{\n\in \ZZ^d}\lambda_\n g_{\n}\right\|_{L^p(\ZR^d,X)}&= \|S_0\|_{L^p(\ZR^d)}\\
+		&\lesssim D^d\|S_d\|_{L^p(\ZR^d)}\\
+		&\le D^d\left\|\left(\sum_{\n\in \ZZ^d}|g_{\n}|^2\right)^{1/2}\right\|_{L^p(\ZR^d)}\\
+		&\lesssim D^d\left\|\sum_{\n\in \ZZ^d}g_{\n}\right\|_{L^p(\ZR^d)}
+	\end{align}
+	where the middle inequality uses $S_d=\big(\sum_\n\|\lambda_\n\|_X^2|g_\n|^2\big)^{1/2}\le\big(\sum_\n |g_\n|^2\big)^{1/2}$, which is where the hypothesis $\|\lambda_\n\|_X\le1$ enters, and the last one is the product Littlewood--Paley inequality for scalar-valued martingales.
+\end{proof}
+\begin{proof}[Proof of \trm{T8}]
+Put $q=\max\{2,\log N\}$ and $X=\ell^q_N$, which is $\sqrt{q-1}$--smooth by
+	\cite{BCL}. Put
+	\begin{align}
+		&\bar \lambda_\n=(\lambda_1(\n),\ldots, \lambda_N(\n))\in X, \\
+		&G=\sum_{\n} \bar \lambda_\n g_\n=\left(\sum_\n\lambda_1(\n)g_\n,\ldots,\sum_\n\lambda_N(\n)g_\n\right).
+	\end{align}
+	The latter can be considered as functions from $\ZR^d$ into $X$. As $|\lambda_k(\n)|\le1$ and $q\ge\log N$, $\left\|\bar \lambda_\n\right\|_X\le N^{1/q}\le e$.	Thus applying the pointwise bound 
+	\begin{equation}
+		\max_{1\le k\le N}\left|\sum_{\n\in \ZZ^d}\lambda_k(\n)g_\n\right|\le \|G\|_X
+	\end{equation}
+	as well as \trm{T5} for the vectors $e^{-1}\bar \lambda_\n$, we obtain
+	\begin{equation}
+		\left\|\max_{1\le k\le N}\left|\sum_{\n\in \ZZ^d}\lambda_k(\n)g_\n\right|\right\|_{L^p(\ZR^d)}\le 	\|G\|_{L^p(\ZR^d,X)}\lesssim(q-1)^{d/2} \left\| \sum_{\n\in \ZZ^d}g_\n\right\|_{L^p(\ZR^d)}
+	\end{equation}
+	Since $q-1\le1+\log N$ we complete the proof of the upper bound.
+\end{proof}
+\begin{proof}[Proof of \trm{T4}] The upper bound follows from \trm{T8} and its proof, applied to $g_\n=\Delta H_\n f$ with $f\in L^p(\ZR^d)$.  For $d\ge2$ these functions are in general not of the product form \e{t2}, but the proofs of \trm{T5} and \trm{T8} use that form only to know that, for each $j$ and for fixed values of the other variables and indices, $\{g_\n\}_{n_j\in\ZZ}$ is a martingale difference sequence in $x_j$ for a filtration that does not depend on these values; for $\Delta H_\n f$ this is the dyadic filtration. The lower bound in one dimension is, for $p=2$, a well-known consequence of the inequality of Nikishin and Ul{\cprime}yanov \cite{NiUl}; see also \cite{KaSa}*{\S3.5, Lemma 1}.  The case of a general $p$ follows from the case $p=2$ by interpolation against the upper bound already proved, as we check below.  The high dimensional case is then a direct tensorization of the one-dimensional extremal configuration.
+	We may assume that $N\ge2^d$: for $2\le N<2^d$ one has $(1+\log N)^{d/2}\sim_d1$, while testing $\ZH^*_\Lambda$ on a single Haar function shows that the left side of \e{t3} is $\ge1$.  Put $N_1=\lfloor N^{1/d}\rfloor$, so that $N_1\ge2$ and $N_1^d\le N$; moreover $N_1>N^{1/d}-1\ge N^{1/d}/2$, whence $\log N_1>\frac1d\log N-\log2$ and therefore $\log N_1\gtrsim_d 1+\log N$.  Let the function $F$ on $\ZR$, and arrays
+	$\eta_1,\ldots,\eta_{N_1}$ with values in $\{0,1\}$ form the one-dimensional extremal example, that is
+	\begin{equation}\label{onefactor}
+		\left\|\max_{1\le i\le N_1}\left|\sum_{n\in\ZZ}\eta_i(n)\Delta H_nF\right|\right\|_{L^p(\ZR)}\ge c_p\,\sqrt{\log N_1}\,\|F\|_{L^p(\ZR)} .
+	\end{equation}
+	That \e{onefactor} holds for every $1<p<\infty$, and not only for $p=2$, is a consequence of
+	the upper bound \e{t4}.  Indeed, write
+	\begin{equation*}
+		Uf=\max_{1\le i\le N_1}\Big|\sum_{n\in\ZZ}\eta_i(n)\Delta H_nf\Big| ,
+	\end{equation*}
+	a sublinear operator to which \e{t4} with $d=1$ applies, so that
+	$\|U\|_{L^r\to L^r}\lesssim_r\sqrt{1+\log N_1}$ for every $1<r<\infty$.  Given $p\neq2$, pick
+	$r$ on the other side of $2$ from $p$ and interpolate between $L^p$ and $L^r$ at the exponent
+	$2$; the Marcinkiewicz theorem (\cite{Zyg}*{Ch.~XII}) gives
+	\begin{equation*}
+		\big\|U\big\|_{L^2\to L^2}\lesssim \big\|U\big\|_{L^p\to L^p}^{1-\theta}\,\big\|U\big\|_{L^r\to L^r}^{\theta},
+		\qquad \tfrac12=\tfrac{1-\theta}{p}+\tfrac{\theta}{r},
+	\end{equation*}
+	and the case $p=2$ of \e{onefactor} together with
+	$\|U\|_{L^r\to L^r}\lesssim\sqrt{1+\log N_1}$ forces
+	$\|U\|_{L^p\to L^p}\gtrsim\sqrt{\log N_1}$, which is \e{onefactor}.  Compare
+	\cite{KaKa}*{Cor.~1.2}, where the same interpolation is used for wavelet type systems.  
+	Let
+	\begin{align*}
+		&f(\x)=F(x_1)\cdots F(x_d),\qquad
+		\lambda_{\mathbf i}(\n)=\eta_{i_1}(n_1)\cdots\eta_{i_d}(n_d),\\
+		&\mathbf i=(i_1,\ldots,i_d)\in\{1,\ldots,N_1\}^d,\qquad A_iF:=\sum_{n\in\ZZ}\eta_i(n)\Delta H_nF .
+	\end{align*}
+	Then $|\lambda_{\mathbf i}(\n)|\le1$ and the array $\Lambda=\{\lambda_{\mathbf i}\}$ has
+	$N_1^d\le N$ members, so $\Lambda\in\ZL_N^d$.  Since $\Delta H_\n$ is the tensor product of the
+	one-dimensional block projections and $\lambda_{\mathbf i}$ is a product, so is the transform:
+	\begin{equation*}
+		\sum_{\n\in\ZZ^d}\lambda_{\mathbf i}(\n)\,\Delta H_\n f=(A_{i_1}F)(x_1)\cdots(A_{i_d}F)(x_d).
+	\end{equation*}
+	The $d$ maxima are now taken over disjoint groups of variables, and the factors are non-negative
+	after taking moduli, so the maximum factorizes:
+	\begin{equation}\label{factorized}
+		\ZH^*_\Lambda f(\x)=\prod_{j=1}^{d}\,\max_{1\le i\le N_1}\big|A_iF(x_j)\big| .
+	\end{equation}
+	A function of the product form \e{factorized} has $L^p(\ZR^d)$ norm equal to the product of the
+	$L^p(\ZR)$ norms of its factors, whence by \e{onefactor}
+	\begin{align}
+		\big\|\ZH^*_\Lambda f\big\|_{L^p(\ZR^d)}&\gtrsim(\log N_1)^{d/2}\,\|F\|_{L^p(\ZR)}^d\\
+		&=(\log N_1)^{d/2}\,\|f\|_{L^p(\ZR^d)}\\
+		&\gtrsim (1+\log N)^{d/2}\,\|f\|_{L^p(\ZR^d)} .
+	\end{align}
+	This completes the proof.  
+\end{proof}
+
+
+\begin{remark}\label{dsharp}
+	For $d\ge3$, \e{t3} shows that the Menshov--Rademacher bound $\log N$, valid for maximal
+	\emph{partial sums} of an orthogonal series, has no analogue for maximal transforms with
+	arbitrary bounded coefficient arrays: already for $d=3$ the common value in \e{t3} exceeds
+	$\log N$.  The nesting of partial sums, on which the Menshov--Rademacher bisection rests, is
+	destroyed by passing to arbitrary arrays.
+\end{remark}
+
+
+\section{Weyl multipliers and almost everywhere convergence}\label{S7}
+Let $\Phi=\{\phi_n\}_{n\ge1}\subset L^2(0,1)$ be an orthonormal system.  A sequence $w(n)\nearrow\infty$
+of positive numbers is an \emph{a.e.\ convergence Weyl multiplier} for $\Phi$ if every series
+\begin{equation}\label{t6}
+	\sum_{n\ge1}a_n\phi_n
+\end{equation}
+whose coefficients satisfy
+\begin{equation}\label{t7}
+	\sum_{n\ge1}|a_n|^2w(n)<\infty
+\end{equation}
+converges almost everywhere; see \cite{KaSa} or \cite{KaSt}.  The Menshov--Rademacher theorem (\cite{Men}, \cite{Rad})
+states that $w(n)=\log^2n$ is a Weyl multiplier for every orthonormal system, and Menshov showed in the
+same paper that no $w(n)=o(\log^2n)$ has this property.  Here and below the weights $\log n$ and $\log^2n$ are to be read as $\log(n+1)$ and $\log^2(n+1)$, which are positive for every $n\ge1$.
+
+The following two definitions are classical.  A sequence $w(n)$ is an \emph{RC-multiplier} for $\Phi$ if it is a Weyl multiplier for every system
+$\{\phi_{n_k}\}$ obtained from $\Phi$ by passing to a subsequence in an arbitrary order; and $w(n)$ is a
+\emph{UC-multiplier} for $\Phi$ if, under condition \e{t7}, the series \e{t6} converges
+a.e.\ after every rearrangement of its terms.  By Orlicz \cite{Orl} and Tandori \cite{Tan}, a
+non-decreasing $\lambda(n)$ makes $\lambda(n)\log^2n$ a UC-multiplier for every orthonormal system if and
+only if $\sum_{n\ge2} (n\lambda(n)\log n)^{-1}<\infty$.
+
+For the classical systems the relevant scale is $\log n$ rather than $\log^2 n$.  The systematic study of a.e.\ convergence of
+general orthogonal series goes back to Kolmogorov and Menshov \cite{Kol}.  That $w\equiv1$ fails to be an
+RC-multiplier for the trigonometric system was observed by Kolmogorov, who did not publish a proof
+(see \cite{Uly8}), and was proved by Zahorski \cite{Zag}; Ul{\cprime}yanov \cite{Uly6, Uly7} established the same for the Haar and Walsh systems, and
+Olevskii \cite{Ole} showed that the phenomenon is common to all complete orthonormal systems.
+Ul{\cprime}yanov \cite{Uly1, Uly4, Uly3} then determined the exact growth for the Haar system.
+\begin{OldTheorem}[Ul{\cprime}yanov, \cite{Uly3}]\label{OT1}$\,$
+	
+	1) The sequence $\log n$ is an RC-multiplier for the Haar system,
+	
+	2) a non-decreasing sequence $w(n)$ is
+	a UC-multiplier for the Haar system if and only if
+	\begin{equation}\label{a4}
+		\sum_{n=1}^\infty\frac{1}{nw(n)}<\infty.
+	\end{equation}
+\end{OldTheorem}
+\begin{remark}
+	Subsequently, Poleshchuk \cite{Pol} proved that if an orthonormal system satisfies the first assertion of \trm{OT1}, then every non-decreasing sequence $w(n)$ satisfying \e{a4} is a UC-multiplier for it.
+\end{remark}
+
+Analogues of the second assertion of \trm{OT1} for the Franklin, Ciesielski and Str\"omberg wavelet type systems are due to Gevorkyan
+\cite{Gev, Gev1, Gev2}. For general wavelet-type systems, both assertions of \trm{OT1} were established in \cite{KaKa} by the first two authors and in \cite{KaMe} by the second author in collaboration with Melkumyan. Moreover,  \cite{KaKa} proves the full analog of \trm{OT1} for orthonormal systems of non-overlapping polynomials with respect to arbitrary wavelet type systems.
+For the trigonometric and Walsh systems the problem, raised by Ul{\cprime}yanov \cite{Uly5} in 1964 and repeated
+in \cite{Uly4, Uly8, Uly9}, is still open: no RC-multiplier $w(n)=o(\log^2n)$ is known for either system.
+On the side of lower bounds, Bochkarev \cite{Boch2, Boch} and Nakata \cite{NaK3} proved independently
+that a non-decreasing $w(n)$ failing \e{a4} is not a UC-multiplier for the Walsh system; the corresponding
+statement for the trigonometric system was obtained by the second author \cite{Kar2, Kar3}.  See also \cite{Mor, Tan2, Tan3, NaK1, NaK2, NaK5, Seroj}.
+
+Following \cite{Kar1} one isolates a third variant of multipliers.  Given $\Phi$, an orthonormal system of
+\emph{non-overlapping polynomials} with respect to $\Phi$ is a system
+\begin{equation}
+	p_m(x)=\sum_{j\in G_m}a_j\phi_j(x),\qquad m=1,2,\ldots,
+\end{equation}
+where the $G_m$ are pairwise disjoint finite sets of indices; and $w(n)$ is a \emph{PC-multiplier} for
+$\Phi$ if it is a Weyl multiplier for every such system.  Taking each $G_m$ to be a singleton shows that
+a PC-multiplier is an RC-multiplier.  By \cite{Kar1} $\log n$ is a PC-multiplier for every system of
+martingale differences with one function for each $\sigma$-algebra, and it is optimal for the Haar system; by \cite{KaKa} the same is
+true for arbitrary wavelet type systems.
+
+The following assertion in one dimension was proved in \cite{KLN}.  It is obtained by combining
+\trm{T3} with the one-dimensional case of \trm{T8}, which goes back to \cite{Kar1, KKN}.
+
+We first fix the class of index sets to which it applies.  Let
+$\mathbf r(m)=(r_1(m),\ldots,r_d(m))\in \ZN_0^d$, $m\ge1$, be non-decreasing in $m$ in each coordinate,
+with $r_i(m)\to\infty$ for every $i$, and set
+\begin{equation}\label{rect}
+	R_m=\{\n\in \ZN_0^d:\ n_i\le r_i(m),\ 1\le i\le d\},\qquad U_m=R_m\setminus R_{m-1}\quad (R_0=\emptyset).
+\end{equation}
+Thus $\{U_m\}_{m\ge1}$ is the partition of $\ZN_0^d$ into the successive shells of an increasing
+sequence of coordinate rectangles; the choice $r_i(m)=m-1$, that is $U_m=\{\n:\, \|\n\|_\infty=m-1\}$, is
+admissible, and so is any scheme that refines the coordinates one at a time.  The point of \e{rect} is
+that, by the definitions of \sect{S5} and the telescoping identity $\sum_{0\le n\le r}\Delta H_n=H_r$ in each variable,
+\begin{equation*}
+	\sum_{j\le m}\ \sum_{\n\in U_j}\Delta H_\n=\sum_{\n\in R_m}\Delta H_\n
+	=H_{r_1(m)}\otimes\cdots\otimes H_{r_d(m)}=:\ZE_m
+\end{equation*}
+is the conditional expectation onto the $\sigma$-algebra generated by the dyadic rectangles
+$I_{r_1(m)}\times\cdots\times I_{r_d(m)}$, and that these $\sigma$-algebras increase with $m$ and so form a
+filtration.  For $d\ge2$ it is the rectangular form of $R_m$ that is responsible for this: an arbitrary
+increasing sequence of down-sets in $\ZN_0^d$ will not do, since the range of $\sum_{\n\in R}\Delta H_\n$
+has to be an algebra.  For instance, with $d=2$ the down-set $R=\{(0,0),(1,0),(0,1)\}$ fails: its range is spanned by $1$, $h\otimes1$ and $1\otimes h$, and does not contain their product $h\otimes h$.
+
+Consequently, if for each $\n\in \ZN_0^d$ we fix an orthonormal basis of the range of $\Delta H_\n$ and
+list these bases in the order of the shells $U_1,U_2,\ldots$, we obtain a complete orthonormal system
+\begin{equation}\label{ONMDS}
+	\ZD=\{\varphi_1,\varphi_2,\ldots\}\subset L^2(\ZT^d)
+\end{equation}
+which is a system of martingale differences with respect to $\{\ZE_m\}$: a $\varphi$ belonging to the
+range of some $\Delta H_\n$ with $\n\in U_m$ satisfies $\ZE_m\varphi=\varphi$ and $\ZE_{m-1}\varphi=0$.
+
+\begin{corollary}\label{C1}
+	Let $\{U_m\}$ be as in \e{rect}, and let $G_1,G_2,\ldots\subset \ZZ^d$ be pairwise disjoint finite
+	sets of frequencies such that each $G_m$ is a union of some of the sets
+	$\bigcup_{\n\in U_j}\Delta_\n$, $j=1,2,\ldots$.  If
+	\begin{equation}\label{r33}
+		P_m(\x)=\sum_{\j\in G_m}c_\j\, e^{2\pi i\,\j\cdot\x},\qquad \x\in \ZT^d, \quad m=1,2,\ldots,
+	\end{equation}
+	is an orthonormal system of $d$-dimensional trigonometric polynomials, then $w(n)=\log n$ is a
+	PC-multiplier --- and in particular a Weyl multiplier and an RC-multiplier --- for the system
+	$\{P_m\}$.
+\end{corollary}
+\begin{proof}
+	By the standard argument of \cite{Kar1, KaKa} it suffices to prove the maximal inequality
+	\begin{equation}\label{t8}
+		\left\|\max_{1\le m\le n}\left|\sum_{k=1}^ma_k P_k\right|\right\|_2\lesssim \sqrt{\log n}\left(\sum_{k=1}^n|a_k|^2\right)^{1/2},\qquad n\ge2 .
+	\end{equation}
+	
+	\emph{Reduction to the Haar side.}  For $k\ge1$ set $B_k=\{\n\in \ZN_0^d:\, \Delta_\n\subset G_k\}$, so
+	that $G_k=\bigsqcup_{\n\in B_k}\Delta_\n$ and the $B_k$ are pairwise disjoint.  Fix $n\ge2$ and
+	$a_1,\ldots,a_n$, and put $f=\sum_{k\le n}a_kP_k$, so that $\|f\|_2=(\sum_{k\le n}|a_k|^2)^{1/2}$ by the
+	orthonormality of $\{P_k\}$.  Define the array $\Lambda=\{\lambda_m(\n)\}$ by
+	\begin{equation*}
+		\lambda_m(\n)=\ZI\big[\n\in B_1\cup\cdots\cup B_m\big]\quad(1\le m\le n),\qquad \lambda_m\equiv0\quad(m>n),
+	\end{equation*}
+	so that $|\lambda_m(\n)|\le1$.  Clearly we have
+	\begin{equation}
+		\sum_{\n\in \ZN_0^d}\lambda_m(\n)\,\zT_\n f=\sum_{k\le m}a_kP_k,\qquad 1\le m\le n .
+	\end{equation}
+	The left hand side of \e{t8} is therefore $\|\zT^*_\Lambda f\|_2\le\|\zT^*_\Lambda\|_{L^2\to L^2}\|f\|_2$,
+	and by \trm{T3},
+	\begin{equation*}
+		\big\|\zT^*_\Lambda\big\|_{L^2\to L^2}\lesssim \big\|\ZH^*_\Lambda\big\|_{L^2\to L^2} .
+	\end{equation*}
+	Thus \e{t8} follows once we show that $\|\ZH^*_\Lambda\|_{L^2\to L^2}\lesssim\sqrt{\log n}$. 
+	
+	\emph{The Haar side.}  Let $g\in L^2(\ZT^d)$ and put $\psi_l=\sum_{\n\in U_l}\Delta H_\n g$ for $l\ge1$, so that
+	$\psi_1=\ZE_1g$ and $\psi_l=\ZE_lg-\ZE_{l-1}g$ for $l\ge2$.  By the hypothesis on $G_k$ each $B_k$ is a finite union of
+	shells $U_l$.  Hence for $1\le m\le n$ the function $\lambda_m$ is constant on each non-empty shell $U_l$; let $\mu_m(l)\in\{0,1\}$
+	be its value there, and put $\mu_m(l)=0$ if $U_l=\emptyset$.  Only finitely many of the numbers $\mu_m(l)$ are non-zero, and
+	\begin{equation}
+		\sum_{\n\in\ZN_0^d}\lambda_m(\n)\,\Delta H_\n g=\sum_{l\ge1}\mu_m(l)\,\psi_l ,\qquad 1\le m\le n .
+	\end{equation}
+	The functions $\psi_l$, $l\ge2$, are the differences of the martingale $\{\ZE_lg\}_{l\ge1}$ on the probability space
+	$\ZT^d$.  We apply the one-parameter case of \trm{T8} to them, that is with $1$ in place of $d$, and with $p=2$ and $N=n$.  That theorem is stated for functions on the real line,
+	but for one parameter and $p=2$ the only facts about martingales in the proofs of \trm{T5} and \trm{T8} are \e{bdg} and the orthogonality of the differences, which replaces the Littlewood--Paley inequality,
+	and both hold on every probability space.  The term with $l=1$, which contains the mean of $g$, is at most $|\psi_1|$ in absolute
+	value, and $\|\psi_1\|_2\le\|g\|_2$.  As the $\psi_l$ are mutually orthogonal and $\sum_{l\ge1}\|\psi_l\|_2^2\le\|g\|_2^2$,
+	we obtain
+	\begin{equation}
+		\begin{aligned}\big\|\ZH^*_\Lambda g\big\|_2&\le\|\psi_1\|_2+\Big\|\max_{1\le m\le n}\Big|\sum_{l\ge2}\mu_m(l)\,\psi_l\Big|\Big\|_2\\
+		&\lesssim\|g\|_2+(1+\log n)^{1/2}\Big(\sum_{l\ge2}\|\psi_l\|_2^2\Big)^{1/2}\lesssim\sqrt{\log n}\,\|g\|_2 ,\end{aligned}
+	\end{equation}
+	which is the required bound.  This proves \e{t8}.
+	
+	\emph{From \e{t8} to the PC-multiplier property.}  The hypotheses of the corollary are stable under
+	passing to non-overlapping polynomials.  Indeed, if $\Gamma_1,\Gamma_2,\ldots$ are pairwise disjoint
+	finite sets of indices and $p_i=\sum_{m\in\Gamma_i}\alpha_mP_m$ with $\sum_{m\in\Gamma_i}|\alpha_m|^2=1$,
+	then each $p_i$ is again of the form \e{r33}, with $G_m$ replaced by the pairwise disjoint sets
+	$\bigcup_{m\in\Gamma_i}G_m$, and these are again unions of the sets $\bigcup_{\n\in U_j}\Delta_\n$.
+	Hence \e{t8} holds for $\{p_i\}$ as well, so that $\log n$ is a Weyl multiplier for every system of
+	non-overlapping polynomials with respect to $\{P_m\}$, that is, a PC-multiplier for $\{P_m\}$.  As
+	observed above, a PC-multiplier is an RC-multiplier, and taking each $\Gamma_i$ to be a singleton shows
+	that it is a Weyl multiplier for $\{P_m\}$ itself.
+\end{proof}
+Combining \cor{C1} with the remark following \trm{OT1} gives the unconditional convergence counterpart.
+\begin{corollary}\label{C2}
+	If a non-decreasing sequence $w(n)$ satisfies \e{a4}, then $w(n)$ is a
+	UC-multiplier for every system \e{r33} satisfying the hypothesis of \cor{C1}.
+\end{corollary}
+
+
+\section*{AI Usage Statement} 
+Arguments in Sections 5 and 6 were generated with the assistance of AI tools. The authors reviewed and edited the content as needed and take full responsibility for the results presented. 
+In addition, Claude AI agents, in parallel, edited the entire document for grammar, spelling, and clarity. 
+Agents also \href{https://github.com/lacey-gatech/Kamont-Karagulyan-Lacey-Fourier-Haar}{formalized} the paper. During this work they found errors in statements and proofs in Sections 1--3 and 5--7, and corrected them in the text; 
+in particular, they rewrote the part of the proof of \cor{C1} that concerns the Haar system. 
+
+\bibliographystyle{plain}
+
+\begin{bibdiv}
+	\begin{biblist}
+		\bib{ASV}{article}{
+			author={Alfonseca, Angeles},
+			author={Soria, Fernando},
+			author={Vargas, Ana},
+			title={An almost-orthogonality principle in $L^2$ for directional maximal
+				functions},
+			conference={
+				title={Harmonic analysis at Mount Holyoke},
+				address={South Hadley, MA},
+				date={2001},
+			},
+			book={
+				series={Contemp. Math.},
+				volume={320},
+				publisher={Amer. Math. Soc., Providence, RI},
+			},
+			date={2003},
+			pages={1--7},
+			review={\MR{1979927}},
+			doi={10.1090/conm/320/05594},
+		}
+		\bib{Bat}{article}{
+			author={Bateman, Michael},
+			title={Kakeya sets and directional maximal operators in the plane},
+			journal={Duke Math. J.},
+			volume={147},
+			date={2009},
+			number={1},
+			pages={55--77},
+			issn={0012-7094},
+			review={\MR{2494456}},
+			doi={10.1215/00127094-2009-006},
+		}
+		
+		\bib{Boch}{article}{
+			author={Bo\v{c}karev, S. V.},
+			title={Rearrangements of Fourier-Walsh series},
+			language={Russian},
+			journal={Izv. Akad. Nauk SSSR Ser. Mat.},
+			volume={43},
+			date={1979},
+			number={5},
+			pages={1025--1041, 1197},
+			issn={0373-2436},
+			review={\MR{552550}},
+		}
+		\bib{Boch2}{article}{
+			author={Bo\v{c}karev, S. V.},
+			title={A majorant of the partial sums for a rearranged Walsh system},
+			language={Russian},
+			journal={Dokl. Akad. Nauk SSSR},
+			volume={239},
+			date={1978},
+			number={3},
+			pages={509--510},
+			issn={0002-3264},
+			review={\MR{0487239}},
+		}
+		\bib{BCL}{article}{
+			author={Ball, Keith},
+			author={Carlen, Eric A.},
+			author={Lieb, Elliott H.},
+			title={Sharp uniform convexity and smoothness inequalities for trace
+				norms},
+			journal={Invent. Math.},
+			volume={115},
+			date={1994},
+			number={3},
+			pages={463--482},
+		}
+		\bib{CWW}{article}{
+			author={Chang, S.-Y. A.},
+			author={Wilson, J. M.},
+			author={Wolff, T. H.},
+			title={Some weighted norm inequalities concerning the Schr\"{o}dinger
+				operators},
+			journal={Comment. Math. Helv.},
+			volume={60},
+			date={1985},
+			number={2},
+			pages={217--246},
+			issn={0010-2571},
+			review={\MR{800004}},
+			doi={10.1007/BF02567411},
+		}
+		\bib{Dem}{article}{
+			author={Demeter, Ciprian},
+			author={Di Plinio, Francesco},
+			title={Logarithmic $L^p$ bounds for maximal directional singular
+				integrals in the plane},
+			journal={J. Geom. Anal.},
+			volume={24},
+			date={2014},
+			number={1},
+			pages={375--416},
+			issn={1050-6926},
+			review={\MR{3145928}},
+			doi={10.1007/s12220-012-9340-2},
+		}
+		\bib{PlPa}{article}{
+			author={Di Plinio, Francesco},
+			author={Parissis, Ioannis},
+			title={A sharp estimate for the Hilbert transform along finite order
+				lacunary sets of directions},
+			journal={Israel J. Math.},
+			volume={227},
+			date={2018},
+			number={1},
+			pages={189--214},
+			issn={0021-2172},
+			review={\MR{3846321}},
+			doi={10.1007/s11856-018-1724-y},
+		}
+		\bib{Seroj}{article}{
+			author={Galstyan, S. Sh.},
+			title={Convergence and unconditional convergence of Fourier series},
+			language={Russian},
+			journal={Dokl. Akad. Nauk},
+			volume={323},
+			date={1992},
+			number={2},
+			pages={216--218},
+			issn={0869-5652},
+			translation={
+				journal={Russian Acad. Sci. Dokl. Math.},
+				volume={45},
+				date={1992},
+				number={2},
+				pages={286--289 (1993)},
+				issn={1064-5624},
+			},
+			review={\MR{1191534}},
+		}
+			\bib{Dem1}{article}{
+			author={Demeter, Ciprian},
+			title={Singular integrals along $N$ directions in $\mathbb{R}^2$},
+			journal={Proc. Amer. Math. Soc.},
+			volume={138},
+			date={2010},
+			number={12},
+			pages={4433--4442},
+			doi={10.1090/S0002-9939-2010-10442-2},
+		}
+		\bib{Gev}{article}{
+			author={Gevorkyan, G. G.},
+			title={On Weyl factors for the unconditional convergence of series in the
+				Franklin system},
+			language={Russian},
+			journal={Mat. Zametki},
+			volume={41},
+			date={1987},
+			number={6},
+			pages={789--797, 889},
+			issn={0025-567X},
+			review={\MR{904246}},
+		}
+		\bib{Gev1}{article}{
+			author={Gevorkyan, G. G.},
+			title={On Weyl factors for the unconditional convergence of series in the
+				Ciesielski system},
+			language={Russian},
+			journal={Mat. Zametki},
+			volume={116},
+			date={2024},
+			number={5},
+			pages={707--713},
+		}
+			\bib{Gev2}{article}{
+			author={Gevorkyan, G. G.},
+			title={Weyl UC-multipliers for Str\"{o}mberg wavelets},
+			journal={Sib. Math. J.},
+			volume={66},
+			date={2025},
+			number={2},
+			pages={273--278},
+			issn={0037-4466},
+			review={\MR{4918456}},
+		}
+			\bib{Graf}{book}{
+			author={Grafakos, Loukas},
+			title={Classical Fourier analysis},
+			series={Graduate Texts in Mathematics},
+			volume={249},
+			edition={3},
+			publisher={Springer, New York},
+			date={2014},
+			pages={xviii+638},
+			isbn={978-1-4939-1193-6},
+			review={\MR{3243734}},
+			doi={10.1007/978-1-4939-1194-3},
+		}
+		
+		\bib{GHS}{article}{
+			author={Grafakos, Loukas},
+			author={Honz\'{i}k, Petr},
+			author={Seeger, Andreas},
+			title={On maximal functions for Mikhlin-H\"{o}rmander multipliers},
+			journal={Adv. Math.},
+			volume={204},
+			date={2006},
+			number={2},
+			pages={363--378},
+			issn={0001-8708},
+			review={\MR{2249617}},
+			doi={10.1016/j.aim.2005.05.010},
+		}
+		\bib{KaSt}{book}{
+			author={Ka\v{c}ma\v{z}, S.},
+			author={\v{S}te{\i}ngauz, G.},
+			title={Teoriya ortogonalnykh ryadov},
+			language={Russian},
+			publisher={Gosudarstv. Izdat. Fiz.-Mat. Lit., Moscow},
+			date={1958},
+			pages={507 pp. (1 insert)},
+			review={\MR{0094635}},
+		}
+		\bib{KaKa}{article}{
+			author={Kamont, Anna},
+			author={Karagulyan, Grigori A.},
+			title={On wavelet polynomials and Weyl multipliers},
+			journal={J. Anal. Math.},
+			volume={150},
+			date={2023},
+			number={2},
+			pages={529--545},
+			issn={0021-7670},
+			review={\MR{4645048}},
+			doi={10.1007/s11854-023-0281-4},
+		}
+		\bib{Kar4}{article}{
+			author={Karagulyan, G. A.},
+			title={On unboundedness of maximal operators for directional Hilbert
+				transforms},
+			journal={Proc. Amer. Math. Soc.},
+			volume={135},
+			date={2007},
+			number={10},
+			pages={3133--3141},
+			issn={0002-9939},
+			review={\MR{2322743}},
+			doi={10.1090/S0002-9939-07-08731-X},
+		}
+		\bib{Kar1}{article}{
+			author={Karagulyan, G. A.},
+			title={On systems of non-overlapping Haar polynomials},
+			journal={Ark. Mat.},
+			volume={58},
+			number={1},
+			date={2020},
+			pages={121--131},
+			doi={10.4310/arkiv.2020.v58.n1.a8},
+		}
+		\bib{Kar2}{article}{
+			author={Karagulyan, G. A.},
+			title={On Weyl multipliers of the rearranged trigonometric system},
+			journal={Sb. Math.},
+			volume={211},
+			number={12},
+			date={2020},
+			pages={1704--1736},
+			doi={10.1070/SM9422},
+		}
+		\bib{Kar3}{article}{
+			author={Karagulyan, G. A.},
+			title={A sharp estimate for the majorant norm of a rearranged trigonometric system},
+			journal={Russian Math. Surveys},
+			volume={75},
+			number={3},
+			date={2020},
+			pages={569--571},
+			doi={10.1070/RM9946}
+		}
+			\bib{Kar6}{article}{
+			author={Karagulyan, G. A.},
+			title={Equivalence of martingales and some related problems},
+			language={Russian, with English and Russian summaries},
+			journal={Izv. Nats. Akad. Nauk Armenii Mat.},
+			volume={48},
+			date={2013},
+			number={2},
+			pages={15--38},
+			issn={0002-3043},
+			translation={
+				journal={J. Contemp. Math. Anal.},
+				volume={48},
+				date={2013},
+				number={2},
+				pages={51--65},
+				issn={1068-3623},
+			},
+			review={\MR{3112686}},
+			doi={10.3103/S1068362313020015},
+		}
+		\bib{KaLa1}{article}{
+			author={Karagulyan, G. A.},
+			author={Lacey, M. T.},
+			title={An estimate for maximal operators associated with generalized
+				lacunary sets},
+			language={Russian, with English and Russian summaries},
+			journal={Izv. Nats. Akad. Nauk Armenii Mat.},
+			volume={39},
+			date={2004},
+			number={1},
+			pages={73--82},
+			issn={0002-3043},
+			translation={
+				journal={J. Contemp. Math. Anal.},
+				volume={39},
+				date={2004},
+				number={1},
+				pages={50--59 (2005)},
+				issn={1068-3623},
+			},
+			review={\MR{2168200}},
+		}
+		\bib{KaLa}{article}{
+			author={Karagulyan, G. A.},
+			author={Lacey, M. T.},
+			title={On logarithmic bounds of maximal sparse operators},
+			journal={Math. Z.},
+			volume={294},
+			date={2020},
+			number={3-4},
+			pages={1271--1281},
+			issn={0025-5874},
+			review={\MR{4074040}},
+			doi={10.1007/s00209-019-02314-9},
+		}
+		\bib{KLN}{article}{
+			author={Karagulyan, G. A.},
+			author={Lacey, M. T.},
+			author={Navoyan, Kh. V.},
+			title={On maximal Calder\'{o}n-Zygmund operators and Weyl multipliers},
+			language={Russian, with Russian summary},
+			journal={Mat. Sb.},
+			volume={216},
+			date={2025},
+			number={10},
+			pages={42--61},
+			issn={0368-8666},
+			review={\MR{5007940}},
+			doi={10.4213/sm10277},
+		}
+			\bib{KKN}{article}{
+			author={Karagulyan, G. A.},
+			author={Khachatryan, L. A.},
+			author={Navoyan, Kh. V.},
+			title={An Equivalence Principle for Martingales},
+			
+			journal={Math. Nachrichten},
+			volume={299},
+			date={2026},
+			number={12},
+			pages={1-12},
+			issn={1522-2616},
+			doi={10.1002/mana.70264},
+		}
+			\bib{KaMe}{article}{
+			author={Karagulyan, G. A.},
+			author={Melkumyan, M. T.},
+			title={Quantitative estimates for the absolute convergence of wavelet-type series},
+			journal={https://arxiv.org/abs/2604.25442},
+		}
+		\bib{KaSa}{book}{
+			author={Kashin, B. S.},
+			author={Saakyan, A. A.},
+			title={Orthogonal series},
+			series={Translations of Mathematical Monographs},
+			volume={75},
+			note={Translated from the Russian by Ralph P. Boas;
+				Translation edited by Ben Silver},
+			publisher={American Mathematical Society, Providence, RI},
+			date={1989},
+			pages={xii+451},
+			isbn={0-8218-4527-6},
+			review={\MR{1007141}},
+		}
+		\bib{Katz}{article}{
+			author={Katz, Nets Hawk},
+			title={Maximal operators over arbitrary sets of directions},
+			journal={Duke Math. J.},
+			volume={97},
+			date={1999},
+			number={1},
+			pages={67--79},
+			issn={0012-7094},
+			review={\MR{1681088}},
+			doi={10.1215/S0012-7094-99-09702-8},
+		}
+		\bib{Kol}{article}{
+			author={Kolmogoroff, A.},
+			author={Menchoff, D.},
+			title={Sur la convergence des s\'{e}ries de fonctions orthogonales},
+			language={French},
+			journal={Math. Z.},
+			volume={26},
+			date={1927},
+			number={1},
+			pages={432--441},
+			issn={0025-5874},
+			review={\MR{1544864}},
+			doi={10.1007/BF01475463},
+		}
+		\bib{Men}{article}{
+			author={Menshov, D. E.},
+			title={Sur les series de fonctions orthogonales I},
+			language={Russian},
+			journal={Fund. Math.},
+			volume={4},
+			date={1923},
+			pages={82--105},
+			
+		}
+		
+		\bib{Mor}{article}{
+			author={M\'{o}ricz, Ferenc},
+			title={On the convergence of Fourier series in every arrangement of the
+				terms},
+			journal={Acta Sci. Math. (Szeged)},
+			volume={31},
+			date={1970},
+			pages={33--41},
+			issn={0001-6969},
+			review={\MR{271617}},
+		}
+		
+		\bib{NaK1}{article}{
+			author={Nakata, Sabur\^{o}},
+			title={On the divergence of rearranged Fourier series of square
+				integrable functions},
+			journal={Acta Sci. Math. (Szeged)},
+			volume={32},
+			date={1971},
+			pages={59--70},
+			issn={0001-6969},
+			review={\MR{0435711}},
+		}
+		\bib{NaK2}{article}{
+			author={Nakata, Sabur\^{o}},
+			title={On the divergence of rearranged trigonometric series},
+			journal={Tohoku Math. J. (2)},
+			volume={27},
+			date={1975},
+			number={2},
+			pages={241--246},
+			issn={0040-8735},
+			review={\MR{407519}},
+			doi={10.2748/tmj/1178240990},
+		}
+		\bib{NaK3}{article}{
+			author={Nakata, Sabur\^{o}},
+			title={On the unconditional convergence of Walsh series},
+			language={English, with Russian summary},
+			journal={Anal. Math.},
+			volume={5},
+			date={1979},
+			number={3},
+			pages={201--205},
+			issn={0133-3852},
+			review={\MR{549237}},
+			doi={10.1007/BF01908903},
+		}
+		\bib{NaK5}{article}{
+			author={Nakata, Sabur\^{o}},
+			title={On the divergence of rearranged Walsh series},
+			journal={Tohoku Math. J. (2)},
+			volume={24},
+			date={1972},
+			pages={275--280},
+			issn={0040-8735},
+			review={\MR{340941}},
+			doi={10.2748/tmj/1178241538},
+		}
+			\bib{NiUl}{article}{
+			author={Niki\v{s}in, E. M.},
+			author={Ul\cprime janov, P. L.},
+			title={On absolute and unconditional convergence},
+			language={Russian},
+			journal={Uspehi Mat. Nauk},
+			volume={22},
+			date={1967},
+			number={3 (135)},
+			pages={240--242},
+			issn={0042-1316},
+			review={\MR{0212488}},
+		}
+		
+		\bib{Ole}{article}{
+			author={Olevski{\i}, A. M.},
+			title={Divergent Fourier series},
+			language={Russian},
+			journal={Izv. Akad. Nauk SSSR Ser. Mat.},
+			volume={27},
+			date={1963},
+			pages={343--366},
+			issn={0373-2436},
+			review={\MR{0147834}},
+		}
+		\bib{Orl}{article}{
+			author={Orlicz, W.},
+			title={Zur Theorie der Orthogonalreihen},
+			language={German},
+			journal={Bull. Intern. Acad. Sci. Polon. Cracovie},
+			date={1927},
+			pages={81--115},
+		}
+	
+		\bib{Pis}{book}{
+			author={Pisier, Gilles},
+			title={Martingales in Banach spaces},
+			series={Cambridge Studies in Advanced Mathematics},
+			volume={155},
+			publisher={Cambridge University Press, Cambridge},
+			date={2016},
+		}
+		\bib{Pol}{article}{
+			author={Pole\v{s}\v{c}uk, S. N.},
+			title={On the unconditional convergence of orthogonal series},
+			language={English, with Russian summary},
+			journal={Anal. Math.},
+			volume={7},
+			date={1981},
+			number={4},
+			pages={265--275},
+			issn={0133-3852},
+			review={\MR{648491}},
+			doi={10.1007/BF01908218},
+		}
+		\bib{Rad}{article}{
+			author={Rademacher, Hans},
+			title={Einige S\"{a}tze \"{u}ber Reihen von allgemeinen Orthogonalfunktionen},
+			language={German},
+			journal={Math. Ann.},
+			volume={87},
+			date={1922},
+			number={1-2},
+			pages={112--138},
+			issn={0025-5831},
+			review={\MR{1512104}},
+			doi={10.1007/BF01458040},
+		}
+		\bib{NSW}{article}{
+			author={Nagel, A.},
+			author={Stein, E. M.},
+			author={Wainger, S.},
+			title={Differentiation in lacunary directions},
+			journal={Proc. Nat. Acad. Sci. U.S.A.},
+			volume={75},
+			date={1978},
+			number={3},
+			pages={1060--1062},
+			issn={0027-8424},
+			review={\MR{466470}},
+			doi={10.1073/pnas.75.3.1060},
+		}
+		\bib{Ste1}{book}{
+			author={Stein, Elias M.},
+			title={Harmonic analysis: real-variable methods, orthogonality, and
+				oscillatory integrals},
+			series={Princeton Mathematical Series},
+			volume={43},
+			note={With the assistance of Timothy S. Murphy;
+				Monographs in Harmonic Analysis, III},
+			publisher={Princeton University Press, Princeton, NJ},
+			date={1993},
+			pages={xiv+695},
+			isbn={0-691-03216-5},
+			review={\MR{1232192}},
+		}
+		\bib{Tan}{article}{
+			author={Tandori, K\'{a}roly},
+			title={\"{U}ber die orthogonalen Funktionen. X. (Unbedingte Konvergenz.)},
+			language={German},
+			journal={Acta Sci. Math. (Szeged)},
+			volume={23},
+			date={1962},
+			pages={185--221},
+			issn={0001-6969},
+			review={\MR{0144140}},
+		}
+		\bib{Tan2}{article}{
+			author={Tandori, K\'{a}roly},
+			title={Beispiel der Fourierreihe einer quadratisch-integrierbaren
+				Funktion, die in gewisser Anordnung ihrer Glieder \"{u}berall divergiert},
+			language={German},
+			journal={Acta Math. Acad. Sci. Hungar.},
+			volume={15},
+			date={1964},
+			pages={165--173},
+			issn={0001-5954},
+			review={\MR{161082}},
+			doi={10.1007/BF01897034},
+		}
+		\bib{Tan3}{article}{
+			author={Tandori, K\'{a}roly},
+			title={\"{U}ber die Divergenz der Walshschen Reihen},
+			language={German},
+			journal={Acta Sci. Math. (Szeged)},
+			volume={27},
+			date={1966},
+			pages={261--263},
+			issn={0001-6969},
+			review={\MR{208265}},
+		}
+		\bib{Uly1}{article}{
+			author={Ul\cprime yanov, P. L.},
+			title={Weyl factors for unconditional convergence},
+			language={Russian},
+			journal={Mat. Sb. (N.S.)},
+			volume={60 (102)},
+			date={1963},
+			pages={39--62},
+			review={\MR{0145265}},
+		}
+		
+		\bib{Uly6}{article}{
+			author={Ul\cprime yanov, P. L.},
+			title={Divergent Fourier series},
+			language={Russian},
+			journal={Uspehi Mat. Nauk},
+			volume={16},
+			date={1961},
+			number={3 (99)},
+			pages={61--142},
+			issn={0042-1316},
+			review={\MR{0125398}},
+		}
+		\bib{Uly7}{article}{
+			author={Ul\cprime yanov, P. L.},
+			title={Divergent Fourier series of class $Lp\,(p\geq 2)$},
+			journal={Soviet Math. Dokl.},
+			volume={2},
+			date={1961},
+			pages={350--354},
+			issn={0197-6788},
+			review={\MR{0119026}},
+		}
+		\bib{Uly3}{article}{
+			author={Ul\cprime yanov, P. L.},
+			title={Weyl multipliers for the unconditional convergence of orthogonal
+				series},
+			language={Russian},
+			journal={Dokl. Akad. Nauk SSSR},
+			volume={235},
+			date={1977},
+			number={5},
+			pages={1038--1041},
+			issn={0002-3264},
+			review={\MR{0450886}},
+		}
+		\bib{Uly4}{article}{
+			author={Ul\cprime yanov, P. L.},
+			title={Exact Weyl factors for unconditional convergence},
+			language={Russian},
+			journal={Dokl. Akad. Nauk SSSR},
+			volume={141},
+			date={1961},
+			pages={1048--1049},
+			issn={0002-3264},
+			review={\MR{0132966}},
+		}
+		\bib{Uly5}{article}{
+			author={Ul\cprime yanov, P. L.},
+			title={Solved and unsolved problems in the theory of trigonometric and
+				orthogonal series},
+			language={Russian},
+			journal={Uspehi Mat. Nauk},
+			volume={19},
+			date={1964},
+			number={1 (115)},
+			pages={3--69},
+			issn={0042-1316},
+			review={\MR{0161085}},
+		}
+		\bib{Uly8}{article}{
+			author={Ul\cprime yanov, P. L.},
+			title={A. N. Kolmogorov and divergent Fourier series},
+			language={Russian},
+			journal={Uspekhi Mat. Nauk},
+			volume={38},
+			date={1983},
+			number={4(232)},
+			pages={51--90},
+			issn={0042-1316},
+			review={\MR{710115}},
+		}
+		\bib{Uly9}{article}{
+			author={Ul\cprime yanov, P. L.},
+			title={The work of D. E. Men\cprime shov on the theory of orthogonal series and
+				its further development},
+			language={Russian, with Russian summary},
+			journal={Vestnik Moskov. Univ. Ser. I Mat. Mekh.},
+			date={1992},
+			number={4},
+			pages={8--24, 101},
+			issn={0579-9368},
+			translation={
+				journal={Moscow Univ. Math. Bull.},
+				volume={47},
+				date={1992},
+				number={4},
+				pages={8--20},
+				issn={0027-1322},
+			},
+			review={\MR{1215456}},
+		}
+		\bib{Zag}{article}{
+			author={Zahorski, Zygmunt},
+			title={Une s\'{e}rie de Fourier permut\'{e}e d'une fonction de classe $L^{2}$
+				divergente presque partout},
+			language={French},
+			journal={C. R. Acad. Sci. Paris},
+			volume={251},
+			date={1960},
+			pages={501--503},
+			issn={0001-4036},
+			review={\MR{147833}},
+		}
+			\bib{ZK}{article}{
+			author={Zorin-Kranich, Pavel},
+			title={$A_1$ Fefferman--Stein inequality for maximal functions of
+				martingales in uniformly smooth spaces},
+			journal={Electron. J. Probab.},
+			volume={26},
+			date={2021},
+			pages={Paper No. 120, 18},
+		}
+		\bib{Zyg}{book}{
+			author={Zygmund, Antoni},
+			title={Trigonometric series. 2nd ed. Vol. 1},
+			publisher={Cambridge University Press, New York},
+			date={1959},
+			review={\MR{0107776}},
+		}
+		
+
+	
+	\end{biblist}
+\end{bibdiv}
+
+
+\end{document}
